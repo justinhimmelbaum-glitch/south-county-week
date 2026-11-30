@@ -47,158 +47,130 @@
   "Fever",
   "RunSignup",
   "HappeningNext",
-  "Audubon Society of the Everglades"
+  "Audubon Society of the Everglades",
+  "Banana Boat",
+  "Spady Museum",
+  "Boca Raton Bowl",
+  "Sadman Comedy Cafe",
+  "Fleet Feet Delray",
+  "OLLI at FAU",
+  "FAU Athletics"
  ],
  "notes": [
-  "Delray's Chanukah festival and menorah lighting is Sun Dec 6 per the city, Downtown Delray and the Chamber. One tourism listing says Dec 14; that looks like last year's date.",
-  "Boca's Holiday Street Parade (Wed Dec 2) runs a new route along NE Mizner Blvd this year because of road work on Federal Hwy.",
-  "The Boca PAL Holiday Mile (Dec 2) and the Boca Raton Tribune expos (Dec 5) were canceled and are left off.",
-  "Many weekly classes and bar nights skip Thanksgiving Day; only events confirmed for Nov 26 are listed."
+  "Boca's Holiday Street Parade is Wed Dec 2 at 7:30 PM along NE Mizner Blvd. One Facebook listing shows Dec 3; the city's date is used.",
+  "FAU home basketball dates follow FAU Athletics' own schedule. A third-party schedule had several games on the wrong days, so those were dropped.",
+  "The Delray GreenMarket runs Dec 5, 19 and 26. Downtown Delray says there is no market on parade day, Dec 12.",
+  "The Boca Raton Tribune expo (Dec 5) and the Arts Warehouse self-portrait workshop (Dec 5) are canceled and left off.",
+  "Kwanzaa at the Spady Museum is Sat Dec 26. Many weekly classes and bar nights skip Christmas Eve and Christmas Day."
  ],
  "picks": [
   {
-   "title": "Boca Ballet Theatre's The Nutcracker",
-   "date": "2026-11-28",
-   "note": "The local holiday classic, with Friday night and two Saturday shows."
-  },
-  {
-   "title": "Coke Florida Holiday Caravan",
-   "date": "2026-11-28",
-   "note": "The Coca-Cola trucks roll up for The Boca Raton's tree lighting. Free and great for kids."
-  },
-  {
-   "title": "Shop Small Sidewalk Sale",
-   "date": "2026-11-28",
-   "note": "Atlantic Avenue shops put deals out front for Small Business Saturday."
-  },
-  {
-   "title": "Sharks, Scales & Santa Tales",
-   "date": "2026-11-29",
-   "note": "Breakfast with Santa next to the sharks at Sandoway. Book ahead."
-  },
-  {
    "title": "Delray's 100-Ft Christmas Tree Lighting",
    "date": "2026-12-01",
-   "note": "The big one: the 100-foot tree lights up at 7 and the holiday village opens."
+   "city": "Delray Beach",
+   "note": "The 100-foot tree lights up at 6 and the holiday village opens. Free to walk in."
   },
   {
    "title": "54th Annual Holiday Street Parade",
    "date": "2026-12-02",
-   "note": "Boca's nighttime parade, on a new Mizner Blvd route this year."
+   "city": "Boca Raton",
+   "note": "Boca's nighttime parade, on the NE Mizner Blvd route this year."
   },
   {
    "title": "First Friday Art Walk (Holiday Edition)",
    "date": "2026-12-04",
-   "note": "Galleries stay open late across downtown Delray, with new shows at Arts Warehouse."
-  },
-  {
-   "title": "Wildlife Celebration 2026",
-   "date": "2026-12-05",
-   "note": "A free day of animals, crafts and boardwalk walks at Green Cay."
-  },
-  {
-   "title": "Holiday POPS Concert",
-   "date": "2026-12-05",
-   "note": "The Symphonia's holiday show at the Mizner Park Amphitheater, with a free kids pre-show."
-  },
-  {
-   "title": "55th Annual Holiday Tree Lighting",
-   "date": "2026-12-05",
-   "note": "Boynton lights its tree at Centennial Park, with a drone show."
+   "city": "Delray Beach",
+   "note": "Galleries stay open late across downtown Delray. Easy Friday night stroll."
   },
   {
    "title": "26th Annual Downtown Delray Beach Art Festival",
    "date": "2026-12-05",
-   "note": "Two days of artists' booths along the street. Free to walk."
+   "city": "Delray Beach",
+   "note": "Two days of artists' booths along NE 4th Ave. Free to walk."
+  },
+  {
+   "title": "Holiday POPS Concert",
+   "date": "2026-12-05",
+   "city": "Boca Raton",
+   "note": "The Symphonia's holiday show under the stars at the Mizner Park Amphitheater."
+  },
+  {
+   "title": "55th Annual Holiday Tree Lighting",
+   "date": "2026-12-05",
+   "city": "Boynton Beach",
+   "note": "Boynton lights its tree at Centennial Park. Big free night for kids."
+  },
+  {
+   "title": "Wildlife Celebration 2026",
+   "date": "2026-12-05",
+   "city": "Boynton Beach",
+   "note": "A free day of animals, crafts and boardwalk walks at Green Cay."
   },
   {
    "title": "Cars & Coffee Palm Beach Holiday Toy Drive",
    "date": "2026-12-06",
-   "note": "Hundreds of cars, and bring a new toy to donate."
+   "city": "Boca Raton",
+   "note": "Hundreds of cars on a Sunday morning. Bring a new toy to donate."
   },
   {
    "title": "Chanukah Festival & Menorah Lighting",
    "date": "2026-12-06",
    "city": "Delray Beach",
-   "note": "Free festival at Old School Square; the menorah is lit at 6."
+   "note": "Free festival at Old School Square, with the big menorah lit that night."
   },
   {
-   "title": "Holiday Spectacular with Tony DeSare and The Palm Beach Pops",
-   "date": "2026-12-08",
+   "title": "Sugaray Rayford",
+   "date": "2026-12-06",
    "city": "Boca Raton",
-   "note": "The Pops' big holiday show, with Tony DeSare's standards at the piano."
+   "note": "A powerhouse blues singer in a small room at Crazy Uncle Mike's."
   },
   {
-   "title": "Zusha Live in Concert: Chanukah in Downtown Boca",
+   "title": "Zusha Live in Concert",
    "date": "2026-12-08",
    "city": "Boca Raton",
-   "note": "Chanukah concert under the sky in Sanborn Square. Kids get a lower price."
+   "note": "Outdoor Chanukah concert in Sanborn Square."
+  },
+  {
+   "title": "Holiday Spectacular with Tony DeSare",
+   "date": "2026-12-08",
+   "city": "Boca Raton",
+   "note": "The Palm Beach Pops' big holiday show at FAU's Kaye Auditorium."
   },
   {
    "title": "Holiday Boat Parade",
    "date": "2026-12-11",
    "city": "Boynton Beach",
-   "note": "Lit-up boats on the Intracoastal. Free, and Boynton Harbor Marina is the best seat."
+   "note": "Lit-up boats on the Intracoastal. Boynton Harbor Marina is the best free seat."
   },
   {
    "title": "Mindi Abair: I Can't Wait for Christmas (6 PM)",
    "date": "2026-12-12",
    "city": "Boca Raton",
-   "note": "Mindi Abair's Christmas show at the Funky Biscuit, one of four this weekend."
+   "note": "Mindi Abair's Christmas sax show at the Funky Biscuit."
   },
   {
-   "title": "Delray Beach Holiday Parade: Neon North Pole",
+   "title": "Delray Beach Annual Holiday Parade",
    "date": "2026-12-12",
    "city": "Delray Beach",
-   "note": "The big one down Atlantic Ave. Free. Get there early for a curb spot."
+   "note": "The big one down Atlantic Ave at 6. Free. Get there early for a curb spot."
   },
   {
    "title": "Blue Lights & Holiday Nights",
    "date": "2026-12-12",
    "city": "Boynton Beach",
    "note": "Free family night at Boynton police headquarters."
-  },
-  {
-   "title": "Lynn University Gingerbread Holiday Concert",
-   "date": "2026-12-13",
-   "city": "Boca Raton",
-   "note": "An easy Sunday afternoon holiday concert for the whole family."
-  },
-  {
-   "title": "Delray Beach Twilight Tree Market",
-   "date": "2026-12-17",
-   "city": "Delray Beach",
-   "note": "Evening holiday market at Old School Square. Free to walk."
-  },
-  {
-   "title": "Delray Beach Jingle Bell Jog",
-   "date": "2026-12-19",
-   "city": "Delray Beach",
-   "note": "Saturday morning holiday run from Anchor Park, by the beach."
-  },
-  {
-   "title": "Legends on the Lawn: Soundsations",
-   "date": "2026-12-19",
-   "city": "Boynton Beach",
-   "note": "Free concert on the lawn at Canyon Amphitheater. Bring chairs."
-  },
-  {
-   "title": "Winter Wonderland at the Chickee",
-   "date": "2026-12-22",
-   "city": "Boca Raton",
-   "note": "Winter break fun for kids at the Explorium."
   }
  ],
- "hello": "Boca's holiday parade has a new route this year because of the Federal Highway work. It runs along NE Mizner Blvd on Wednesday, Dec 2 at 7:30 PM, so plan on parking west of Mizner Park.",
+ "hello": "Delray's holiday village at Old School Square opens with the tree lighting on Tuesday. Rides are $6 each or $20 for an all-day pass, and the carousel is free on Christmas Eve and Christmas Day, when the skating rink and mini golf are closed.",
  "openings": [
   {
    "status": "Opened",
-   "name": "Pinecrest Bakery",
-   "city": "Boynton Beach",
-   "where": "9929 S. Military Trail",
-   "date": "",
-   "note": "Miami Cuban-American bakery chain's newest store, with pastelitos, croquetas and cafe con leche, in a former Boston Market",
-   "url": "https://en.cibercuba.com/noticias/2026-11-19-u1-e129488-s27061-nid346019-panaderias-cafeterias-cubanas-miami-siguen-creciendo"
+   "name": "Madame Smash",
+   "city": "Delray Beach",
+   "where": "123 E. Atlantic Ave.",
+   "date": "Nov 27",
+   "note": "Counter-service wagyu smashburgers with a sauce bar and Belgian-style fries; soft opening set for Nov 27, grand opening Dec 11",
+   "url": "https://www.bocamag.com/madame-smash-coming-soon-to-delray-beach/"
   },
   {
    "status": "Opened",
@@ -211,12 +183,12 @@
   },
   {
    "status": "Opened",
-   "name": "Maman",
-   "city": "Delray Beach",
-   "where": "Sundy Village, Atlantic and Swinton avenues",
+   "name": "Pinecrest Bakery",
+   "city": "Boynton Beach",
+   "where": "9929 S. Military Trail",
    "date": "",
-   "note": "NYC French bakery cafe now pouring coffee and serving sandwiches and pastries from one of Sundy Village's historic houses",
-   "url": "https://www.bocaratontribune.com/bocaratonnews/2026/11/saturday-afternoon-at-sundy-village-delray-beach/"
+   "note": "Miami Cuban-American bakery chain's newest store, with pastelitos, croquetas and cafe con leche, in a former Boston Market",
+   "url": "https://en.cibercuba.com/noticias/2026-11-19-u1-e129488-s27061-nid346019-panaderias-cafeterias-cubanas-miami-siguen-creciendo"
   },
   {
    "status": "Opened",
@@ -229,12 +201,12 @@
   },
   {
    "status": "Opened",
-   "name": "The Gringo",
+   "name": "Maman",
    "city": "Delray Beach",
-   "where": "1191 N. Federal Highway, Unit 5",
+   "where": "Sundy Village, Atlantic and Swinton avenues",
    "date": "",
-   "note": "Local Argentinian empanada favorite moved from SE Fifth Avenue to a bigger space across from PopStroke",
-   "url": "https://www.bocamag.com/the-gringo-opens-in-new-delray-beach-location/"
+   "note": "NYC French bakery cafe now pouring coffee and serving sandwiches and pastries from one of Sundy Village's historic houses",
+   "url": "https://www.bocaratontribune.com/bocaratonnews/2026/11/saturday-afternoon-at-sundy-village-delray-beach/"
   },
   {
    "status": "Opened",
@@ -244,6 +216,15 @@
    "date": "",
    "note": "New York Greek seafood restaurant's first Florida location, with a raw bar and whole fish off the grill",
    "url": "https://www.bocaratontribune.com/bocaratonnews/2026/11/limani-grille-opens-in-boca-finally/"
+  },
+  {
+   "status": "Opened",
+   "name": "The Gringo",
+   "city": "Delray Beach",
+   "where": "1191 N. Federal Highway, Unit 5",
+   "date": "",
+   "note": "Local Argentinian empanada favorite moved from SE Fifth Avenue to a bigger space across from PopStroke",
+   "url": "https://www.bocamag.com/the-gringo-opens-in-new-delray-beach-location/"
   },
   {
    "status": "Opened",
@@ -264,13 +245,22 @@
    "url": "https://www.bocamag.com/crema-gourmet-to-open-west-boca-location/"
   },
   {
+   "status": "Opened",
+   "name": "Maman West Boca",
+   "city": "Boca Raton",
+   "where": "Shadowood Square, 9959 Glades Road",
+   "date": "2026-10-06",
+   "note": "French-inspired cafe and bakery from the New York chain opened its West Boca location with coffee, pastries and savory plates.",
+   "url": "https://bocaratonobserver.com/food-and-drink/restaurant-news/maman-expands-to-west-boca/"
+  },
+  {
    "status": "Opening soon",
-   "name": "Madame Smash",
-   "city": "Delray Beach",
-   "where": "123 E. Atlantic Ave.",
-   "date": "Nov 27",
-   "note": "Counter-service wagyu smashburgers with a sauce bar and Belgian-style fries; soft opens Nov 27, grand opening Dec 11",
-   "url": "https://www.bocamag.com/madame-smash-coming-soon-to-delray-beach/"
+   "name": "Holy Schnitzel",
+   "city": "Boca Raton",
+   "where": "Somerset Shoppes, 8903 Glades Road, Suite G9",
+   "date": "",
+   "note": "Kosher fast-casual schnitzel chain taking over the former Boca Grill space; co-founder said it should open in late November.",
+   "url": "https://yeahthatskosher.com/2026/10/holy-schnitzel-boca-raton-fl/"
   },
   {
    "status": "Opening soon",
@@ -280,6 +270,15 @@
    "date": "",
    "note": "California-style burger concept's first Florida location; team targeted 2026 but has not set a date",
    "url": "https://whatnow.com/miami/restaurants/caliburger-debuting-in-florida-with-new-boca-raton-location/"
+  },
+  {
+   "status": "Opening soon",
+   "name": "Fletchers",
+   "city": "Boca Raton",
+   "where": "133 S.E. Mizner Blvd.",
+   "date": "",
+   "note": "1970s supper-club style restaurant and lounge with omakase in the former Hijinks space, slated to open in fall 2026 with no exact date announced.",
+   "url": "https://bocaratonobserver.com/food-and-drink/restaurant-news/fletchers-brings-supper-club-style-to-boca-raton/"
   },
   {
    "status": "Opening soon",
