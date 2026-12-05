@@ -43,23 +43,24 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease;z-index:-2}
 .hero-bg.on{opacity:1}
 
-.hero .wrap{padding-block:18px 44px;display:grid;gap:10px}
+.hero .wrap{padding-block:12px 12px;display:grid;gap:4px 12px;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.hero .eyebrow{grid-column:1/-1;grid-row:1}.hero h1{grid-column:1;grid-row:2}.hero .stats{grid-column:1/-1;grid-row:3}.hero .addapp{grid-column:2;grid-row:2;align-self:center;justify-self:end;margin-top:0;max-width:150px;text-align:left;line-height:1.35;letter-spacing:.12em}
 .brandbar{display:flex;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.25)}
 .brandbar img{height:38px;width:auto}
 .brandbar .wm{display:grid;line-height:1.25}
 .brandbar .wm b{font-weight:500;font-size:13px;letter-spacing:.28em}
 .brandbar .wm span{font-weight:500;font-size:10px;letter-spacing:.3em;color:var(--orange)}
 .eyebrow{font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
-h1{font:300 clamp(34px,9vw,56px)/1.12 var(--disp);text-transform:uppercase;letter-spacing:.1em;margin:0}
+h1{font:300 clamp(20px,5.4vw,32px)/1.15 var(--disp);text-transform:uppercase;letter-spacing:.07em;margin:0}
 h1 .city{display:block;color:var(--orange);transition:opacity .45s ease}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-top:1px solid rgba(255,255,255,.25);padding-top:14px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border-top:1px solid rgba(255,255,255,.25);padding-top:6px;margin-top:4px}
 .stats div{display:grid}
-.stats b{font-weight:300;font-size:clamp(20px,5.6vw,30px);letter-spacing:.04em;line-height:1.2}
-.stats span{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75)}
-body.sub .hero .wrap{padding-block:14px 22px}body.sub .hero .stats,body.sub .hero .eyebrow{display:none}body.sub h1{font-size:clamp(26px,7vw,38px)}
+.stats b{font-weight:300;font-size:clamp(16px,4.4vw,22px);letter-spacing:.04em;line-height:1.15}
+.stats span{font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+body.sub .hero .wrap{padding-block:10px 12px}body.sub .hero .stats,body.sub .hero .eyebrow{display:none}body.sub h1{font-size:clamp(18px,4.8vw,26px)}
 @media(prefers-reduced-motion:reduce){.hero-bg{transition:none}}
-.addapp{justify-self:start;display:inline-flex;align-items:center;gap:10px;margin-top:8px;border:1.5px solid #f6f1ea;background:#f6f1ea;color:#000;padding:13px 20px;min-height:46px;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase}
-.addapp svg{width:18px;height:18px;flex:none}.addapp[hidden]{display:none}
+.addapp{justify-self:start;display:inline-flex;align-items:center;gap:8px;margin-top:6px;border:1.5px solid #f6f1ea;background:#f6f1ea;color:#000;padding:8px 14px;min-height:38px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.addapp svg{width:16px;height:16px;flex:none}.addapp[hidden]{display:none}
 /* sections */
 .hello{margin-top:22px;background:var(--sheet2);padding:18px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
 .hello img{width:52px;height:52px;border-radius:50%;background:var(--orange);object-fit:cover}
