@@ -42,7 +42,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .hero{position:relative;overflow:hidden;color:#fff;background:#000;padding-top:env(safe-area-inset-top,0px);isolation:isolate}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease;z-index:-2}
 .hero-bg.on{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.72) 100%)}
+
 .hero .wrap{padding-block:18px 44px;display:grid;gap:10px}
 .brandbar{display:flex;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.25)}
 .brandbar img{height:38px;width:auto}
@@ -165,9 +165,6 @@ footer b{display:block;color:var(--head);font-weight:500;letter-spacing:.24em;te
 </head>
 <body>
 <header class="hero">
-  <div class="hero-bg on" data-city="Boca Raton" style="background-image:url('hero-boca.jpg')"></div>
-  <div class="hero-bg" data-city="Delray Beach" style="background-image:url('hero-delray.jpg')"></div>
-  <div class="hero-bg" data-city="Boynton Beach" style="background-image:url('hero-boynton.jpg')"></div>
   <div class="wrap">
     <div class="brandbar"><img src="logo-mark-white.png" alt="The Himmelbaum Group logo" width="27" height="38"><div class="wm"><b>THE HIMMELBAUM GROUP</b><span>KELLER WILLIAMS REALTY</span></div></div>
     <div class="eyebrow">Event Calendar &middot; by Justin Himmelbaum</div>
@@ -352,8 +349,8 @@ const real=window.self===window.top&&location.protocol==="https:";
 if(real&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 if(real&&CFG.goatcounter){const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter=`https://${CFG.goatcounter}.goatcounter.com/count`;document.head.append(s)}
 if(real&&CFG.onesignal){window.OneSignalDeferred=window.OneSignalDeferred||[];const s=document.createElement("script");s.defer=true;s.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";document.head.append(s);window.OneSignalDeferred.push(async os=>{await os.init({appId:CFG.onesignal})})}
-{const HB=[...document.querySelectorAll(".hero-bg")],CT=document.getElementById("city");let hi=0;
- if(HB.length>1&&CT&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(()=>{if(document.hidden)return;HB[hi].classList.remove("on");hi=(hi+1)%HB.length;HB[hi].classList.add("on");CT.style.opacity=0;setTimeout(()=>{CT.textContent=HB[hi].dataset.city;CT.style.opacity=1},450)},5000)}
+{const CI=["Boca Raton","Delray Beach","Boynton Beach"],CT=document.getElementById("city");let hi=0;
+ if(CT&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(()=>{if(document.hidden)return;hi=(hi+1)%CI.length;CT.style.opacity=0;setTimeout(()=>{CT.textContent=CI[hi];CT.style.opacity=1},450)},4000)}
 render();
 }
 </script>
