@@ -97,14 +97,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dh .meta{color:var(--orange-t);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase}.dh .hol{color:var(--orange-t);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
 .dh .wx{margin-left:auto;font-weight:500;font-size:13px;color:var(--orange-t)}
 .cards{display:grid;gap:10px}
-.pc{overflow-wrap:anywhere;position:relative;background:#fff;border:1px solid var(--line);padding:14px 16px}
+.pc{overflow-wrap:anywhere;position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--delray);padding:13px 15px}
+.pc.boca{border-left-color:var(--boca)}.pc.boynton{border-left-color:var(--boynton)}
 .pc .hd{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding-right:44px}
-.pc .hd svg{width:18px;height:18px;flex:none;color:var(--muted)}
+.pc .hd svg{width:18px;height:18px;flex:none;color:var(--orange-t)}
 .pc .ti{display:block;width:100%;text-align:left;background:none;border:0;padding:0;margin:5px 0 6px;font-weight:500;font-size:17px;line-height:1.35;color:var(--head)}
 .mt{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--muted)}
 .mt a{color:inherit}
-.pill{font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:2px 7px;background:#fff;border:1px solid var(--line);color:var(--muted);max-width:100%;overflow-wrap:anywhere}
-.pill.boca,.pill.delray,.pill.boynton{color:#000;border-color:rgba(0,0,0,.35)}
+.pill{font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px;background:var(--sheet2);color:var(--ink);max-width:100%;overflow-wrap:anywhere}
+.pill.boca{background:var(--orange-bg);color:var(--orange-t)}.pill.delray{background:var(--sheet2);color:var(--head)}.pill.boynton{background:color-mix(in srgb,var(--boynton) 20%,transparent);color:var(--ink)}
+.pill.free{background:color-mix(in srgb,var(--free) 14%,transparent);color:var(--free)}
 .heart{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--orange)}
 .heart svg{width:24px;height:24px;stroke-width:2.2}.heart[aria-pressed=true]{color:var(--orange)}.heart[aria-pressed=true] path{fill:currentColor}
 .more{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
