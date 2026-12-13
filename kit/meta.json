@@ -1,107 +1,92 @@
 {
  "sources": [
-  "City of Boca Raton",
-  "Downtown Boca",
-  "Boca Raton Public Library",
-  "Palm Beach County Library",
-  "Highland Beach Library",
-  "City of Delray Beach",
-  "Downtown Delray Beach",
-  "Delray Chamber",
-  "Delray Beach Public Library",
-  "Old School Square",
-  "Delray Beach Playhouse",
-  "Arts Garage",
-  "Arts Warehouse",
-  "Morikami",
-  "City of Boynton Beach",
-  "Boynton Beach City Library",
-  "Green Cay Nature Center",
-  "Loxahatchee National Wildlife Refuge",
-  "Daggerwing",
-  "Gumbo Limbo",
-  "Sandoway",
-  "Delray Beach Children's Garden",
-  "Arts in Boca",
-  "FAU and OLLI",
-  "FAU Athletics",
-  "Lynn University",
-  "The Wick",
-  "The Studio at Mizner Park",
-  "Funky Biscuit",
-  "Crazy Uncle Mike's",
-  "Boca Black Box",
-  "Biergarten Boca",
-  "Barrel of Monks",
-  "Copperpoint",
-  "Saltwater Brewery",
-  "Deck 84",
-  "Tin Roof Delray",
-  "Banana Boat",
-  "B'nai Torah",
-  "Boca Raton Historical Society",
-  "Boca Raton Bowl",
-  "Boca Green Market",
   "Eventbrite",
   "AllEvents",
+  "Palm Beach County Library System",
+  "City of Boca Raton calendar",
   "Meetup",
-  "HappeningNext",
-  "JamBase",
-  "Macaroni KID",
+  "Boca Raton Public Library",
+  "Delray Beach Public Library",
+  "Palm Beach County Library",
+  "Macaroni KID Boynton-Delray",
+  "Crazy Uncle Mike's",
+  "Old School Square",
+  "Macaroni KID Boca Raton",
+  "Sandoway Discovery Center",
+  "AllEvents.in",
+  "Craft Food Tours",
+  "Loxahatchee National Wildlife Refuge events (USFWS)",
+  "Deck 84",
+  "Daggerwing Nature Center program calendar",
+  "Boynton Beach City Library",
+  "Highland Beach Library",
+  "The Funky Biscuit",
+  "Elmo's Rock Bar",
+  "Delray Beach Playhouse",
+  "Delray Beach Children's Garden",
+  "Arts Garage",
+  "City of Boynton Beach Arts & Cultural Center adult classes",
+  "Morikami Museum",
+  "Two Georges",
+  "City of Boynton Beach calendar",
+  "Boca Black Box",
   "Boca Raton Observer",
+  "The Coastal Star",
+  "Boynton Beach City Library (LibCal iCal)",
+  "B'nai Torah Congregation",
+  "Green Cay Nature Center program calendar",
+  "Saltwater Brewery",
+  "Downtown Delray Beach (DDA)",
+  "OLLI at FAU Boca",
+  "City of Delray Beach (Legistar)",
+  "Tin Roof Delray Beach",
+  "Banana Boat Boynton",
+  "Lynn Athletics",
+  "The Bungalow",
+  "FAU Athletics",
+  "YMCA of South Palm Beach County",
+  "Arts Warehouse",
+  "Delray Beach Chamber community calendar",
   "RunSignup",
-  "Fleet Feet Delray",
-  "Fever"
+  "HappeningNext",
+  "Arts in Boca",
+  "Biergarten Boca",
+  "Fever",
+  "Boca Green Market",
+  "Facebook Events",
+  "Jewish Federation of South Palm Beach County",
+  "Fleet Feet Delray Beach",
+  "Copperpoint",
+  "St. Gregory's Episcopal Church",
+  "Levis JCC",
+  "Wick Theatre ThunderTix",
+  "JamBase"
  ],
  "notes": [
-  "FAU basketball home dates follow FAU Athletics' own schedule: men Dec 9, 28 and 31, women Dec 8, 19, 20 and 30. Earlier listings had several games on the wrong days.",
-  "Delray's holiday village runs through Dec 27, per Downtown Delray: Thu-Fri 5-9 PM, Sat-Sun 1-9 PM, daily Dec 19-23, and only the tree and carousel on Dec 24-25. It is closed Mon-Wed Dec 7-9 and 14-16.",
-  "No Delray GreenMarket on Dec 12 (parade day) or Jan 2. It runs Dec 19 and 26, then Jan 9.",
-  "THROW Social's weekly music bingo and trivia and the Hyatt Place Delray trivia nights are canceled for the rest of the year, so they are left off.",
-  "Morikami's Oshogatsu New Year festival is Sat Jan 9, just past this calendar."
+  "FAU basketball home dates follow FAU Athletics' own schedule: men Dec 28, Dec 31 and Jan 10; women Dec 19, 20 and 30 and Jan 9.",
+  "Santa's House at the Delray holiday village has a sensory-friendly session Sunday Dec 13 and an ASL session Saturday Dec 19, both 1:30 to 3:30 PM. The village runs through Dec 27.",
+  "The Gwen Hughes and The Retro Kats show at Arts Garage on Dec 19 is no longer listed, and the Old School Square LEGO build moved to Feb 27, so both are off.",
+  "THROW Social's weekly trivia and music bingo and the Hyatt Place Delray trivia nights stay canceled into January.",
+  "Morikami's Oshogatsu New Year festival is Sat Jan 9, 10 AM to 5 PM, with mochi pounding, a lion dance and a koto concert."
  ],
  "picks": [
-  {
-   "title": "The Eagles Revival",
-   "date": "2026-12-11",
-   "city": "Delray Beach",
-   "note": "Eight-piece Eagles tribute at Arts Garage, Friday through Sunday."
-  },
-  {
-   "title": "Delray Beach Annual Holiday Parade",
-   "date": "2026-12-12",
-   "city": "Delray Beach",
-   "note": "Seventy-plus floats and bands down Atlantic Ave at 6. Free. Get there early for a curb spot."
-  },
-  {
-   "title": "Blue Lights & Holiday Nights",
-   "date": "2026-12-12",
-   "city": "Boynton Beach",
-   "note": "Free family night at Boynton police headquarters with Santa, a bounce house and food trucks."
-  },
-  {
-   "title": "Boca Raton Fine Art Show",
-   "date": "2026-12-12",
-   "city": "Boca Raton",
-   "note": "Free juried outdoor art show in Sanborn Square, Saturday and Sunday."
-  },
-  {
-   "title": "Mindi Abair: I Can't Wait for Christmas",
-   "date": "2026-12-12",
-   "city": "Boca Raton",
-   "note": "Mindi Abair's Christmas sax show at the Funky Biscuit, Saturday and Sunday."
-  },
   {
    "title": "Tuba Christmas",
    "date": "2026-12-13",
    "city": "Boca Raton",
-   "note": "A free hour of carols played by a stage full of tubas at the Mizner Park Amphitheater."
+   "note": "A free hour of carols played by a stage full of tubas at the Mizner Park Amphitheater, 5 PM."
   },
   {
    "title": "Gingerbread Holiday Concert",
    "date": "2026-12-13",
    "city": "Boca Raton",
-   "note": "Lynn Conservatory students play a family-friendly holiday concert."
+   "note": "Lynn Conservatory's family holiday concert at the Wold Center, 2 PM."
+  },
+  {
+   "title": "Mindi Abair's I Can't Wait For Christmas",
+   "date": "2026-12-13",
+   "city": "Boca Raton",
+   "note": "Mindi Abair's Christmas sax show at the Funky Biscuit, 8:30 PM."
   },
   {
    "title": "Delray Beach Twilight Tree Market",
@@ -113,7 +98,7 @@
    "title": "Boca Raton Bowl 2026",
    "date": "2026-12-18",
    "city": "Boca Raton",
-   "note": "College bowl game at FAU's stadium. 11 AM kickoff on a Friday."
+   "note": "College bowl game at FAU's stadium. 11 AM kickoff on a Friday, gates at 9:30."
   },
   {
    "title": "Gumbo Limbo Aglow",
@@ -126,10 +111,67 @@
    "date": "2026-12-19",
    "city": "Boynton Beach",
    "note": "Free 70s disco concert on the lawn at Canyon Amphitheater. Bring a chair."
+  },
+  {
+   "title": "A Blue Christmas",
+   "date": "2026-12-19",
+   "city": "Delray Beach",
+   "note": "Jesse Garron's holiday Elvis tribute at the Delray Beach Playhouse, Saturday and Sunday."
+  },
+  {
+   "title": "Delray Winter GreenMarket",
+   "date": "2026-12-19",
+   "city": "Delray Beach",
+   "note": "The Saturday market is back after parade week, with 50-plus local vendors and live music."
+  },
+  {
+   "title": "Lil Flockers Christmas Brunch",
+   "date": "2026-12-20",
+   "city": "Delray Beach",
+   "note": "Kids' Christmas brunch with a singalong and Santa photos at THROW Social."
+  },
+  {
+   "title": "Mr. Christmas",
+   "date": "2026-12-21",
+   "city": "Delray Beach",
+   "note": "Original Jersey Boys star Daniel Reichard's family holiday show, Monday and Tuesday."
+  },
+  {
+   "title": "Winter Wonderland at the Chickee",
+   "date": "2026-12-22",
+   "city": "Boca Raton",
+   "note": "Hot cocoa and holiday nature crafts for ages 5 to 12 at the Explorium. Good winter break outing."
+  },
+  {
+   "title": "Santa Goose Story Time",
+   "date": "2026-12-22",
+   "city": "Boynton Beach",
+   "note": "Puddles the Santa Goose reads to little ones at the Loxahatchee refuge visitor center."
+  },
+  {
+   "title": "Old Hollywood Holiday Concert",
+   "date": "2026-12-23",
+   "city": "Boca Raton",
+   "note": "Allyson Briggs sings classic Hollywood holiday songs at the Wick."
+  },
+  {
+   "title": "The Motowners Holiday Show",
+   "date": "2026-12-26",
+   "city": "Boca Raton",
+   "note": "Motown tribute holiday show at the Funky Biscuit, a good post-Christmas night out."
   }
  ],
- "hello": "The lighted boat parade passes the Atlantic Ave bridge in Delray around 8 PM Friday, and the Delray holiday parade marches down Atlantic from the Intracoastal bridge to NW 5th Ave at 6 PM Saturday. There is no GreenMarket that Saturday; it is back Dec 19.",
+ "hello": "The Boca Raton Bowl kicks off at 11 AM Friday at FAU's stadium with gates opening at 9:30, so leave extra time if you are driving near campus that morning. The night before, both teams' bands and spirit squads play a free pep rally at 6 PM at the Mizner Park Amphitheater.",
  "openings": [
+  {
+   "status": "Opened",
+   "name": "Baya Bar",
+   "city": "Delray Beach",
+   "where": "Sundy Village, 22 W. Atlantic Ave., Suite 130",
+   "date": "Dec 12",
+   "note": "Acai and smoothie shop with acai bowls, fresh juices, avocado toast and coffee; Downtown Delray's listing set its grand opening for Saturday, Dec 12",
+   "url": "https://downtowndelraybeach.com/go/baya-bar"
+  },
   {
    "status": "Opened",
    "name": "Mercato Italiano",
@@ -145,8 +187,17 @@
    "city": "Delray Beach",
    "where": "123 E. Atlantic Ave.",
    "date": "Nov 27",
-   "note": "Counter-service wagyu smashburgers with a housemade sauce bar and Belgian-style fries; soft opening set for Nov 27, grand opening first-taste event Dec 11",
+   "note": "Counter-service wagyu smashburger spot with a housemade sauce bar and Belgian-style fries; soft opening Nov 27, grand opening first-taste event Dec 11",
    "url": "https://www.bocamag.com/madame-smash-coming-soon-to-delray-beach/"
+  },
+  {
+   "status": "Opened",
+   "name": "Pinecrest Bakery",
+   "city": "Boynton Beach",
+   "where": "9929 S. Military Trail",
+   "date": "",
+   "note": "Miami Cuban-American bakery chain confirmed its new Boynton Beach store, with pastries, croquetas, sandwiches and Cuban coffee",
+   "url": "https://en.cibercuba.com/noticias/2026-11-19-u1-e129488-s27061-nid346019-panaderias-cafeterias-cubanas-miami-siguen-creciendo"
   },
   {
    "status": "Opened",
@@ -159,18 +210,9 @@
   },
   {
    "status": "Opened",
-   "name": "Pinecrest Bakery",
-   "city": "Boynton Beach",
-   "where": "9929 S. Military Trail",
-   "date": "",
-   "note": "Miami Cuban-American bakery chain's newest store, with pastelitos, croquetas and cafe con leche, in a former Boston Market",
-   "url": "https://en.cibercuba.com/noticias/2026-11-19-u1-e129488-s27061-nid346019-panaderias-cafeterias-cubanas-miami-siguen-creciendo"
-  },
-  {
-   "status": "Opened",
    "name": "Maman",
    "city": "Delray Beach",
-   "where": "Sundy Village, 40 S. Swinton Ave.",
+   "where": "Sundy Village, Atlantic Ave. and Swinton Ave.",
    "date": "",
    "note": "French bakery cafe from the New York chain, one of the newest restaurants in Sundy Village's historic houses",
    "url": "https://www.bocaratontribune.com/bocaratonnews/2026/11/saturday-afternoon-at-sundy-village-delray-beach/"
@@ -179,19 +221,10 @@
    "status": "Opened",
    "name": "Joe's Pizza",
    "city": "Boca Raton",
-   "where": "9874 Yamato Road",
+   "where": "Yamato Road, West Boca (former Jimmy Brooklyn's Pizza Parlor)",
    "date": "",
-   "note": "Hollywood kosher Italian pizzeria's first Palm Beach County location, in the former Jimmy Brooklyn's Pizza Parlor space",
+   "note": "Hollywood kosher Italian pizzeria's first Palm Beach County location, certified by ORB",
    "url": "https://bocaratonobserver.com/food-and-drink/restaurant-news/joe%E2%80%99s-pizza-expands-to-west-boca/"
-  },
-  {
-   "status": "Opened",
-   "name": "Limani Grille",
-   "city": "Boca Raton",
-   "where": "Town Center at Boca Raton (former Grand Lux Cafe)",
-   "date": "",
-   "note": "New York Greek seafood restaurant finally opened its first Florida location after nearly three years in the works",
-   "url": "https://www.bocaratontribune.com/bocaratonnews/2026/11/limani-grille-opens-in-boca-finally/"
   },
   {
    "status": "Opened",
@@ -199,8 +232,17 @@
    "city": "Delray Beach",
    "where": "1191 N. Federal Highway, Unit 5",
    "date": "",
-   "note": "Local Argentinian empanada favorite moved from SE Fifth Avenue to a bigger space across from PopStroke",
+   "note": "Local Argentinian empanada favorite moved from SE Fifth Avenue to a bigger space across from PopStroke, with an indoor order counter",
    "url": "https://www.bocamag.com/the-gringo-opens-in-new-delray-beach-location/"
+  },
+  {
+   "status": "Opened",
+   "name": "Limani Grille",
+   "city": "Boca Raton",
+   "where": "Town Center at Boca Raton (former Grand Lux Cafe)",
+   "date": "",
+   "note": "New York Greek seafood restaurant opened its first Florida location after nearly three years in the works",
+   "url": "https://www.bocaratontribune.com/bocaratonnews/2026/11/limani-grille-opens-in-boca-finally/"
   },
   {
    "status": "Opened",
@@ -215,27 +257,18 @@
    "status": "Opened",
    "name": "Crema Gourmet",
    "city": "Boca Raton",
-   "where": "3011 W. Yamato Road",
+   "where": "West Boca",
    "date": "Oct 22",
-   "note": "All-day European-style breakfast and lunch cafe adds a West Boca location",
+   "note": "All-day European-style breakfast and lunch cafe opened a West Boca location with grand opening festivities starting Oct 22",
    "url": "https://www.bocamag.com/crema-gourmet-to-open-west-boca-location/"
-  },
-  {
-   "status": "Opening soon",
-   "name": "Baya Bar",
-   "city": "Delray Beach",
-   "where": "Sundy Village, 22 W. Atlantic Ave., Suite 130",
-   "date": "Dec 12",
-   "note": "Acai and smoothie shop with acai bowls, fresh juices, avocado toast and coffee; grand opening Saturday, Dec 12, 11 a.m. to 9 p.m.",
-   "url": "https://downtowndelraybeach.com/go/baya-bar"
   },
   {
    "status": "Opening soon",
    "name": "Holy Schnitzel",
    "city": "Boca Raton",
-   "where": "Somerset Shoppes, Glades Road (former Boca Grill space)",
+   "where": "Somerset Shoppes (former Boca Grill space)",
    "date": "",
-   "note": "Kosher fast-casual schnitzel chain; co-founder targeted late November, and no opening had been confirmed as of Dec 6",
+   "note": "Kosher fast-casual schnitzel chain; co-founder targeted late November, and no opening had been confirmed as of Dec 13",
    "url": "https://yeahthatskosher.com/2026/10/holy-schnitzel-boca-raton-fl/"
   },
   {
@@ -244,8 +277,8 @@
    "city": "Boca Raton",
    "where": "133 S.E. Mizner Blvd.",
    "date": "",
-   "note": "Supper-club style restaurant and late-night lounge in the former Hijinks space, slated for fall 2026 with no exact date announced",
-   "url": "https://bocaratonobserver.com/food-and-drink/restaurant-news/fletchers-brings-supper-club-style-to-boca-raton/"
+   "note": "Dining room that turns into an upscale lounge late at night, with a members club area; slated for fall 2026 and no opening confirmed as of Dec 13",
+   "url": "https://thecoastalstar.com/profiles/blogs/downtown-boca-to-get-luxe-dining-lounge-and-membership-experience"
   }
  ],
  "config": {
