@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-20",
  "slices": {
   "boca_aggregators": [
    {
@@ -12,13 +12,7 @@
     "name": "Eventbrite all-events per day (all pages)",
     "url": "https://www.eventbrite.com/d/fl--boca-raton/all-events/?start_date={date}&end_date={date}&page={n}",
     "status": "works",
-    "tip": "Dec 13-Jan 12 crawl via curl, 3 threads ~20 min, 14-40 pages/day; 253 Boca items, 123 not in existing (Jan 6-12 mostly new)."
-   },
-   {
-    "name": "Eventbrite event pages (ld+json)",
-    "url": "https://www.eventbrite.com/e/{id}",
-    "status": "works",
-    "tip": "curl https://www.eventbrite.com/e/{id}; ld+json offers give low/high price; 2 pages lacked ld but had lowPrice/highPrice in raw HTML."
+    "tip": "Per-day crawl Dec 20-Jan 19: 429 after ~10 days at 4 threads (shared IP with other agents); single thread, 2.5 s spacing, 60 s backoff finishes in ~45 min; only Jan 13-19 added new items (hospital classes, Box 2.0 shows, open mics); most daily items are junk (scavenger hunts, retirement webinars)."
    },
    {
     "name": "Eventbrite series parents to skip",
@@ -30,13 +24,13 @@
     "name": "AllEvents.in category + weekday crawl",
     "url": "https://allevents.in/boca-raton/{category|monday..sunday|december|santa|hanukkah|charity|networking}",
     "status": "works",
-    "tip": "60 seeds + 2 levels = ~740 pages, 1090 ld events; filter address for Boca; non-Eventbrite ids (2000..., 2300...) add Tower of Games, Boca Museum, artNEST items."
+    "tip": "56 seeds + 2 levels = 721 pages, 565 ld events, 315 Boca in range; event pages carry data-stime/data-etime (local time encoded as UTC epoch) for exact times and lowPrice/highPrice."
    },
    {
     "name": "AllEvents.in event pages",
     "url": "https://allevents.in/boca-raton/{slug}/{id}",
     "status": "works",
-    "tip": "ld+json startDate/endDate plus about text giving weekly recurrence; og:image meta has a double space before content."
+    "tip": "data-stime is local wall time as a UTC epoch; ld startDate is date-only for Eventbrite mirrors; best single source for Jan 13-19."
    },
    {
     "name": "AllEvents Candlelight listing (wrong)",
@@ -47,20 +41,14 @@
    {
     "name": "Fever Candlelight Boca",
     "url": "https://feverup.com/en/boca-raton-fl-us/candlelight",
-    "status": "works",
-    "tip": "curl category page gives 12 /m/{id}; in range Dec 18 (6:30, 8:45 St. Gregory's), Dec 19 (4:30, 6:45 Studio), Jan 9 (4:30 Vivaldi, 6:45 Michael Jackson, Studio)."
-   },
-   {
-    "name": "Patch Boca calendar",
-    "url": "https://patch.com/florida/boca-raton/calendar",
-    "status": "works",
-    "tip": "curl OK; 20 items; only Galuppi's NYE was new and it is in Pompano Beach; Jan items duplicated Eventbrite/Fever."
+    "status": "fails",
+    "tip": "curl 403 and WebFetch permission denied this run."
    },
    {
     "name": "Meetup find mirror",
     "url": "https://pro.meetup.com/find/us--fl--boca-raton/",
     "status": "works",
-    "tip": "curl OK; harvest ~38 group slugs; combine with slugs from existing.json."
+    "tip": "curl OK; 47 slugs harvested."
    },
    {
     "name": "Meetup event pages",
@@ -96,13 +84,13 @@
     "name": "HappeningNext category pages",
     "url": "https://happeningnext.com/boca+raton/{live-music|comedy|festivals|holiday|christmas|kids}",
     "status": "works",
-    "tip": "365 links, but all in-range items duplicated Eventbrite/AllEvents; /this-weekend and /next-week 404."
+    "tip": "Mirrors AllEvents; no new items for Dec 20-Jan 19."
    },
    {
     "name": "The Coastal Star calendar by day",
     "url": "https://thecoastalstar.com/events/list/on/{YYYY-MM-DD}",
     "status": "works",
-    "tip": "No ld+json; parse page text; Jan 10 Temple Beth El Ornstein talk was the only new Boca item for Jan 6-12."
+    "tip": "31 day pages -> 53 event pages; parse 'Created by / date / from HH:MM / Location:' text; gave OLLI and museum talks Jan 6-19 and Temple Beth El Jan 14."
    },
    {
     "name": "Boca Raton Observer upcoming events",
@@ -343,12 +331,6 @@
     "url": "https://discover.pbc.gov/parks/PDF/VeteransDay2026_ADA.pdf",
     "status": "works",
     "tip": "2026 flyer for West Boca Veteran's Memorial Park ceremony."
-   },
-   {
-    "name": "Boca Raton Observer events",
-    "url": "https://bocaratonobserver.com/events/{slug}/",
-    "status": "works",
-    "tip": "Use /search/event/upcoming-events/?page={n} with --compressed; ld+json per item; city field unreliable (check address); ~25 pages per week."
    },
    {
     "name": "JamBase Boca",
@@ -600,13 +582,13 @@
     "name": "Meetup group events pages",
     "url": "https://www.meetup.com/{group}/events/",
     "status": "works",
-    "tip": "Use /events/?type=upcoming; 42 groups gave 668 events; only 9 new Boca items (Jan 8-12 coffee, skate, drum circle); venue None = hidden address, skip."
+    "tip": "48 groups, 49 Boca events in range, 22 new (Bitcoin Boca brunches, acoustic jam, singles dinners, Jan 13-19 items)."
    },
    {
     "name": "JamBase Funky Biscuit venue",
     "url": "https://www.jambase.com/venue/funky-biscuit",
     "status": "works",
-    "tip": "curl ld+json lists shows through June 2027; show pages give price for some; gave Jan 6-9 shows (Donna the Buffalo, Marc Broussard x2, Given to Fly)."
+    "tip": "curl ld+json lists all shows through Jan 19; show pages give lowest offer price; gave Jan 14-19 shows (New Orleans Suspects, Carbon Leaf, Mike Zito, Carolyn Wonderland, Band Memo) and Studio Matt Stone Jan 15."
    },
    {
     "name": "See Tickets Funky Biscuit white label",
@@ -672,7 +654,7 @@
     "name": "RunSignup REST API",
     "url": "https://runsignup.com/Rest/races?format=json&state=FL&city=Boca%20Raton&start_date={date}&end_date={date}",
     "status": "works",
-    "tip": "Also /Rest/race/{id}?format=json&include_event_days=T gives start times; found Frosty 5K Dec 20, Holiday Lights Fun Run Dec 17, two Jan 10 races."
+    "tip": "Found Your First Mud Run at Strawberry Festival Jan 17 (outdoors slice territory); other races already in existing."
    },
    {
     "name": "Visit Palm Beaches event pages",
@@ -683,14 +665,14 @@
    {
     "name": "Visit Palm Beaches January roundup",
     "url": "https://www.thepalmbeaches.com/blog/events-roundup-what-to-do-this-january-in-the-palm-beaches-2",
-    "status": "empty",
-    "tip": "2027 content but Boca items (Artisans of Wine & Food, Battle of the Bands) are Jan 14-17, outside this range."
+    "status": "works",
+    "tip": "Non -2 slug (events-roundup-what-to-do-this-january-in-the-palm-beaches) is 2027 content; gave Battle of the Bands venue (Flagler Credit Union Stadium) and Artisans Jan 14-17."
    },
    {
     "name": "Box Office Ticket Sales venue pages",
     "url": "https://www.boxofficeticketsales.com/venues/{the-box-2-0|boca-black-box-center-for-the-arts|the-funky-biscuit|the-studio-at-mizner-park|eleanor-r-baldwin-arena|crazy-uncle-mikes}",
-    "status": "works",
-    "tip": "Resale site; curl gives ld+json with dated shows per Boca venue; all in-range items duplicated existing or JamBase; good cross-check."
+    "status": "fails",
+    "tip": "Returned 919-byte block page for all venues this run."
    },
    {
     "name": "RateYourSeats event pages",
@@ -744,7 +726,79 @@
     "name": "Patch event pages",
     "url": "https://patch.com/florida/boca-raton/calendar/event/{yyyymmdd}/{uuid}/{slug}",
     "status": "works",
-    "tip": "ld+json gives real address; several Boca Patch listings are actually in Pompano or Delray."
+    "tip": "No ld+json now; __NEXT_DATA__ mainContent.item has displayDate (UTC), address and eventSiteUrl."
+   },
+   {
+    "name": "Visit Palm Beaches top-event page",
+    "url": "https://www.thepalmbeaches.com/top-event/{slug}",
+    "status": "works",
+    "tip": "WebFetch; Artisans of Wine & Food Jan 14-17, 2027 with og:image; no sub-event times."
+   },
+   {
+    "name": "Kobrand Artisans event info",
+    "url": "https://www.kobrandwineandspirits.com/event-info/boca-raton-artisans-of-wine-food/",
+    "status": "works",
+    "tip": "Confirms Jan 14-17, 2027 only; no times or prices."
+   },
+   {
+    "name": "EventVesta event pages",
+    "url": "https://eventvesta.com/events/{id}",
+    "status": "works",
+    "tip": "Mirror of Fever events with time and price; no city listing URL (city paths 404)."
+   },
+   {
+    "name": "Visit Palm Beaches WP JSON API",
+    "url": "https://www.thepalmbeaches.com/wp-json/wp/v2/",
+    "status": "fails",
+    "tip": "Cloudflare 403 via curl."
+   },
+   {
+    "name": "Boca Raton Tribune events directory",
+    "url": "https://www.bocaratontribune.com/events/",
+    "status": "untried",
+    "tip": "curl 200 with 34 events this month; local paper so left to boca_official."
+   },
+   {
+    "name": "Ticket Tailor search",
+    "url": "https://www.tickettailor.com/events/search?q=boca",
+    "status": "empty",
+    "tip": "No Boca Raton events in results."
+   },
+   {
+    "name": "Posh.vip explore",
+    "url": "https://posh.vip/explore",
+    "status": "empty",
+    "tip": "National nightlife list; no Boca items; search found none."
+   },
+   {
+    "name": "Peatix / Eventzilla / Eventsfy / StayHappening search",
+    "url": "https://peatix.com/search?q=boca%20raton ; https://www.eventzilla.net/search?q=boca%20raton ; https://www.eventsfy.com/boca-raton ; https://www.stayhappening.com/boca-raton",
+    "status": "fails",
+    "tip": "All 404."
+   },
+   {
+    "name": "WLRN community calendar",
+    "url": "https://www.wlrn.org/community-calendar",
+    "status": "empty",
+    "tip": "JS widget; no events in HTML."
+   },
+   {
+    "name": "Sun Sentinel / Palm Beach Post calendars",
+    "url": "https://calendar.sun-sentinel.com/ ; https://www.palmbeachpost.com/things-to-do/",
+    "status": "fails",
+    "tip": "Connection failure / 402 paywall."
+   },
+   {
+    "name": "FairsAndFestivals Boca Raton Fine Art Show",
+    "url": "https://www.fairsandfestivals.net/events/details/2027-boca-raton-fine-art-show",
+    "status": "empty",
+    "tip": "Jan 23-24, 2027 at Sanborn Square, just after range."
+   },
+   {
+    "name": "Boca Post MLK article",
+    "url": "https://bocapost.com/events/boca-raton-mlk-day-to-feature-unity-march-mizner-park-events-and-free-tree-giveaway/",
+    "status": "fails",
+    "tip": "January 2026 article (old year); no 2027 MLK details found."
    }
   ],
   "boca_official": [
@@ -752,37 +806,37 @@
     "name": "City of Boca Raton calendar (day view)",
     "url": "https://www.myboca.us/calendar.aspx?view=list&year={yyyy}&month={m}&day={d}",
     "status": "works",
-    "tip": "Dec 13-Jan 12 gave 147 items (68 new EIDs vs existing); Jan 6-12 has boards, Seafood Fest Jan 9, Explorium and SSP classes; no Night Market in Jan."
+    "tip": "Dec 20-Jan 19 gave 131 items (126 kept); parse eventDetails(ID) not EID= since rec classes link to WebTrac; Jan 13-19 adds MLK Day Jan 18, To Life Jan 15-17."
    },
    {
     "name": "City event detail",
     "url": "https://www.myboca.us/Calendar.aspx?EID={id}",
     "status": "works",
-    "tip": "68 sequential curls at 1.2s OK; parse text after \"Event Details View Map\" for Address/Cost."
+    "tip": "curl 1.1s apart OK for 131 EIDs; regex 'Address: (.*?FL \\d{5})' and 'Cost:'."
    },
    {
     "name": "Boca Raton Public Library LibCal AJAX list",
     "url": "https://bocalibrary.libcal.com/ajax/calendar/list?c=-1&date={yyyy-mm-dd}&perpage=100&page=1&audience=&cats=&camps=&inc=0",
     "status": "works",
-    "tip": "Only 77 items Dec 13-Jan 12 (1-8/day); skip campus Virtual or empty; Dec 24 storytimes canceled."
+    "tip": "Per-day calls Dec 20-Jan 19 gave 75 items; Jan 13 and 15 empty; skip CANCELLED and campus Virtual."
    },
    {
     "name": "Palm Beach County Library BiblioCommons API",
     "url": "https://gateway.bibliocommons.com/v2/libraries/pbclibrary/events?startDate={yyyy-mm-dd}&endDate={yyyy-mm-dd}&limit=500",
     "status": "works",
-    "tip": "Weekly calls Dec 13-Jan 16 gave ~75 GLADESRD/WBOCA items; existing uses /v2/events/ URL form so dedupe by title+date+venue."
+    "tip": "Month-wide call returns 500 error; use 4-day windows (limit=200). 65 GLADESRD/WBOCA items Dec 20-Jan 19."
    },
    {
     "name": "The Coastal Star day list",
     "url": "https://thecoastalstar.com/events/list/on/{yyyy-mm-dd}",
     "status": "works",
-    "tip": "Dec 13-Jan 12: only new Boca item was Three Funny Jews Dec 24 at Studio at Mizner Park; Fallen Founders OLLI items are Jupiter."
+    "tip": "Event pages show 'Mon D, YYYY at/from HH:MM EST Location:' header; OLLI Boca and Boca Museum of Art items Jan 3-19 found."
    },
    {
     "name": "FAU Localist API",
     "url": "https://calendar.fau.edu/api/2/events?start={yyyy-mm-dd}&end={yyyy-mm-dd}&pp=100",
     "status": "works",
-    "tip": "Range call gave 21 items Dec 13-Jan 12; mostly internal or virtual; Theatre Lab rep through Dec 20."
+    "tip": "Range call: Theatre Lab trilogy Dec 20, Indigenuity opening Jan 14, Marcus Institute wellness classes; rest internal/virtual."
    },
    {
     "name": "FAU Arts calendar",
@@ -794,19 +848,19 @@
     "name": "Daggerwing Nature Center program calendar",
     "url": "https://discover.pbc.gov/parks/daggerwing/programcalendar.aspx",
     "status": "works",
-    "tip": "Still December only; no January programs posted as of Dec 13."
+    "tip": "Still December only as of Dec 20; no January programs posted."
    },
    {
     "name": "Crazy Uncle Mike's Beats calendar",
     "url": "https://crazyunclemikes.com/beats/",
     "status": "works",
-    "tip": "?ical=1 stops ~Jan 7; add &tribe-bar-date=2027-01-06 to get later dates."
+    "tip": "Tribe API crazyunclemikes.com/wp-json/tribe/events/v1/events?start_date=&end_date= returns full range (33 items)."
    },
    {
     "name": "The Funky Biscuit (own site)",
     "url": "https://www.funkybiscuit.com/",
     "status": "fails",
-    "tip": "curl 403 this run; Dec shows found on AllEvents/Observer."
+    "tip": "curl 403 again."
    },
    {
     "name": "Songkick venue calendar",
@@ -824,37 +878,31 @@
     "name": "Downtown Boca (CRA) calendar",
     "url": "https://www.downtownboca.org/m/calendar?startDate={yyyy-mm-dd}&endDate={yyyy-mm-dd}",
     "status": "works",
-    "tip": "www.downtownboca.org/m/calendar now 502; https://downtownboca.org/calendar works via curl (5 items Dec 6-Jan 5)."
+    "tip": "downtownboca.org/calendar.aspx?view=list&month={m}&year={yyyy} (CivicEngage) lists 15 Dec-Jan items, all duplicates of Studio/city."
    },
    {
     "name": "The Studio at Mizner Park (own site)",
     "url": "https://thestudioatmiznerpark.org/shows-events/",
     "status": "works",
-    "tip": "Only SawChuck Dec 31 in range; next Matt Stone Jan 15."
+    "tip": "ld+json on /shows-events/: SawChuck Dec 31, Matt Stone Jan 15, Remy Connor and Tara Cannistraci Jan 16; no prices on event pages."
    },
    {
     "name": "Wick Theatre ThunderTix",
     "url": "https://thewicktheatre.thundertix.com/events",
-    "status": "works",
-    "tip": "Event pages /events/{id} via WebFetch: From College to the Future of Broadway Dec 30 7:30 PM ($45/$25); Bullets Over Broadway from Jan 14."
+    "status": "fails",
+    "tip": "Cloudflare block via curl this run; use Arts in Boca (Bullets Over Broadway Jan 14-Feb 14)."
    },
    {
     "name": "Boca Raton Historical Society events",
     "url": "https://bocahistory.org/events/",
     "status": "works",
-    "tip": "Tribe API /wp-json/tribe/events/v1/events?start_date=&end_date= works; guided tours of The Boca Raton Dec 8, 22 ($29)."
-   },
-   {
-    "name": "Boca Raton Museum of Art events",
-    "url": "https://bocamuseum.org/visit/events",
-    "status": "fails",
-    "tip": "WebFetch permission not answered; curl 403. /art page lists Machu Picchu exhibit with no dates."
+    "tip": "Tribe API: tours Dec 22, Jan 12; Free Fun Saturday Jan 2; Town Hall Talk Jan 13; yoga Jan 19."
    },
    {
     "name": "Jewish Federation community calendar week",
     "url": "https://jewishboca.org/events/week/{yyyy-mm-dd}/",
     "status": "works",
-    "tip": "Tribe API: Ornstein talk Jan 10 at Temple Beth El (free), FDD at Boca Beach Chabad Dec 17; rest internal."
+    "tip": "Tribe API range: Ornstein talk Jan 10, Oct 7 survivor talk Jan 14 at Temple Beth El; rest internal."
    },
    {
     "name": "Israel Heart2Heart Comedy Heals",
@@ -866,19 +914,13 @@
     "name": "Levis JCC events",
     "url": "https://levisjcc.org/events",
     "status": "works",
-    "tip": "curl with browser UA OK; Adult U Watson Jan 11, Literary Afternoon Daskal Jan 12 (tickets.levisjcc.org links)."
-   },
-   {
-    "name": "Town Center at Boca Raton holiday page (Simon)",
-    "url": "https://www.simon.com/mall/town-center-at-boca-raton/stores/management-office/stream/its-a-holiday-thing-at-town-center-at-boca-raton-6291081",
-    "status": "works",
-    "tip": "WebFetch worked this run: magician+cocoa Dec 5/12/19, Pine Crest chorus Dec 14, Noon Years Eve Dec 31."
+    "tip": "curl OK: Klezmer Company Orchestra Dec 25 3 PM, Watson Jan 11, Literary Afternoons Jan 12 and 19 (Sinai Symphony Hall)."
    },
    {
     "name": "B'nai Torah Congregation events",
     "url": "https://www.btcboca.org/events/",
-    "status": "works",
-    "tip": "List page ld+json reaches ~Jan 2; use Tribe API (new entry) for later dates."
+    "status": "fails",
+    "tip": "502 on list page and Tribe API this run."
    },
    {
     "name": "Miami on the Cheap Chanukah roundup",
@@ -890,19 +932,13 @@
     "name": "Boca Raton Observer RSS",
     "url": "https://bocaratonobserver.com/search/event/upcoming-events/index.rss?page={n}",
     "status": "works",
-    "tip": "Pages 1-20 reach Apr 2027; Temple Beth El items are West Palm (2815 N Flagler); Funky Biscuit Jan 7, 9 found."
-   },
-   {
-    "name": "Lynn University events",
-    "url": "https://www.lynn.edu/events",
-    "status": "fails",
-    "tip": "403 on lynn.edu, events.lynn.edu; use Observer RSS."
+    "tip": "20 pages reach Jan 19; filter by detail ld+json; Temple Beth El 2815 N Flagler and Atha Yoga Shala (Seacrest 33444) are not Boca."
    },
    {
     "name": "Lynn athletics basketball schedules",
     "url": "https://lynnfightingknights.com/sports/{mens|womens}-basketball/schedule",
     "status": "works",
-    "tip": "Home Jan 2 and Jan 6 (Saint Leo, WBB 5:30, MBB 7:30); next home Jan 16."
+    "tip": "Home (de Hoernle): WBB Dec 20; MBB/WBB Jan 2, 6, 16."
    },
    {
     "name": "FAU sports schedules",
@@ -917,18 +953,6 @@
     "tip": "Client error this run."
    },
    {
-    "name": "Patch Boca Raton calendar",
-    "url": "https://patch.com/florida/boca-raton/calendar",
-    "status": "works",
-    "tip": "Truffle dinner Dec 10, My Wife Sent Me comedy Dec 20; some listings lack event links."
-   },
-   {
-    "name": "Fever Candlelight Boca Raton",
-    "url": "https://feverup.com/en/boca-raton-fl-us/candlelight",
-    "status": "works",
-    "tip": "curl OK; Dec 18 two Christmas shows at St Gregory's, Dec 19 two at Studio at Mizner Park; ids at feverup.com/m/{id}."
-   },
-   {
     "name": "St. Gregory's Episcopal Church",
     "url": "https://www.stgregorysepiscopal.org/",
     "status": "works",
@@ -938,13 +962,13 @@
     "name": "Boca Green Market (own site)",
     "url": "https://bocagreenmarket.com/",
     "status": "works",
-    "tip": "Every Sunday 9-1, Sep 27-May 2 at 5th Ave Shops; free."
+    "tip": "Every Sunday 9-1 Sep 27-May 2 at 5th Ave Shops."
    },
    {
     "name": "BocaRaton.com events",
     "url": "https://bocaraton.com/events/",
     "status": "works",
-    "tip": "Loving Bingo every Thursday at The Vine."
+    "tip": "Loving Bingo every Thursday 6 PM at The Vine; skipped Dec 24/31 (holidays, unconfirmed)."
    },
    {
     "name": "City Night Market page",
@@ -956,7 +980,7 @@
     "name": "Barrel of Monks all-events",
     "url": "https://barrelofmonks.com/all-events/",
     "status": "works",
-    "tip": "List only to Dec 19; nothing new."
+    "tip": "ld+json: Brotherhood night Jan 4, Comedy Attic Jan 9."
    },
    {
     "name": "Boca Raton Tribune community calendar",
@@ -971,12 +995,6 @@
     "tip": "Client error."
    },
    {
-    "name": "The Palm Beaches holiday press release",
-    "url": "https://www.thepalmbeaches.com/press-releases/holiday-happenings-in-the-palm-beaches-2026",
-    "status": "works",
-    "tip": "Good holiday overview for all three cities (Willow run Dec 4-20, Caring Santa)."
-   },
-   {
     "name": "Holiday Street Parade city page",
     "url": "https://www.myboca.us/1465/Holiday-Street-Parade",
     "status": "works",
@@ -986,7 +1004,7 @@
     "name": "ACG South Florida Coffee Connections",
     "url": "https://www.acg.org/node/159110",
     "status": "works",
-    "tip": "December edition Dec 1, 8 AM at Narbona."
+    "tip": "January 2027 edition: www.acg.org/node/162755, Jan 5 8 AM at Narbona."
    },
    {
     "name": "Boca Raton Regional Hospital maternity (Eventbrite organizer)",
@@ -1106,7 +1124,7 @@
     "name": "Mizner Park Amphitheater (city page)",
     "url": "https://www.myboca.us/2831",
     "status": "works",
-    "tip": "/2831/Mizner-Park-Amphitheater: Tuba Christmas Dec 13, pep rally Dec 17, Seafood Fest Jan 9, Beer Wine Spirits Fest Jan 23."
+    "tip": "Seafood Fest Jan 9, MLK Jan 18, Beer Wine Spirits Jan 23, Museum Art Festival Feb 6-7."
    },
    {
     "name": "Boca Raton Public Library LibCal HTML",
@@ -1172,13 +1190,13 @@
     "name": "FAU men's basketball schedule",
     "url": "https://fausports.com/sports/mens-basketball/schedule/text",
     "status": "works",
-    "tip": "Text dump pairs each opponent with the NEXT date; use embedded JSON (datetime + opponent-history slug). Home Dec 28, Dec 31, Jan 10 (Memphis 1 PM)."
+    "tip": "Text page now orders correctly: home Dec 28 1 PM, Dec 31 6 PM, Jan 10 1 PM."
    },
    {
     "name": "FAU women's basketball / volleyball schedule",
     "url": "https://fausports.com/sports/womens-basketball/schedule/text",
     "status": "works",
-    "tip": "Use embedded JSON; WBB home Dec 19, 20, 30 and Jan 9 (Tulsa 2 PM)."
+    "tip": "WBB home Dec 20 2 PM, Dec 30 7 PM, Jan 9 2 PM."
    },
    {
     "name": "FAU volleyball schedule announcement",
@@ -1205,34 +1223,16 @@
     "tip": "Embedded widget; use /events/."
    },
    {
-    "name": "Boca Black Box ShoWare",
-    "url": "https://bocablackbox.showare.com/",
-    "status": "empty",
-    "tip": "Own site bocablackbox.com is Next.js; embedded data has no Nov 22-29 dates."
-   },
-   {
     "name": "Palm Beach Culture venue page (Black Box)",
     "url": "https://www.palmbeachculture.com/venue/boca-black-box-center-for-the-arts/",
     "status": "empty",
     "tip": "No events listed."
    },
    {
-    "name": "allevents.in Boca Raton",
-    "url": "https://allevents.in/boca-raton",
-    "status": "works",
-    "tip": "Good breadth; category pages /boca-raton/{kids|music|festivals|medical|sanborn} also work. Verify addresses."
-   },
-   {
     "name": "Macaroni Kid Boca Raton",
     "url": "https://bocaraton.macaronikid.com/events",
     "status": "fails",
     "tip": "Client error."
-   },
-   {
-    "name": "Bandsintown Boca Raton",
-    "url": "https://www.bandsintown.com/c/boca-raton-fl",
-    "status": "empty",
-    "tip": "No dated listings in fetch."
    },
    {
     "name": "thepalmbeaches.com event page",
@@ -1295,12 +1295,6 @@
     "tip": "Only search results; not fetched."
    },
    {
-    "name": "Royal Palm Place / Bier Garten / Barrel of Monks",
-    "url": "https://allevents.in/boca-raton",
-    "status": "fails",
-    "tip": "royalpalmplace.com client error/bot check; use Barrel of Monks own site."
-   },
-   {
     "name": "Boca Raton Bowl / Spirit of Giving",
     "url": "https://bocaratonbowl.com/",
     "status": "works",
@@ -1329,12 +1323,6 @@
     "url": "https://calendar.fau.edu/department/osher_lifelong_learning_institute_boca_raton",
     "status": "empty",
     "tip": "No upcoming events listed; OLLI items show up on Coastal Star."
-   },
-   {
-    "name": "Palm Beach Illustrated organizer (Lynn)",
-    "url": "https://www.palmbeachillustrated.com/organizer/lynn-university/",
-    "status": "empty",
-    "tip": "Lynn events only through Nov 1, 2026."
    },
    {
     "name": "Lynn Lyric Competition (Observer)",
@@ -1418,7 +1406,7 @@
     "name": "Arts in Boca upcoming events",
     "url": "https://www.artsinboca.org/upcoming-events",
     "status": "works",
-    "tip": "?format=json upcoming list (250 items to May 2027); Jan 3-12 only Seafood Fest; all Dec items already in existing."
+    "tip": "?format=json: Bullets Over Broadway run, Music in the Museum Jan 17; rest duplicates."
    },
    {
     "name": "Boca Raton Children's Museum",
@@ -1469,12 +1457,6 @@
     "tip": "WAF blocks parallel curl; single thread with 1.2s sleep and backoff works (~29 min for 19 days, 18-49 pages/day). 320 Boca items; about 120 are daily scavenger hunts or debt/retirement junk."
    },
    {
-    "name": "Eventbrite event pages (ld+json)",
-    "url": "https://www.eventbrite.com/e/{id}",
-    "status": "works",
-    "tip": "Throttle 1/s; 5 cancellations caught via eventStatus."
-   },
-   {
     "name": "Eventbrite series parents to skip",
     "url": "https://www.eventbrite.com/e/{id}",
     "status": "works",
@@ -1505,12 +1487,6 @@
     "tip": "WebFetch OK; Dec 4 two shows at St. Gregory's with prices; next dates Dec 18-19."
    },
    {
-    "name": "Patch Boca calendar",
-    "url": "https://patch.com/florida/boca-raton/calendar",
-    "status": "works",
-    "tip": "Now carries City of Boca rec classes (no links) plus Candlelight event pages with eventvesta ticket links; event pages at /calendar/event/{yyyymmdd}/{uuid}/{slug}."
-   },
-   {
     "name": "Meetup find mirror",
     "url": "https://pro.meetup.com/find/us--fl--boca-raton/",
     "status": "works",
@@ -1525,8 +1501,8 @@
    {
     "name": "Songkick Funky Biscuit calendar",
     "url": "https://www.songkick.com/venues/1496413-funky-biscuit/calendar",
-    "status": "works",
-    "tip": "WebFetch /calendar: Wonderous Stories Dec 30-Jan 1, Sean Chambers Jan 2, Donna the Buffalo Jan 6."
+    "status": "fails",
+    "tip": "WebFetch permission not granted this run; curl 406."
    },
    {
     "name": "Songkick Sunset Cove calendar",
@@ -1994,13 +1970,13 @@
     "name": "Highland Beach town calendar",
     "url": "https://highlandbeach.us/calendar.aspx?view=list&year={yyyy}&month={m}&day={d}",
     "status": "empty",
-    "tip": "NEW: CivicPlus list renders no events; parallel curl gets SSL errors."
+    "tip": "Use highlandbeach-fl.municodemeetings.com instead (Jan 5, 12, 14 meetings)."
    },
    {
     "name": "Highland Beach Library page",
     "url": "https://highlandbeach.us/291/Library",
     "status": "works",
-    "tip": "Now /231/Library; Jan 14 Neil Diamond tribute next concert; weekly Wed 4:30 Small Fry, Sat 10:30 Toddler Time and Current Events."
+    "tip": "/231/Library: weekly Sat 10:30 Current Events and Toddler Time, Wed 4:30 Small Fry; Jan 14 Neil Diamond tribute 5:30 PM."
    },
    {
     "name": "Coastal Star Hanukkah roundup",
@@ -2015,16 +1991,10 @@
     "tip": "Boca has had no boat parade since 2023 (Boca Post, Dec 2025)."
    },
    {
-    "name": "Everyparent PBC detail pages",
-    "url": "https://www.everyparentpbc.org/things-to-do-detail/{slug}",
-    "status": "fails",
-    "tip": "curl 403."
-   },
-   {
     "name": "Lynn University events",
     "url": "https://www.lynn.edu/events/{slug}",
     "status": "fails",
-    "tip": "WebFetch client error, curl 403; use Observer RSS."
+    "tip": "lynn.edu blocked; Lynn Conservatory January concerts not found."
    },
    {
     "name": "The Journey Church Christmas page",
@@ -2041,20 +2011,14 @@
    {
     "name": "Boca Black Box ShoWare home",
     "url": "https://bocablackbox.showare.com/",
-    "status": "empty",
-    "tip": "NEW: calendar loads by JS; no listings in HTML."
+    "status": "works",
+    "tip": "NEW endpoint: /include/widgets/events/performancelist.asp?action=perf&fromDate=MM/DD/YYYY&toDate=MM/DD/YYYY&listPageSize=50&page=N gives JSON with prices; 60 performances in range."
    },
    {
     "name": "Funky Biscuit Eventim/SeeTickets white label",
     "url": "https://wl.seetickets.us/FunkyBiscuit",
     "status": "works",
-    "tip": "First 12 shows only; AJAX pagination returns an Eventim queue page."
-   },
-   {
-    "name": "Boca Raton Observer detail pages (curl)",
-    "url": "https://bocaratonobserver.com/events/{slug}/?occ_dtstart={iso}",
-    "status": "works",
-    "tip": "NEW: curl OK; ld+json location gives city to filter out Palm Beach/Jupiter/Aventura items."
+    "tip": "First 12 shows (Dec 20-31) only; pagination returns queue page; event pages 302."
    },
    {
     "name": "Boca Magazine holiday roundup",
@@ -2102,13 +2066,13 @@
     "name": "Temple Beth El Tribe API",
     "url": "https://tbeboca.org/wp-json/tribe/events/v1/events?start_date={yyyy-mm-dd}&end_date={yyyy-mm-dd}",
     "status": "fails",
-    "tip": "NEW: 403."
+    "tip": "403 again."
    },
    {
     "name": "LEGOLAND Florida blog Boca Christmas guide 2026",
     "url": "https://www.legoland.com/florida/blog/christmas-things-to-do-in-boca-raton/",
     "status": "works",
-    "tip": "NEW: 2026 guide confirms Town Center Noon Year's Eve Dec 31 10 AM-noon and Merry in Mizner dates."
+    "tip": "Only Town Center Noon Year's Eve Dec 31 and Santa photos through Dec 24 in range."
    },
    {
     "name": "LEGOLAND Florida blog Hanukkah guide 2026",
@@ -2132,7 +2096,7 @@
     "name": "Boca Raton Bowl events page",
     "url": "https://bocaratonbowl.com/events/",
     "status": "works",
-    "tip": "NEW: bowl week schedule with public events marked."
+    "tip": "2026 bowl was Dec 18 (before range)."
    },
    {
     "name": "Advent Church Boca events",
@@ -2210,7 +2174,7 @@
     "name": "Lynn Live at Lynn 2026-27 (BusinessWire, secure host)",
     "url": "https://secure.businesswire.com/news/home/20260901814976/en/Lynn-University-Unveils-202627-Live-at-Lynn-Performances",
     "status": "fails",
-    "tip": "NEW: redirects to www.businesswire.com whose WebFetch permission timed out again."
+    "tip": "Redirect to www.businesswire.com; WebFetch permission not granted."
    },
    {
     "name": "Boca Beach Chabad site",
@@ -2270,7 +2234,109 @@
     "name": "American Arenas Boca January",
     "url": "https://americanarenas.com/city/boca-raton-events/january/",
     "status": "works",
-    "tip": "Confirms FAU MBB vs Memphis Jan 10 1 PM; Black Box Jan 2/8/11 and Funky Biscuit Jan shows (lead list)."
+    "tip": "Lead list only (20 of 69 shown); confirmed via Black Box ShoWare API."
+   },
+   {
+    "name": "Boca Black Box ShoWare performance list API",
+    "url": "https://bocablackbox.showare.com/include/widgets/events/performancelist.asp?action=perf&fromDate={mm/dd/yyyy}&toDate={mm/dd/yyyy}&listPageSize=50&page={n}",
+    "status": "works",
+    "tip": "NEW: JSON with EventID, time, venue (main room vs Box 2.0), min/max price; 60 shows Dec 20-Jan 19."
+   },
+   {
+    "name": "Highland Beach Municode meetings portal",
+    "url": "https://highlandbeach-fl.municodemeetings.com/",
+    "status": "works",
+    "tip": "Home table lists Town Commission Jan 5, Special Magistrate Jan 12, Planning Board Jan 14."
+   },
+   {
+    "name": "OLLI at FAU Boca course catalog",
+    "url": "https://olli.fau.edu/ollifau/course/course.aspx?catId=13",
+    "status": "works",
+    "tip": "Regex Location/Fees/Date/Time/Building blocks; 22 Boca lectures Jan 6-19 (none Dec 20-Jan 5)."
+   },
+   {
+    "name": "Advent Church Boca Raton Christmas page",
+    "url": "https://adventchurchboca.org/christmas",
+    "status": "works",
+    "tip": "NEW: Christmas Eve 4 PM family, 6 PM contemporary, 11 PM traditional (no year printed; 2026/12 uploads)."
+   },
+   {
+    "name": "Spanish River Church Christmas page",
+    "url": "https://www.spanishriver.com/christmas",
+    "status": "works",
+    "tip": "NEW: Christmas Eve pre-registration page; times already in existing."
+   },
+   {
+    "name": "Boca church site probe (Dec 2026)",
+    "url": "https://www.stgregorysepiscopal.org/ ; https://bocachurch.org/ ; https://ascensionboca.org/ ; https://fumcbr.org/ ; https://www.stpaulboca.org/ ; https://stjudeboca.org/ ; https://www.cbiboca.org/",
+    "status": "empty",
+    "tip": "NEW: only St. Gregory's lists Christmas times (already covered); sjaboca, fpcboca, stlucyhb, calvarychapelboca, bocachabad unreachable."
+   },
+   {
+    "name": "FairsAndFestivals Strawberry Festival 2027",
+    "url": "https://www.fairsandfestivals.net/events/details/2027-south-florida-strawberry-festival",
+    "status": "works",
+    "tip": "NEW: Jan 15-18, 2027 at South County Regional Park; daily hours; no prices."
+   },
+   {
+    "name": "Boca Raton Observer Strawberry Festival",
+    "url": "https://bocaratonobserver.com/events/south-florida-strawberry-festival-1/?occ_dtstart=2027-01-15T00:00",
+    "status": "works",
+    "tip": "NEW: fifth year, Jan 15-18, 12551 Glades Rd."
+   },
+   {
+    "name": "Florida Theater On Stage South Florida calendar",
+    "url": "https://www.floridatheateronstage.com/test-south-florida-theater-calendar-october-2020-v1",
+    "status": "works",
+    "tip": "NEW: good theater lead list; it lists Crossing Delancey Jan 13-31 but JCC tickets show Jan 30-Feb 20, so verify."
+   },
+   {
+    "name": "Levis JCC theater page and box office",
+    "url": "https://tickets.levisjcc.org/events/{slug}",
+    "status": "works",
+    "tip": "NEW: performance= params give exact dates and prices; Crossing Delancey is Jan 30-Feb 20 (out of range)."
+   },
+   {
+    "name": "Visit Palm Beaches NYE blog 2026",
+    "url": "https://www.thepalmbeaches.com/blog/ring-new-year-palm-beaches",
+    "status": "empty",
+    "tip": "NEW: 2026-27 edition but no Boca listings."
+   },
+   {
+    "name": "Palm Beach Illustrated Lynn University organizer",
+    "url": "https://www.palmbeachillustrated.com/organizer/lynn-university/",
+    "status": "empty",
+    "tip": "NEW: only Sep-Nov 2026 Lynn events."
+   },
+   {
+    "name": "Boca Raton Observer Meat Market NYE pages",
+    "url": "https://bocaratonobserver.com/events/step-inside-new-year-studio-54-glam-meat-market-boca-raton/",
+    "status": "fails",
+    "tip": "NEW: stale (2025/2026 NYE); no 2026-27 listing."
+   },
+   {
+    "name": "Greater Boca Raton Chamber GrowthZone calendar",
+    "url": "https://thegreaterbocaratonchamberofcommerce.growthzoneapp.com/chamber-events-calendar/details/{slug}",
+    "status": "empty",
+    "tip": "NEW: only January 2026 breakfast found by search; no Jan 2027 event yet."
+   },
+   {
+    "name": "Coastal Star finding-faith holiday roundup",
+    "url": "https://thecoastalstar.com/profiles/blogs/finding-faith-ten-festive-picks-for-celebrating-christmas-and-han",
+    "status": "fails",
+    "tip": "NEW: 2019 article, stale."
+   },
+   {
+    "name": "Boca Raton Museum of Art events (WebFetch)",
+    "url": "https://bocamuseum.org/visit/events",
+    "status": "fails",
+    "tip": "WebFetch permission not granted; use Coastal Star museum listings."
+   },
+   {
+    "name": "FAU University Tickets",
+    "url": "https://fauevents.universitytickets.com/",
+    "status": "fails",
+    "tip": "NEW: Cloudflare challenge (403)."
    }
   ],
   "boynton_all": [
@@ -2278,13 +2344,13 @@
     "name": "City of Boynton Beach calendar (Dec list)",
     "url": "https://boynton-beach.org/calendar.aspx?view=list&year={yyyy}&month={m}&CID=0",
     "status": "works",
-    "tip": "curl list view month=12 (2026) and month=1 (2027); Jan adds Game Day Jan 6, Good Day Market Jan 10 (Arts & Makers), Brown Bag Lecture Jan 11; city shows a Dec 14 3D printing that LibCal lists Dec 21."
+    "tip": "curl month=12 & month=1: Jan adds Sip & Paint Jan 15, Oceanfront Bark Jan 16, CRA Advisory Jan 7, CRA Board + Commission Jan 19; GDM only Jan 10 and Jan 24 (biweekly)."
    },
    {
     "name": "City event detail pages",
     "url": "https://boynton-beach.org/Calendar.aspx?EID={eid}",
     "status": "works",
-    "tip": "curl Calendar.aspx?EID=: 3001 Brown Bag lecture Jan 11, 2833 Good Day Market Jan 10 at 129 E Ocean Ave."
+    "tip": "curl EID=2887 Sip & Paint ($52/$69), 2772 Oceanfront Bark Jan 16; EID=2451 MLK breakfast is Jan 2026 (old), no 2027 MLK item yet."
    },
    {
     "name": "City Holidays in Boynton Beach page",
@@ -2314,7 +2380,7 @@
     "name": "Eventeny First Friday band applications",
     "url": "https://www.eventeny.com/events/vendor/?id=32878",
     "status": "empty",
-    "tip": "First Friday @5 runs Jan-Nov only; no Dec 4 First Friday."
+    "tip": "2027 application says First Friday Jan-Nov at SE 1st Ave & SE 1st St, but no January 2027 date published (2026 Jan edition was Jan 9)."
    },
    {
     "name": "FairsAndFestivals Winter 1st Friday",
@@ -2332,7 +2398,7 @@
     "name": "Boynton Beach City Library iCal feed",
     "url": "https://bbflpl.libcal.com/ical_subscribe.php?src=p&cid=15277",
     "status": "works",
-    "tip": "curl; now runs to Jan 12: Crafting in the Library Jan 6, Movie & Board Games Night Jan 7, Teen Advisory Board Jan 9, Brown Bag Jan 11; closed Dec 24, Jan 1-2."
+    "tip": "curl; runs into Feb; Jan adds Hand Crafted Greeting Cards Jan 13, Throwback Thursday Jan 14; CareerSource Dec 22/29 titled NOT ON SITE; closed Dec 24, Jan 1-2, Jan 18."
    },
    {
     "name": "Boynton LibCal week view",
@@ -2344,25 +2410,25 @@
     "name": "PBC Library West Boynton branch",
     "url": "https://pbclibrary.bibliocommons.com/v2/events?locations=WBOYNTON&startDate={start}&endDate={end}",
     "status": "works",
-    "tip": "Use the gateway API (see Bibliocommons entry); Jan 6-12 storytimes, chess, estate-planning talk Jan 12."
+    "tip": "Via gateway API; Jan 13-19 adds Johnny Cash tribute Jan 14, foot pain talk Jan 15, Book Discussion and Truman show Jan 19."
    },
    {
     "name": "PBC Library Canyon branch",
     "url": "https://pbclibrary.bibliocommons.com/v2/events?locations=CANYON&startDate={start}&endDate={end}",
     "status": "works",
-    "tip": "Gateway API; Jan 6-12 Tod Squad, ARF reading dogs Jan 7, Teen D&D Jan 9, STEM Club Jan 12."
+    "tip": "Via gateway API; Jan 13-19 adds Hadassah talk, Board Game Social, Pokemon clubs, Excel class, Presidents show Jan 17, teen sewing Jan 19."
    },
    {
     "name": "Green Cay Nature Center program calendar",
     "url": "https://discover.pbc.gov:443/parks/GreenCay/Public.aspx",
     "status": "works",
-    "tip": "curl; Archery 101 Dec 19 & Jan 9, Bird Talk Dec 26, Animal Keeper Jan 2, Children's Program Jan 7, Science for Seniors Jan 8; weekly feedings Thu/Sat, encounters Fri, ethnobotany Sat 11."
+    "tip": "curl; Jan: Animal Keeper Jan 2, Children's Jan 7, Science for Seniors Jan 8/22, Archery Jan 9, Wetland Birds Jan 16; weekly feedings Thu 2:15/Sat 10 & 2:15, encounters Fri 2:15, ethnobotany Sat 11."
    },
    {
     "name": "AllEvents Boynton December",
     "url": "https://allevents.in/boynton-beach/december",
     "status": "works",
-    "tip": "curl /december, /january plus ~40 category pages; parse ld+json; new: Sole Mio holiday brunch Dec 20, Santa Goose Dec 22, Try Archery Dec 29, Howi Spangler Jan 7, Soul karaoke Thu."
+    "tip": "curl /december, /january + 19 categories x3; parse ld+json (171 events); new Jan items: terrariums Jan 12, vinyl paint Jan 13, Horsepower Social and Book Bedazzling Jan 16."
    },
    {
     "name": "AllEvents Boynton main page",
@@ -2380,7 +2446,7 @@
     "name": "HappeningNext Boynton",
     "url": "https://happeningnext.com/boynton+beach",
     "status": "works",
-    "tip": "curl; all 24 items duplicated AllEvents this run."
+    "tip": "curl; new: Ocean One Construction Job Fair Jan 14 at City Hall; rest duplicate AllEvents."
    },
    {
     "name": "European Christmas Market FL",
@@ -2428,13 +2494,7 @@
     "name": "Chabad of Greater Boynton",
     "url": "https://www.chabadboynton.com/events/winter",
     "status": "works",
-    "tip": "curl /events: Challah Shack Fancy Jan 7 7-9 PM (women); RCS Lesson 3 Jan 13."
-   },
-   {
-    "name": "Chabad of West Boynton",
-    "url": "https://www.chabadwestboynton.com/",
-    "status": "fails",
-    "tip": "Cloudflare challenge via curl."
+    "tip": "curl /events: Challah Shack Fancy Jan 7, RCS Lesson 3 Jan 13 7:30 PM; nothing else in range."
    },
    {
     "name": "Miami on the Cheap PBC Chanukah roundup 2026",
@@ -2495,12 +2555,6 @@
     "url": "https://www.reverbnation.com/{band}/events",
     "status": "works",
     "tip": "Useful to verify band gigs; Solstice Reign has no Boynton date in range."
-   },
-   {
-    "name": "Boynton Beach Mall events",
-    "url": "https://www.boyntonbeachmall.com/events",
-    "status": "fails",
-    "tip": "curl /events now 403; Santa and Paws & Claus also on AllEvents."
    },
    {
     "name": "Two Georges (squarespace mirror)",
@@ -2571,8 +2625,8 @@
    {
     "name": "PBC Parks amphitheaters events",
     "url": "https://discover.pbc.gov/parks/amphitheaters/Lists/Events",
-    "status": "works",
-    "tip": "NewsDispForm.aspx?ID=418 confirms Legends on the Lawn: Soundsations Dec 19 7-9pm Canyon Amphitheater, free."
+    "status": "empty",
+    "tip": "AllItems.aspx lists no Canyon concerts after Dec 19; Legends on the Lawn page lists only Nov 21 and Dec 19."
    },
    {
     "name": "PBC Parks WebTrac",
@@ -2584,7 +2638,7 @@
     "name": "Schoolhouse Children's Museum events",
     "url": "https://www.schoolhousemuseum.org/events.html",
     "status": "empty",
-    "tip": "Next big event Family Fun Day Jan 23 2027 (out of range); Winter Workshop Dec 18 via AllEvents."
+    "tip": "Family Fun Day Jan 23 2027 (out of range); no January class dates on MK/AllEvents."
    },
    {
     "name": "South Florida PBS events",
@@ -2680,7 +2734,7 @@
     "name": "Eventbrite Florida Blue organizer",
     "url": "https://www.eventbrite.ca/o/florida-blue-31569052235",
     "status": "works",
-    "tip": "No Palm Beach Center events Nov 15-22 visible ('Show more' not expanded)."
+    "tip": "curl /o/florida-blue-31569052235 lists statewide centers; Boynton items already in per-day scrape (self-care talk Jan 13)."
    },
    {
     "name": "Bandsintown Boynton",
@@ -2956,7 +3010,7 @@
     "name": "Bibliocommons gateway API (PBC Library)",
     "url": "https://gateway.bibliocommons.com/v2/libraries/pbclibrary/events?startDate={start}&endDate={end}&limit=100&page={n}",
     "status": "works",
-    "tip": "Dec 13-Jan 12 = 670 events, 7 pages; filter definition.branchLocationId CANYON/WBOYNTON; audienceIds map in entities.eventAudiences; 26 new Jan 6-12."
+    "tip": "Dec 20-Jan 19 = 676 events, 7 pages; 70 at CANYON/WBOYNTON; nothing on Jan 18 (MLK closure)."
    },
    {
     "name": "City RSS calendar feed",
@@ -2968,7 +3022,7 @@
     "name": "Meetup find (curl, date range)",
     "url": "https://www.meetup.com/find/?location=us--fl--Boynton%20Beach&source=EVENTS&eventType=inPerson&distance=fiveMiles&customStartDate={start}T00%3A00%3A00-05%3A00&customEndDate={end}T23%3A59%3A00-05%3A00",
     "status": "empty",
-    "tip": "Dec 13-Jan 12: 19 events, all private homes, outings or no venue."
+    "tip": "Dec 20-Jan 19: 12 events, all private homes, no venue or outings elsewhere."
    },
    {
     "name": "Eventbrite AU senior-events Boynton",
@@ -2998,7 +3052,7 @@
     "name": "Jewish Federation tribe events API",
     "url": "https://jewishpb.org/wp-json/tribe/events/v1/events?start_date={start}&end_date={end}&per_page=50",
     "status": "works",
-    "tip": "Dec 13-Jan 12: only Torat Emet Cantor's Concert Dec 13 is in Boynton."
+    "tip": "Dec 20-Jan 19: only Temple Shaarei Shalom Scholar in Residence (Robert Watson) Jan 13 is in Boynton."
    },
    {
     "name": "Audubon Everglades tribe events API",
@@ -3015,8 +3069,8 @@
    {
     "name": "St. Joseph's Episcopal Church",
     "url": "https://www.stjoesweb.org",
-    "status": "empty",
-    "tip": "NEW. Only the Dec 17 candlelight ticket link; Christmas Eve pageant only on a 2019 article, not added."
+    "status": "works",
+    "tip": "Site links a public Google Calendar (stjoeschurch@gmail.com) with Christmas Eve/Day and NYD services; see new entry."
    },
    {
     "name": "Christ Fellowship Christmas page",
@@ -3029,12 +3083,6 @@
     "url": "https://www.ffea.com/events/2025/snapshots-with-santa",
     "status": "empty",
     "tip": "NEW. Only 2025 dates (Dec 4/11/18 2025); no 2026 page."
-   },
-   {
-    "name": "PBC amphitheater event item pages",
-    "url": "https://discover.pbc.gov/parks/amphitheaters/Lists/Events/NewsDispForm.aspx?ID={id}",
-    "status": "works",
-    "tip": "NEW. ID=418 Soundsations Dec 19; ID=417 Nov 21."
    },
    {
     "name": "HappeningNext event pages",
@@ -3058,7 +3106,7 @@
     "name": "Banana Boat Boynton live music",
     "url": "https://bananaboatboynton.com/live-music/",
     "status": "works",
-    "tip": "curl; list still ends Dec 31 (Heavyweights NYE); Jan 10 Samantha Russell Duo found on AllEvents."
+    "tip": "curl; list still ends Dec 31 (Heavyweights NYE); no January bands posted yet."
    },
    {
     "name": "Eventbrite Boynton keyword per day",
@@ -3070,7 +3118,7 @@
     "name": "Eventbrite Boynton all-events per day",
     "url": "https://www.eventbrite.com/d/fl--boynton-beach/all-events/?start_date={date}&end_date={date}&page={n}",
     "status": "works",
-    "tip": "ebday.py: curl __SERVER_DATA__, 3 threads, ~20-40 pages/day, no blocks; filter primary_venue.address.city; new: Stretch & Worship Dec 19, breathwork Dec 21, TPN lunch Jan 6, Jan recurring nights."
+    "tip": "ebday.py curl __SERVER_DATA__ 3 threads, 12-40 pages/day, no blocks; 63 Boynton hits Dec 20-Jan 19; Murphy's trivia ends Jan 3, bingo/How Ya Dough'n/Major's Mon continue."
    },
    {
     "name": "Eventbrite event pages (series children)",
@@ -3082,13 +3130,13 @@
     "name": "Copperpoint simple-calendar AJAX",
     "url": "https://copperpointbrewingcompany.com/wp-admin/admin-ajax.php (POST action=simcal_default_calendar_draw_grid&month={m}&year={yyyy}&id=16184)",
     "status": "works",
-    "tip": "Dec and Jan grids: only happy hour, food trucks and known special events (sushi class Dec 15, paint night Dec 21); taproom closed Dec 20 and 25."
+    "tip": "Jan grid only happy hour and food trucks; taproom closed Dec 20, 25; Dec 24 12-6pm."
    },
    {
     "name": "Macaroni KID Boynton events JSON",
     "url": "https://boyntonbeach.macaronikid.com/events",
     "status": "works",
-    "tip": "curl; JSON after {\"tz\"; mostly library programs; Barnes & Noble Sat storytime Jan 9."
+    "tip": "curl; 439 events; Barnes & Noble Sat 10:30 storytime Dec 26-Jan 16; rest are library duplicates."
    },
    {
     "name": "Patch new calendar Boynton",
@@ -3112,7 +3160,7 @@
     "name": "Christ Fellowship Christmas site",
     "url": "https://christmasatcf.com",
     "status": "fails",
-    "tip": "NEW. Location times load via JS."
+    "tip": "christmasatcf.com service times load via JS; curl has no times."
    },
    {
     "name": "Boynton CRA artcalendar",
@@ -3124,7 +3172,7 @@
     "name": "Arts & Cultural Center Presents",
     "url": "https://boynton-beach.org/528/Arts-Cultural-Center-Presents",
     "status": "empty",
-    "tip": "Redirects to /528/Arts-Cultural-Center-Presents; still Stay Tuned."
+    "tip": "Still Stay Tuned For Upcoming Events."
    },
    {
     "name": "Eventeny Good Day Market Boynton",
@@ -3190,7 +3238,7 @@
     "name": "Elmo's Rock Bar calendar",
     "url": "https://www.elmosrockbar.com/calendar.html",
     "status": "empty",
-    "tip": "NEW. Calendar is a single image (November); NYE NSN show is on AllEvents."
+    "tip": "Calendar still only the December image."
    },
    {
     "name": "Schoolhouse Children's Museum weekly classes",
@@ -3232,7 +3280,7 @@
     "name": "Boynton Arts & Cultural Center adult classes",
     "url": "https://boynton-beach.org/526/Adult-Classes",
     "status": "works",
-    "tip": "NEW. Weekly class schedule with holiday skip dates (square dance Mon/Fri, line dance Thu/Sat, Talin Lyman art Sat/Thu, pastels Wed); Sip & Paint Jan 15."
+    "tip": "Skip dates: Castoffs no 12/25,1/1; adv square no 1/18; line dance & Thu painting no 12/24,12/31; Sat classes no 12/26,1/2; ceramics starts Jan 16; Sip & Paint 3rd Fridays."
    },
    {
     "name": "Boynton Arts & Cultural Center youth classes",
@@ -3250,13 +3298,13 @@
     "name": "Delray Ballroom SimpleTix storefront",
     "url": "https://thedelrayballroom.simpletix.com",
     "status": "works",
-    "tip": "NEW. curl works (thedelrayballroom, not delrayballroom); Peggy's Party Dec 28 6-10 PM, NYE salsa Dec 31."
+    "tip": "Only Peggy's Party Dec 28 and NYE salsa (SimpleTix says 9 PM-2 AM) in range."
    },
    {
     "name": "FWS Loxahatchee events (locations URL)",
     "url": "https://www.fws.gov/locations/arthur-r-marshall-loxahatchee-national-wildlife-refuge/events",
     "status": "works",
-    "tip": "NEW URL form; curl ok; Try Archery date conflicts (page says Tue Dec 20, AllEvents Dec 29 Tue)."
+    "tip": "curl; now has January: tram Mon-Sat 10am, sunrise walks Sun Jan 3-31, sunrise tram Jan 3, peaceful walks Thu Jan 7/14; no tram Dec 24-25; Try Archery is Tue Dec 29."
    },
    {
     "name": "Barrier Free 5K RunSignup",
@@ -3293,6 +3341,66 @@
     "url": "https://www.boyntonbeachmall.com/events",
     "status": "fails",
     "tip": "WebFetch permission not granted this run; curl 403."
+   },
+   {
+    "name": "St. Joseph's Episcopal public Google Calendar",
+    "url": "https://calendar.google.com/calendar/ical/stjoeschurch%40gmail.com/public/basic.ics",
+    "status": "works",
+    "tip": "NEW. curl ics; Christmas Eve 4 PM pageant, 6:30 band, 9:30 concert, 10 PM choral; Dec 25 and Jan 1 9:30 AM; Game Night 1st Fri."
+   },
+   {
+    "name": "Boynton Beach Community Church site",
+    "url": "https://www.bbcc.church/event/christmas-eve-at-bbcc",
+    "status": "works",
+    "tip": "NEW. curl; Christmas Eve Dec 24 4 & 6 PM at 9515 Boynton Beach Blvd; Bible studies start Jan 4 and Jan 19."
+   },
+   {
+    "name": "Bandsintown event pages (WebFetch)",
+    "url": "https://www.bandsintown.com/e/{id}",
+    "status": "empty",
+    "tip": "NEW. curl gets Cloudflare; WebFetch worked for one: CeCe Teneal Jan 9 at Valencia Bay Ballroom (private 55+ community, skipped)."
+   },
+   {
+    "name": "PBC Legends on the Lawn page",
+    "url": "https://discover.pbc.gov/parks/amphitheaters/Pages/Legends-on-the-Lawn.aspx",
+    "status": "empty",
+    "tip": "NEW. Canyon Amphitheater series lists only Nov 21 and Dec 19 2026; check for 2027 dates later."
+   },
+   {
+    "name": "Brass Tap Boynton events",
+    "url": "https://www.brasstapbeerbar.com/BoyntonBeach/events",
+    "status": "empty",
+    "tip": "NEW. Page has no event list; Horsepower Social Jan 16 came from AllEvents."
+   },
+   {
+    "name": "Palm Beach Illustrated event ical",
+    "url": "https://www.palmbeachillustrated.com/event/the-good-day-market-boynton-beach-farmers-market/{date}/?ical=1",
+    "status": "fails",
+    "tip": "NEW. 403 for every date via curl."
+   },
+   {
+    "name": "Two Georges events page (curl)",
+    "url": "https://www.twogeorgesrestaurant.com/boynton/events-specials",
+    "status": "works",
+    "tip": "WebFetch permission timed out; curl works: Wed trivia 7:30-9:30, bands listed only through Dec 31 (closed Dec 25)."
+   },
+   {
+    "name": "Eventeny 2027 First Friday application",
+    "url": "https://www.eventeny.com/events/vendor/?id=49808",
+    "status": "empty",
+    "tip": "NEW. Confirms 2027 First Friday runs Jan-Nov but gives no dates."
+   },
+   {
+    "name": "Church site domain guesses (St. Mark, FUMC, St. Thomas More)",
+    "url": "https://www.stmarkboynton.com",
+    "status": "fails",
+    "tip": "NEW. stmarkboynton.com 403; other guessed domains do not resolve."
+   },
+   {
+    "name": "Riviera Beach MLK parade jotform",
+    "url": "https://form.jotform.com/263264795317062",
+    "status": "empty",
+    "tip": "NEW. 2027 MLK parade Jan 16 is Riviera Beach, not Boynton; no 2027 Boynton MLK event found."
    }
   ],
   "delray_aggregators": [
@@ -3306,13 +3414,13 @@
     "name": "Eventbrite keyword search (date range)",
     "url": "https://www.eventbrite.com/d/fl--delray-beach/{delray|delray-beach|atlantic-avenue|holiday|kids|yoga}/?start_date=2026-11-25&end_date=2026-12-06&page={n}",
     "status": "works",
-    "tip": "delray + all-events keyword, weekly ranges pages 1-5 via curl with browser UA; WAF \"Whoops\" page at ~2KB, retry after 10-15s."
+    "tip": "Dec 20-Jan 19 2026-27: keyword 'delray' weekly ranges, pages 1-6 hold all Delray hits (7-10 regional only); parse __SERVER_DATA__; 99 Delray ids not in existing."
    },
    {
     "name": "Eventbrite event page JSON-LD",
     "url": "https://www.eventbrite.com/e/{id}",
     "status": "works",
-    "tip": "THRoW Trivia/Music Bingo Dec 16-Jan 11 and Hyatt Trivia Dec 17-Jan 7 all EventCancelled; Philip Corley Art/Health series EventPostponed."
+    "tip": "Dec 20-Jan 18: THRoW Trivia/Music Bingo and Hyatt Trivia still EventCancelled, Lil' Flockers Dec 20 cancelled, Open Mic at Dada Dec 25/Jan 15 and Philip Corley series EventPostponed."
    },
    {
     "name": "AllEvents category/date pages incl. --december/--november variants",
@@ -3324,43 +3432,43 @@
     "name": "AllEvents event page",
     "url": "https://allevents.in/delray-beach/{slug}/{id}",
     "status": "works",
-    "tip": "curl; JSON-LD plus data-slot-label (first 4 slots) for series; HN/AE ids map to Eventbrite ids (1000 prefix)."
+    "tip": "curl; JSON-LD start/end/status; some pages (ski-delray, Delray Beach Open sessions) have no Event JSON-LD, use HappeningNext mirror or page text."
    },
    {
     "name": "HappeningNext categories JSON-LD",
     "url": "https://happeningnext.com/delray+beach/{music|kids|art|parties|festivals|holiday|christmas|...}",
     "status": "works",
-    "tip": "curl --compressed; 13 categories gave 1 new item (Vatican Tattoo Toys for Tats Dec 6); event pages /event/{slug} show schedule text."
+    "tip": "new-year/music/parties gave a few THRoW DJ sets (Dec 26-27) not on AllEvents; event pages need URL-encoding of the o-macron."
    },
    {
     "name": "Patch (new) Delray calendar",
     "url": "https://new.patch.com/florida/delray-beach-fl/calendar?page=1",
     "status": "works",
-    "tip": "Single page (page param ignored) lists through mid-Jan but later items lose date headers; nothing new beyond AE."
+    "tip": "Lists through Jan 17; links out to source pages (luxuryguideusa.com, band sites); found Le Colonial Christmas Eve and Static at Hurricane Jan 2."
    },
    {
     "name": "Meetup find page",
     "url": "https://www.meetup.com/find/us--fl--delray-beach/",
     "status": "works",
-    "tip": "curl /find/us--fl--delray-beach/ JSON-LD (UTC times); new: Sunset Beach Yoga Atlantic Dunes Dec 13/20, FLASH solstice party Dec 19."
+    "tip": "Same 51 events as pro.meetup.com find page."
    },
    {
     "name": "The Coastal Star day listing",
     "url": "https://thecoastalstar.com/events/list/on/{date}",
     "status": "works",
-    "tip": "curl /events/list/on/{date} works; Dec 13-Jan 12 Delray items mostly already in existing; event pages give times/prices."
+    "tip": "Links now carry ?context=date- suffix; Dec 20-Jan 19 Delray items (Christmas Eve service OSS, Kwanzaa, NYE THRoW) all already in existing."
    },
    {
     "name": "RunSignup race search API",
     "url": "https://runsignup.com/Rest/races?format=json&state=FL&zipcode=33444&radius=10&start_date={date}&end_date={date_end}",
-    "status": "works",
-    "tip": "Dec 13-Jan 12 radius 8 of 33444: only Jingle Bell Jog Dec 19 for Delray (already in existing)."
+    "status": "empty",
+    "tip": "Dec 20-Jan 19 radius 8 of 33444: only Boca races (Boca 5K/10K Dec 27, Running for Roots Jan 10)."
    },
    {
     "name": "Yelp events Delray",
     "url": "https://www.yelp.com/events/delray-beach-fl-us/browse?start_date={yyyymmdd}&end_date={yyyymmdd}",
     "status": "empty",
-    "tip": "Dec 28-Jan 5: only an Elite-only Yelp event in Delray; rest Broward."
+    "tip": "Jan 10-19 browse page has no Delray event links."
    },
    {
     "name": "Eventeny location search",
@@ -3426,7 +3534,7 @@
     "name": "Eventbrite city search (date-filtered)",
     "url": "https://www.eventbrite.com/d/fl--delray-beach/all-events/?start_date={date}&end_date={date_end}&page={n}",
     "status": "works",
-    "tip": "curl works; parse window.__SERVER_DATA__ JSON (start_date/time/venue). Pages 1-12 fetched; filter excludes past days (no Nov 22)."
+    "tip": "all-events weekly ranges are ~49 pages regional; Delray only ~8% of results, use keyword 'delray' instead."
    },
    {
     "name": "Eventbrite category pages",
@@ -3474,7 +3582,7 @@
     "name": "AllEvents category pages",
     "url": "https://allevents.in/delray-beach/{category}",
     "status": "works",
-    "tip": "new-year/christmas/kids-family etc. region-wide; nothing new beyond per-date pages."
+    "tip": "art/festivals/sports/comedy/all?page=2-5 added 93 links, mostly out of range (Delray Beach Open Feb 12, Mar items); performing-arts page is mostly Arts Garage Jan-Apr."
    },
    {
     "name": "HappeningNext city",
@@ -3504,7 +3612,7 @@
     "name": "Meetup pro find page",
     "url": "https://pro.meetup.com/find/us--fl--delray-beach",
     "status": "works",
-    "tip": "pro.meetup.com/find/us--fl--delray-beach: 53 events; open each meetup.com event page for JSON-LD city. Delray adds: Lake Ida West Park holiday picnic Dec 13, NYD potluck Jan 1."
+    "tip": "51 events Dec 20-Jan 13; Delray adds: drum circle Dec 30, Tim Finnegans social Jan 2, pickup volleyball Jan 9, Ladies of D'Vine Jan 11. Many event pages lack JSON-LD, use find-page JSON-LD."
    },
    {
     "name": "Meetup topic find pages",
@@ -3750,7 +3858,7 @@
     "name": "AllEvents per-date pages",
     "url": "https://allevents.in/delray-beach/{yyyy-mm-dd}?page={n}",
     "status": "works",
-    "tip": "Best source again: per-date pages Dec 13-Jan 12 gave 208 Delray links (155 not in existing); curl event pages for slot labels, eventStatus, og:image."
+    "tip": "Dec 20-Jan 19 per-date pages gave 173 links; ?page=2,3 add nothing new. Event pages: JSON-LD + data-slot-label for series dates."
    },
    {
     "name": "AllEvents all-events pagination",
@@ -4039,32 +4147,122 @@
     "url": "https://www.eventbrite.com/d/fl--highland-beach/all-events/",
     "status": "empty",
     "tip": "Region-wide results only."
+   },
+   {
+    "name": "Luxury Guide USA happenings (Events Calendar API)",
+    "url": "https://luxuryguideusa.com/wp-json/tribe/events/v1/events?start_date={date}&end_date={date_end}&per_page=50",
+    "status": "works",
+    "tip": "South Florida luxury dining/events; 48 items Dec 20-Jan 19, only Delray item Le Colonial Christmas Eve Dec 24."
+   },
+   {
+    "name": "Static band site (Bandzoogle)",
+    "url": "https://staticrocks.com/event/5853354/790334507/static-rocks-hurricane-in-delray-first-saturday-of-the-month",
+    "status": "works",
+    "tip": "First-Saturday monthly show at Hurricane Bar & Lounge Delray (Jan 2 10 PM)."
+   },
+   {
+    "name": "do561 (DoStuff Palm Beach)",
+    "url": "https://do561.com/events",
+    "status": "fails",
+    "tip": "curl connection fails; WebFetch permission not granted."
+   },
+   {
+    "name": "Sofar Sounds Palm Beach",
+    "url": "https://www.sofarsounds.com/cities/palm-beach",
+    "status": "empty",
+    "tip": "JS shell, no Delray shows in HTML."
+   },
+   {
+    "name": "Goldstar search",
+    "url": "https://www.goldstar.com/search?q=delray",
+    "status": "empty",
+    "tip": "No Delray listings."
+   },
+   {
+    "name": "WPTV community calendar",
+    "url": "https://www.wptv.com/community-calendar",
+    "status": "empty",
+    "tip": "Page has no embedded event listings."
+   },
+   {
+    "name": "Cozymeal Delray cooking classes",
+    "url": "https://www.cozymeal.com/delray-beach/cooking-classes",
+    "status": "empty",
+    "tip": "Delray page lists chef classes held in Boca Raton/WPB (JSON-LD FoodEvent with locality); useful for boca, not Delray."
+   },
+   {
+    "name": "ClassPop Delray cooking classes",
+    "url": "https://www.classpop.com/delray-beach/cooking-classes",
+    "status": "empty",
+    "tip": "No Delray classes in HTML."
+   },
+   {
+    "name": "SeatGeek city/venue",
+    "url": "https://seatgeek.com/cities/delray-beach",
+    "status": "fails",
+    "tip": "403."
+   },
+   {
+    "name": "Pickleheads events",
+    "url": "https://www.pickleheads.com/events?location=delray-beach",
+    "status": "fails",
+    "tip": "403."
+   },
+   {
+    "name": "Givebutter explore",
+    "url": "https://givebutter.com/explore?q=delray",
+    "status": "fails",
+    "tip": "Redirects to fundraising-ideas page."
+   },
+   {
+    "name": "BroadwayWorld South Florida regional shows",
+    "url": "https://www.broadwayworld.com/south-florida/regionalshows.cfm",
+    "status": "fails",
+    "tip": "403."
+   },
+   {
+    "name": "SimpleTix / ShowClix / Ticketsauce search",
+    "url": "https://www.simpletix.com/search?q=delray",
+    "status": "fails",
+    "tip": "All 404 on search URLs."
+   },
+   {
+    "name": "Florida Weekly calendar",
+    "url": "https://www.floridaweekly.com/calendar/",
+    "status": "fails",
+    "tip": "404."
+   },
+   {
+    "name": "AllEvents performing-arts page",
+    "url": "https://allevents.in/delray-beach/performing-arts",
+    "status": "works",
+    "tip": "WebFetch ok; Arts Garage shows Jan-Apr 2027 (Harold Lopez-Nussa Jan 22 just past range)."
    }
   ],
   "delray_official": [
    {
     "name": "Downtown Delray Beach (DDA) events calendar",
     "url": "https://downtowndelraybeach.com/events/calendar",
-    "status": "works",
-    "tip": "Dec 13 curl: cards through Feb; in range adds Chris Thomas Jan 8 (Arts Garage) and GreenMarket Jan 9; no GreenMarket Jan 2."
+    "status": "fails",
+    "tip": "Dec 20 run: curl 403 and WebFetch permission timed out; use https://downtowndelraybeach.com/events (reachable via WebFetch) instead."
    },
    {
     "name": "DDA event detail pages",
     "url": "https://downtowndelraybeach.com/do/{slug}",
     "status": "works",
-    "tip": "Tree/Village page now lists hours by date range (Thu-Fri 5-9, Sat-Sun 1-9, Dec 19-23 daily, Dec 24-25 tree+carousel), ends Dec 27."
+    "tip": "WebFetch of /do/delrays-100-ft-christmas-tree-lighting returned an Oct stored copy (says through New Year's Day); /events list says Dec 24-25 5-9 PM tree+carousel only."
    },
    {
     "name": "DDA meetings",
     "url": "https://downtowndelraybeach.com/about/meetings",
-    "status": "works",
-    "tip": "Board meets 2nd Monday 12-3 PM; Jan 11 not yet posted."
+    "status": "fails",
+    "tip": "Dec 20: curl 403; not reachable this run."
    },
    {
     "name": "City of Delray Beach Legistar web API",
     "url": "https://webapi.legistar.com/v1/delraybeach/events?$filter=EventDate+ge+datetime'{yyyy-mm-dd}'+and+EventDate+le+datetime'{yyyy-mm-dd}'",
-    "status": "works",
-    "tip": "Dec 13-Jan 12: new Special Magistrate Dec 17 1:30 PM; nothing posted after Dec 17."
+    "status": "fails",
+    "tip": "Dec 20: curl 403 Access Denied (Akamai); WebFetch needs permission. No civic meetings collected."
    },
    {
     "name": "City of Delray Beach Legistar calendar page",
@@ -4082,7 +4280,7 @@
     "name": "City 100 Ft Christmas Tree page",
     "url": "https://www.delraybeachfl.gov/our-city/things-to-do/100-ft-christmas-tree",
     "status": "fails",
-    "tip": "WebFetch permission not granted this run; DDA tree page has the full hours instead."
+    "tip": "Not tried (city site blocked to curl, WebFetch needs permission)."
    },
    {
     "name": "City Creative Arts School $5 Studio Days",
@@ -4100,31 +4298,31 @@
     "name": "Old School Square events",
     "url": "https://delrayoldschoolsquare.com/events",
     "status": "works",
-    "tip": "?format=json upcoming[] ends Dec 27 then Feb; nothing new Jan 6-12."
+    "tip": "?format=json: Dec 23 Full Moon Yoga, Dec 24 Xmas Eve service, Dec 26 GreenMarket, Dec 27 MindTravel, Jan 9 River of Grass artist tour. JSON times are 1 hour late; trust event page <time> tags."
    },
    {
     "name": "Old School Square Cornell page",
     "url": "https://delrayoldschoolsquare.com/cornell",
     "status": "works",
-    "tip": "Wed 3:30-5 live music still listed (added Jan 6)."
+    "tip": "Wed 3:30-5 live music still listed; Cornell closed Jan 1."
    },
    {
     "name": "Old School Square yoga page",
     "url": "https://delrayoldschoolsquare.com/yoga-at-the-museum",
     "status": "works",
-    "tip": "Meditation Wed & Fri 11 AM $8 still listed; next Full Moon Yoga Feb 20."
+    "tip": "Meditation Wed & Fri 11 AM $8; also says winter GreenMarket every Saturday 9-2 from Oct 24."
    },
    {
     "name": "Arts Garage",
     "url": "https://artsgarage.org/events/",
     "status": "works",
-    "tip": "Tribe API 503s on first try, works on retry with smaller window; Jan 8-12: Chris Thomas, Yacht Rock, Tom Glynn, All Arts Open Mic. Gwen Hughes Dec 19 page now 404 (removed)."
+    "tip": "Tribe API via curl worked first try for Dec 20-Jan 19 (14 events, Jan 15-17: Sweet Tooth, Serpentine Fire, Our House). Senior Series is not public."
    },
    {
     "name": "Arts Warehouse month view",
     "url": "https://artswarehouse.org/events/month/{yyyy-mm}/",
     "status": "works",
-    "tip": "Tribe API: 6 workshops Jan 6-9; prices only in some descriptions."
+    "tip": "Tribe API artswarehouse.org/wp-json/tribe/events/v1/events gives 13 workshops Jan 6-16 plus Jan 16 artist talk; prices only in some descriptions."
    },
    {
     "name": "Delray Beach Playhouse season page",
@@ -4136,7 +4334,7 @@
     "name": "Delray Beach Public Library programs",
     "url": "https://www.delraylibrary.org/classes-programs",
     "status": "works",
-    "tip": "MEC ajax Dec+Jan: Jan is sparse (Mahjong, Resume Coaching from Jan 4); Writers Studio is Zoom except Dec 19."
+    "tip": "Use https://www.delraylibrary.org/classes-programs/ (trailing slash) for the atts string."
    },
    {
     "name": "Delray Library category pages",
@@ -4148,25 +4346,25 @@
     "name": "Morikami upcoming events",
     "url": "https://morikami.org/upcoming-events/",
     "status": "works",
-    "tip": "Oshogatsu Sat Jan 9 10-5 (mochitsuki, lion dance, koto $5, kyudo, hagoita); Kamishibai Jan 7; event pages /event/{slug}/ have When/price blocks and og:image."
+    "tip": "Page lists all dated programs: Oshogatsu Jan 9, koto concert, kyudo, hagoita, Jan 14-16 kintsugi, karesansui, speaker series, shibori, sado demo; event pages give prices."
    },
    {
     "name": "Spady Cultural Heritage Museum",
     "url": "https://spadymuseum.com/events",
     "status": "works",
-    "tip": "Bus tour Jan 7 (historical-tour page says Jan 7 and 23; events page says Jan 7 & 13); caregiver session Jan 13 out of range."
+    "tip": "Events page: Kwanzaa Dec 26, caregiver session Jan 13 6-8 PM, bus tour Jan 7, MLK Brunch Jan 18 (at Indian Spring CC, Boynton)."
    },
    {
     "name": "Spady Black History Study Program",
     "url": "https://www.spadymuseum.com/black-history-study/",
     "status": "works",
-    "tip": "NEW: Saturday class schedule (Dec 5 in person)."
+    "tip": "In-person Saturday class Jan 9 (grades 3-12); Jan 23 next."
    },
    {
     "name": "Delray Beach Historical Society",
     "url": "https://delraybeachhistory.org/events/",
     "status": "works",
-    "tip": "Dec 17 is member party; next public Jan 13 lecture and Jan 16 tour (out of range)."
+    "tip": "Jan 13 Flagler lecture ($10) and Jan 16 Sundy Village walking tour ($30)."
    },
    {
     "name": "Sandoway Discovery Center",
@@ -4178,31 +4376,25 @@
     "name": "Coastal Star date pages",
     "url": "https://thecoastalstar.com/events/list/on/{yyyy-mm-dd}",
     "status": "works",
-    "tip": "Jan 6-12 Delray items only Arts Garage (Chris Thomas)."
+    "tip": "31 day pages fetched by curl; Delray adds: St. Paul's Christmas services, Spady Kwanzaa, THROW NYE ($125); rest are Arts Garage."
    },
    {
     "name": "Delray Chamber community calendar WP API (EventON)",
     "url": "https://delraybeach.com/wp-json/wp/v2/ajde_events?per_page=100&page={n}&_fields=id,title,link,date",
     "status": "works",
-    "tip": "Use orderby=modified&order=desc; first 6 pages hold all current items. New: Tom Glynn Jan 10, Art Connect Dec 18, Yogalates Dec 26, Sacral Chakra series."
+    "tip": "orderby=modified pages 1-3, then fetch each page's JSON-LD startDate (dates like 2027-1-5 not zero-padded). New: Twanguero Jan 5, Lil' Flockers Dec 20, Band Blitz Dec 28-30, Hooky NYE."
    },
    {
     "name": "Delray Chamber events (tribe API)",
     "url": "https://delraybeach.com/wp-json/tribe/events/v1/events?start_date={date}&end_date={date}",
-    "status": "empty",
-    "tip": "No events Dec 13-Jan 12."
-   },
-   {
-    "name": "Delray Chamber calendar",
-    "url": "https://web.delraybeach.com/events/calendar/{yyyy-mm-dd}",
     "status": "works",
-    "tip": "Dec grid only shows Nonprofit Council Dec 1."
+    "tip": "Dec 20 run: one item, Board & Breakfast PWR Hour Jan 13 8:30 AM."
    },
    {
     "name": "Delray CRA events",
     "url": "https://delraycra.org/events/",
     "status": "empty",
-    "tip": "Only CRA Social Dec 3."
+    "tip": "No events in range."
    },
    {
     "name": "Tin Roof Delray Beach",
@@ -4220,7 +4412,7 @@
     "name": "Space of Mind events API",
     "url": "https://findspaceofmind.com/wp-json/tribe/events/v1/events?start_date={date}&end_date={date}",
     "status": "works",
-    "tip": "Only enrolled after-school programs in Jan; winter camp Dec 21-30."
+    "tip": "Winter camp Dec 21-23, 28-30; Jan items are enrolled after-school programs (skipped)."
    },
    {
     "name": "TreasureHunter.show Delray",
@@ -4238,7 +4430,7 @@
     "name": "Silverball Museum Delray iCal",
     "url": "https://silverballmuseum.com/delray-beach/events/month/{yyyy-mm}/?ical=1",
     "status": "empty",
-    "tip": "Tribe list/API: only weekly admission promos."
+    "tip": "Tribe API returns no events Dec 20-Jan 19."
    },
    {
     "name": "Seagate Hotel events",
@@ -4307,12 +4499,6 @@
     "tip": "NEW tried: domain is an Arizona pub; Delray pub has no own calendar."
    },
    {
-    "name": "Delray Beach Golf Club / Tennis Center",
-    "url": "web search",
-    "status": "empty",
-    "tip": "NEW tried: no public events Nov 25-Dec 6 2026 (DBO is Feb)."
-   },
-   {
     "name": "Pineapple Grove",
     "url": "web search",
     "status": "empty",
@@ -4325,22 +4511,10 @@
     "tip": "Cloudflare block to curl this run."
    },
    {
-    "name": "Palm Beaches holiday press release 2026",
-    "url": "https://www.thepalmbeaches.com/press-releases/holiday-happenings-in-the-palm-beaches-2026",
-    "status": "works",
-    "tip": "Says Hanukkah Festival Dec 14 - conflicts with DDA/OSS/Chamber (Dec 6); trust Dec 6."
-   },
-   {
-    "name": "BocaPost / Yahoo Delray December lineup articles",
-    "url": "https://bocapost.com/delray-beach-news/delray-beach-sets-full-december-lineup-with-tree-lighting-parade-and-menorah-festival",
-    "status": "empty",
-    "tip": "2025 articles; do not use for 2026."
-   },
-   {
     "name": "City of Delray Beach calendar month view",
     "url": "https://www.delraybeachfl.gov/services/advanced-components/basic-pages/calendar-month-view/-curm-{month}/-cury-{year}",
     "status": "fails",
-    "tip": "curl 403 on all city pages Dec 13."
+    "tip": "WebFetch of -curm-1/-cury-2027 refused (permission not answered); curl 403."
    },
    {
     "name": "Creative Arts School (city)",
@@ -4397,12 +4571,6 @@
     "tip": "Dynamic JS, nothing rendered."
    },
    {
-    "name": "The Coastal Star events",
-    "url": "https://thecoastalstar.com/events?page={n}",
-    "status": "works",
-    "tip": "Paged list order shifts between fetches; use date pages https://thecoastalstar.com/events/list/on/{yyyy-mm-dd} instead and filter to Delray."
-   },
-   {
     "name": "Delray Beach Magazine",
     "url": "https://www.delraybeachmagazine.com/",
     "status": "fails",
@@ -4451,12 +4619,6 @@
     "tip": "Workshop prices not on artswarehouse.org pages."
    },
    {
-    "name": "Bandsintown Delray Beach",
-    "url": "https://www.bandsintown.com/c/delray-beach-fl",
-    "status": "untried",
-    "tip": "Live music at Atlantic Ave venues."
-   },
-   {
     "name": "Delray Beach Open / Tennis Center",
     "url": "https://www.delraybeachopen.com/",
     "status": "empty",
@@ -4467,12 +4629,6 @@
     "url": "https://bocamag.com/events/",
     "status": "empty",
     "tip": "/events/ page shows only Boca venue promos; no Delray date listings."
-   },
-   {
-    "name": "Macaroni Kid Boynton Beach",
-    "url": "https://boyntonbeach.macaronikid.com/events",
-    "status": "fails",
-    "tip": "client_error on /events."
    },
    {
     "name": "Every Parent PBC",
@@ -4490,7 +4646,7 @@
     "name": "Saltwater Brewery events",
     "url": "https://saltwaterbrewery.com/pages/delray-beach-brewery-events",
     "status": "works",
-    "tip": "Wed trivia, Thu bingo 7-9, Tue club night 6-9 still listed."
+    "tip": "Text lists Tue club night, Wed trivia, Thu bingo weekly; JSON-LD dates stop Dec 10."
    },
    {
     "name": "Delray Chamber event pages (delraybeach.com/event)",
@@ -4547,22 +4703,10 @@
     "tip": "Only Jan 2026 concert."
    },
    {
-    "name": "Spady Museum registration (charityproud)",
-    "url": "https://spadymuseum.charityproud.org/EventRegistration/Index/{id}",
-    "status": "works",
-    "tip": "Registration pages for Spady programs."
-   },
-   {
-    "name": "Bandsintown / Eventbrite",
-    "url": "https://www.bandsintown.com/c/delray-beach-fl",
-    "status": "untried",
-    "tip": "Aggregators - covered by another slice."
-   },
-   {
     "name": "Tin Roof Delray Beach calendar",
     "url": "https://tinroofdelraybeach.com/calendar/",
     "status": "works",
-    "tip": "NYE Midnight Rodeo page lists Dec 31-Jan 3 lineup; Motown Mondays weekly."
+    "tip": "Calendar page is JS; use featured-event pages (motown-mondays, new-years-eve-midnight-rodeo)."
    },
    {
     "name": "Johnnie Brown's",
@@ -4579,8 +4723,8 @@
    {
     "name": "The Atlantic Current events",
     "url": "https://theatlanticcurrent.com/events",
-    "status": "fails",
-    "tip": "429 rate limit this run."
+    "status": "works",
+    "tip": "Now 200 via curl; tribe API https://theatlanticcurrent.com/wp-json/tribe/events/v1/events works; Delray items: GreenMarket Jan 2/9/16, Festival of the Arts Jan 16-17."
    },
    {
     "name": "Atlantic Ave Magazine",
@@ -4883,12 +5027,6 @@
     "tip": "2021 content; skip."
    },
    {
-    "name": "Downtown Delray Beach events",
-    "url": "https://downtowndelraybeach.com/events",
-    "status": "untried",
-    "tip": "DDA official calendar; seen in search results (also /events?page=1)."
-   },
-   {
     "name": "City of Delray Beach calendar",
     "url": "https://www.delraybeachfl.gov/i-want-to/learn-about/city-meetings-events-calendar",
     "status": "untried",
@@ -5072,25 +5210,25 @@
     "name": "PBC Library System BiblioCommons events API (Hagen Ranch Road Branch)",
     "url": "https://gateway.bibliocommons.com/v2/libraries/pbclibrary/events?startDate={date}&endDate={date_end}&limit=100&page={n}",
     "status": "works",
-    "tip": "670 system events Dec 13-Jan 12 in 7 pages; filter branchLocationId HAGEN; Hagen resumes Jan 6."
+    "tip": "676 system events Dec 20-Jan 19; 47 at HAGEN; filter isCancelled; skip Book-A-Librarian."
    },
    {
     "name": "Delray library MEC month ajax",
     "url": "https://www.delraylibrary.org/wp-admin/admin-ajax.php (POST action=mec_monthly_view_load_month&mec_year={yyyy}&mec_month={mm}&{atts from classes-programs page})",
     "status": "works",
-    "tip": "Parse ld+json blocks in the 'month' HTML; Jan 6-12 has 12 programs."
+    "tip": "classes-programs needs trailing slash (curl -L); POST mec_monthly_view_load_month for Dec+Jan gave ~46 programs in range."
    },
    {
     "name": "Delray Beach Playhouse tribe API",
     "url": "https://delraybeachplayhouse.com/wp-json/tribe/events/v1/events?start_date={date}&end_date={date_end}&per_page=100",
     "status": "works",
-    "tip": "35 performances Dec 13-Jan 12 incl. Phantom Jan 6-7, Forbidden Love + Doctor My Eyes Jan 8, Tom Cotter Jan 9, Schmaltz & Pepper Jan 10."
+    "tip": "35 performances Dec 20-Jan 19 incl. Remembering Connie lunch matinees Jan 13-19, Brothers Again Jan 16; prices in description. Note end_date with a space breaks the query, use T23:59:59."
    },
    {
     "name": "Sick Puppies Comedy shows page",
     "url": "https://www.sickpuppiescomedy.com/shows",
     "status": "works",
-    "tip": "Improv Saturdays 8 PM through Feb (Jan 2, 9, 16...)."
+    "tip": "Improv Saturdays 8 PM $30: Dec 26, Jan 2, 9, 16."
    },
    {
     "name": "Meetup group events pages",
@@ -5120,7 +5258,7 @@
     "name": "Temple Sinai of Palm Beach County events",
     "url": "https://templesinaipbc.org/welcome-to-our-temple/events/",
     "status": "empty",
-    "tip": "Still stale (dates match 2022 weekdays)."
+    "tip": "Homepage has no dated events."
    },
    {
     "name": "St. Paul's Episcopal homepage",
@@ -5131,8 +5269,8 @@
    {
     "name": "First Presbyterian Church of Delray Beach",
     "url": "https://www.firstdelray.com/",
-    "status": "empty",
-    "tip": "NEW tried: no December event listings."
+    "status": "works",
+    "tip": "Use https://firstdelray.com/upcoming-events/ : Christmas Eve 5, 7, 9:30 PM; Jan 8 annual dinner is congregational."
    },
    {
     "name": "Delray Beach Tennis Center",
@@ -5156,7 +5294,7 @@
     "name": "Deck 84 events (BentoBox)",
     "url": "https://www.deck84.com/event/{slug}/",
     "status": "works",
-    "tip": "Live music list ends Dec 31 but page states Fri 3-5:30, Sat-Sun 2-5:30 weekly; Taco Tuesday weekly."
+    "tip": "Live music calendar now runs through Jan 31 with artist names; Taco Tuesday paused Dec 18-Jan 3."
    },
    {
     "name": "Old School Square Squarespace JSON",
@@ -5210,7 +5348,7 @@
     "name": "Delray Beach Golf Club",
     "url": "https://www.delraybeachgolfclub.com/",
     "status": "empty",
-    "tip": "NEW tried: no events."
+    "tip": "Event calendar link only; no public events."
    },
    {
     "name": "Temple Anshei Shalom",
@@ -5269,20 +5407,20 @@
    {
     "name": "ATHA Yoga Shala & Spa events schedule",
     "url": "https://athashala.com/events-workshops/schedule",
-    "status": "works",
-    "tip": "Schedule ends Dec 30; Yogalates Dec 26 12 PM (also on Chamber)."
+    "status": "empty",
+    "tip": "Schedule is a Momence JS widget now; ATHA events found via Chamber calendar instead."
    },
    {
     "name": "Delray CRA agendas & minutes",
     "url": "https://delraycra.org/agendas-minutes/",
     "status": "works",
-    "tip": "Next CRA board meeting Jan 28 (out of range)."
+    "tip": "Next CRA board meeting Jan 28, 4 PM (out of range)."
    },
    {
     "name": "Tin Roof NYE page",
     "url": "https://tinroofdelraybeach.com/featured-event/new-years-eve-midnight-rodeo/",
     "status": "works",
-    "tip": "NEW: full NYE weekend lineup Dec 31-Jan 3 with set times; tickets via lineleap."
+    "tip": "Full NYE weekend lineup Dec 31-Jan 3."
    },
    {
     "name": "Le Colonial Delray Beach",
@@ -5366,25 +5504,25 @@
     "name": "Audubon Everglades events (tribe API)",
     "url": "https://www.auduboneverglades.org/wp-json/tribe/events/v1/events?start_date={date}&end_date={date_end}&per_page=50",
     "status": "works",
-    "tip": "NEW: Wakodahatchee Wetlands (13270 Jog Rd, Delray) walks Jan 7 sunset fly-in and Jan 9 9 AM; filter venue city Delray Beach; $5 non-members."
+    "tip": "Only Delray items: Wakodahatchee Jan 7 sunset fly-in and Jan 9 walk; nothing posted after Jan 13."
    },
    {
     "name": "Lake Worth Drainage District events (tribe API)",
     "url": "https://www.lwdd.net/wp-json/tribe/events/v1/events?start_date={date}&end_date={date_end}",
-    "status": "works",
-    "tip": "NEW: board of supervisors monthly meeting at 13081 S Military Trail, Delray (Dec 16 9 AM)."
+    "status": "fails",
+    "tip": "Dec 20: API returned no JSON; /events/ 403."
    },
    {
     "name": "Town of Gulf Stream calendar",
     "url": "https://www.gulf-stream.org/events/",
-    "status": "works",
-    "tip": "NEW: civic meetings at 100 Sea Road (label Delray); ARPB Dec 17 8:30 AM; nothing in Jan yet; no tribe API."
+    "status": "empty",
+    "tip": "Only 'Town Hall closed Dec 25'; no Jan meetings posted; /events/list 404."
    },
    {
     "name": "Temple Emeth upcoming events",
     "url": "https://www.templeemeth.org/",
     "status": "empty",
-    "tip": "NEW tried: book club is Zoom; Jan 8 Shishi B'Yahad page has no details."
+    "tip": "Homepage lists Emeth Reads Dec 21, Shishi B'Yahad Jan 8, Rosh Chodesh Jan 13 with no venue details."
    },
    {
     "name": "Delray Beach Chorale",
@@ -5438,13 +5576,91 @@
     "name": "City Commission information letters (PDF)",
     "url": "https://www.delraybeachfl.gov/home/showpublisheddocument/{id}/{ver}",
     "status": "empty",
-    "tip": "Weekly city calendars inside, but search only surfaces early-2026 letters."
+    "tip": "Search surfaces only mid-2026 letters (June/July calendars)."
    },
    {
     "name": "Boca Raton Observer Ray Hotel NYE",
     "url": "https://bocaratonobserver.com/events/ray-hotel-nye-luxury-dining-rosewater-rooftop/",
     "status": "fails",
     "tip": "2021 page; not current."
+   },
+   {
+    "name": "The Craft Map Festival of the Arts 2027",
+    "url": "https://www.thecraftmap.com/fair/downtown-delray-beach-festival-of-the-arts-january-2027-38th-annual-howard-alan-events-delray-beach-",
+    "status": "works",
+    "tip": "NEW: gives Jan 16-17, 2027 for the Howard Alan Festival of the Arts on W Atlantic; no hours."
+   },
+   {
+    "name": "artfestival.com Delray festival pages",
+    "url": "https://www.artfestival.com/festivals/downtown-delray-beach-festival-arts",
+    "status": "empty",
+    "tip": "NEW tried: WebFetch returned stored 2026 copy (Jan 10-11, 2026); 2027 dates not shown."
+   },
+   {
+    "name": "Spady MLK Brunch page",
+    "url": "https://www.spadymuseum.com/events/mlk-brunch/",
+    "status": "works",
+    "tip": "NEW: Jan 18, 2027 at Indian Spring Country Club, Boynton Beach; no time listed."
+   },
+   {
+    "name": "Spady historical bus tour page",
+    "url": "https://www.spadymuseum.com/historical-tour/",
+    "status": "works",
+    "tip": "NEW: 2027 bus tour dates Jan 7, Jan 23, Feb 10..."
+   },
+   {
+    "name": "Unity of Delray Beach Google Calendar",
+    "url": "https://calendar.google.com/calendar/ical/unitydelray%40gmail.com/public/basic.ics",
+    "status": "empty",
+    "tip": "NEW tried: ics works via curl but only weekly services/meditation; no special events in range."
+   },
+   {
+    "name": "Ascension Catholic Church",
+    "url": "https://www.ascensioncatholic.net/",
+    "status": "works",
+    "tip": "NEW: homepage lists Christmas Eve/Day and Jan 1 Mass times, but church is in Boca Raton (boca slice)."
+   },
+   {
+    "name": "St. Vincent Ferrer Catholic Church",
+    "url": "https://www.stvincentferrer.com/",
+    "status": "fails",
+    "tip": "NEW tried: 429 rate limit twice."
+   },
+   {
+    "name": "The Colony Hotel Delray",
+    "url": "https://www.thecolonyhotel.com/",
+    "status": "empty",
+    "tip": "NEW tried: no dated events."
+   },
+   {
+    "name": "Dada Delray",
+    "url": "https://www.dadadelray.com/",
+    "status": "empty",
+    "tip": "NEW tried: no event schedule on site (comedy open mic seen only on aggregators)."
+   },
+   {
+    "name": "Delray Beach Senior Games",
+    "url": "https://floridaseniorgames.com/wp-content/uploads/2026/01/Delray-Beach-Senior-Games-Registration-Book-2026.pdf",
+    "status": "empty",
+    "tip": "NEW tried via search: only 2026 edition (Jan 11-19, 2026) found; no 2027 dates yet."
+   },
+   {
+    "name": "MLK Walk Against Violence (Delray)",
+    "url": "https://thecoastalstar.com/events/martin-luther-king-jr-walk-against-violence-hate",
+    "status": "empty",
+    "tip": "NEW tried: only the Jan 19, 2026 edition is posted; 2027 not announced."
+   },
+   {
+    "name": "DDA events list (WebFetch)",
+    "url": "https://downtowndelraybeach.com/events",
+    "status": "works",
+    "tip": "NEW: WebFetch ok (from search); lists Full Moon Yoga Dec 23, tree Dec 24-25, MindTravel Dec 27, Sounds of the Set Jan 28."
+   },
+   {
+    "name": "Delray Chamber event JSON-LD pages",
+    "url": "https://delraybeach.com/community/{slug}/",
+    "status": "works",
+    "tip": "NEW: each community event page has Event JSON-LD with startDate, address and description."
    }
   ],
   "seasonal": [
@@ -5464,7 +5680,7 @@
     "name": "Downtown Delray Beach (DDA) events calendar",
     "url": "https://downtowndelraybeach.com/events/calendar",
     "status": "works",
-    "tip": "curl works now: GET /events/calendar with cookie jar, then /_templates/_picnic_list_ajax.php?rt=0&ds=YYYY-MM-DD&de=YYYY-MM-DD&ti= (needs session cookie + referer). Event pages /do/{slug} curl fine."
+    "tip": "Dec 20-Jan 19 run: curl cookie jar + ajax list worked; only new seasonal item Iron Valor New Year's Ruck Jan 16 (/do/iron-valors-new-years-ruck)."
    },
    {
     "name": "City of Boynton Beach Holidays page",
@@ -5476,7 +5692,7 @@
     "name": "City of Boca Raton calendar day view (holiday filter)",
     "url": "https://www.myboca.us/calendar.aspx?view=list&year={yyyy}&month={m}&day={d}",
     "status": "works",
-    "tip": "curl day views Dec 13-Jan 12 fine; only seasonal items already collected; Jan 6-12 nothing holiday."
+    "tip": "Month list view calendar.aspx?view=list&year=2027&month=1 works in one curl; MLK Day event EID 17051 links to /1468/MLK-Jr-Day (breakfast, unity march, ceremony Jan 18)."
    },
    {
     "name": "City of Boca Raton Merry in Mizner page",
@@ -5511,8 +5727,8 @@
    {
     "name": "Chabad West Boca events list",
     "url": "https://www.chabadwestboca.com/templates/events.htm",
-    "status": "works",
-    "tip": "Dated list through Dec 23 (no times for most): Town Center menorah lighting Dec 10, Traveling Chanukah at Boca Bridges Dec 9 5:30, Lotus Edge Dec 7."
+    "status": "fails",
+    "tip": "403 on curl this run."
    },
    {
     "name": "Chabad of Boca Raton",
@@ -5530,7 +5746,7 @@
     "name": "Chabad Greater Boynton events",
     "url": "https://www.chabadboynton.com/events/winter",
     "status": "works",
-    "tip": "Chanukah Winter Wonderland Dec 6 4-6 PM free w/ registration."
+    "tip": "/events curl fine; only Jan 7 Challah Shack and Jan 13 class, nothing seasonal."
    },
    {
     "name": "Chabad of Delray Beach",
@@ -5548,7 +5764,7 @@
     "name": "Jewish Federation (jewishboca.org) week view",
     "url": "https://jewishboca.org/events/week/{yyyy-mm-dd}/",
     "status": "works",
-    "tip": "WebFetch; mostly donor/member events; JFS Hanukkah meal packing Dec 6 public volunteer."
+    "tip": "ld+json per week; added PJ Library Tu B'Shvat at Bedner's Farm Jan 18 ($25/child)."
    },
    {
     "name": "Temple Beth El Boca week view",
@@ -5584,31 +5800,31 @@
     "name": "Eventbrite keyword search per city (holiday words)",
     "url": "https://www.eventbrite.com/d/fl--{city}/{keyword}/?start_date={date}&end_date={date}&page={n}",
     "status": "works",
-    "tip": "Date-range search works (start_date=2026-12-13&end_date=2027-01-12); parse window.__SERVER_DATA__/__REACT_QUERY_STATE__ via json raw_decode, filter primary_venue.address.city. kwanzaa/three-kings return nothing local."
+    "tip": "Ran christmas, holiday, santa, nye, new-year, kwanzaa, mlk, three-kings etc. Dec 20-Jan 19; new: Lil Flockers brunch, Red Reef full moon ceremony, Balagan Ball, Seagate New Year yoga. No local MLK or Three Kings."
    },
    {
     "name": "AllEvents city holiday categories",
     "url": "https://allevents.in/{city}/{christmas|hanukkah|thanksgiving}",
     "status": "works",
-    "tip": "curl /{city}/{new-year|christmas|kwanzaa|holidays|parties|three-kings-day}; collect /city/slug/id links, fetch each, ld+json has startDate/location/offers. Most already collected; added BBCC and Journey Boynton Christmas Eve."
+    "tip": "Categories christmas, new-year, new-years-eve, kwanzaa, three-kings-day, mlk-day, holidays per city; most links out of area. New: Glow in the Reef NYE, Above & Beyond Christmas Eve, Liz Rubin Festivus, MLK film at Movies of Delray."
    },
    {
     "name": "Palm Beach County Library BiblioCommons API (holiday filter)",
     "url": "https://gateway.bibliocommons.com/v2/libraries/pbclibrary/events?startDate={start}&endDate={end}&limit=500",
     "status": "works",
-    "tip": "Full Dec 13-Jan 12 in one call returns 500 error; split into ~10-day chunks with limit=300 and page=2. Added West Boynton New Year journal Jan 9."
+    "tip": "Three chunks of about 10 days with limit=300 all returned; only new seasonal item Quiet Beginnings New Year meditation Jan 19 (Hagen)."
    },
    {
     "name": "Boynton Beach City Library iCal",
     "url": "https://bbflpl.libcal.com/ical_subscribe.php?src=p&cid=15277",
-    "status": "works",
-    "tip": "Nothing seasonal Dec 30-Jan 5; library closes 5 PM Dec 31, closed Jan 1-2."
+    "status": "empty",
+    "tip": "Dec 20-Jan 19: only closures (Jan 1, Jan 18 MLK Day); no seasonal programs."
    },
    {
     "name": "Boca Raton Public Library LibCal AJAX",
     "url": "https://bocalibrary.libcal.com/ajax/calendar/list?c=-1&date={yyyy-mm-dd}&perpage=100&page=1&audience=&cats=&camps=&inc=0",
-    "status": "works",
-    "tip": "Per-day query Dec 6-Jan 5; only new seasonal item Welcome 2027 sign paint class Jan 4 (event 17778164)."
+    "status": "empty",
+    "tip": "Per-day Jan 13-19 and Dec 26-30: nothing seasonal."
    },
    {
     "name": "Simon Town Center holiday stream",
@@ -5692,25 +5908,25 @@
     "name": "Morikami",
     "url": "https://morikami.org/",
     "status": "works",
-    "tip": "morikami.org/upcoming-events/ lists all /event/{slug}/ links; event pages show 'Program Information What ... When ...' with dates. Oshogatsu Jan 9 10-5, Koto New Year Concert Jan 9 12 and 2:30 ($5), Kyudo and Hagoita same day."
+    "tip": "upcoming-events lists 75 slugs; New Year items (Oshogatsu, Koto, Nengajo) already collected; nothing new seasonal."
    },
    {
     "name": "FAU Localist API (holiday filter)",
     "url": "https://calendar.fau.edu/api/2/events?start={start}&end={end}&pp=100",
     "status": "empty",
-    "tip": "Only 20 items Nov 25-Dec 6, none holiday; Holiday Spectacular Concert Dec 8 seen on Observer."
+    "tip": "Dec 20-Jan 31 (93 items): no MLK or holiday events."
    },
    {
     "name": "Boca Raton Observer RSS (holiday filter)",
     "url": "https://bocaratonobserver.com/search/event/upcoming-events/index.rss?page={n}",
     "status": "works",
-    "tip": "11 pages reach Jan 7 (about 15 s per page, run in background). Mostly Broward/WPB; added Slime Wonderland run dates Dec 12-Jan 3. Event pages blocked for WebFetch this run."
+    "tip": "Fast now (22 pages in seconds, reaching Nov 2027); holiday items are Pompano, Kravis, Key West; nothing new local."
    },
    {
     "name": "The Coastal Star day list (holiday filter)",
     "url": "https://thecoastalstar.com/events/list/on/{yyyy-mm-dd}",
-    "status": "empty",
-    "tip": "curl day lists Dec 13-Jan 10: only already-collected items or out-of-area (Deerfield)."
+    "status": "works",
+    "tip": "Event links are href=...events/{slug}?context=date-; grep slugs. Added MLK CommUNITY Day at Boca Museum of Art Jan 18 1-4 PM."
    },
    {
     "name": "Daggerwing / Green Cay program calendars",
@@ -5746,7 +5962,7 @@
     "name": "Spady Museum events + CharityProud registration",
     "url": "https://spadymuseum.com/events",
     "status": "works",
-    "tip": "2026 Kwanzaa Dec 26 2 PM; registration page spadymuseum.charityproud.org/EventRegistration/Index/29482 gives details."
+    "tip": "/events shows MLK Brunch Jan 18 2027; CharityProud 29422 has venue (Indian Spring CC, Boynton) and $55/$600 table."
    },
    {
     "name": "Boca Raton Bowl news",
@@ -5770,7 +5986,7 @@
     "name": "Old School Square events list",
     "url": "https://delrayoldschoolsquare.com/events",
     "status": "works",
-    "tip": "curl /events?format=json; nothing new seasonal Dec 13-Jan 12 (Christmas Eve service, Twilight Tree Market already collected)."
+    "tip": "events?format=json: nothing new seasonal Dec 20-Jan 19."
    },
    {
     "name": "Coastal Star religion notes 2026 Hanukkah",
@@ -5787,8 +6003,8 @@
    {
     "name": "Fever Candlelight Christmas Boca",
     "url": "https://feverup.com/fr/boca-raton-fl-us/candlelight-christmas-concerts",
-    "status": "works",
-    "tip": "EN page lists Christmas Classics Dec 18 6:30 PM at St. Gregory's (m/614140, added), Dec 19 at The Studio, Beatles run from Dec 19."
+    "status": "empty",
+    "tip": "No Boca Christmas shows left after Dec 19; next local Candlelight is Jan 9 (Studio at Mizner Park)."
    },
    {
     "name": "St. Joan of Arc Messiah (Zeffy)",
@@ -5812,7 +6028,7 @@
     "name": "Boynton Beach city calendar day view",
     "url": "https://boynton-beach.org/calendar.aspx?view=list&year=2026&month=12&day={d}",
     "status": "empty",
-    "tip": "Dec 30-Jan 5 only Holiday Break Camp and teen game day."
+    "tip": "Jan 2027 month list: no MLK event posted yet (2026 version was EID 2451 at Carolyn Sims Center); recheck early Jan."
    },
    {
     "name": "Miami on the Cheap Kwanzaa page",
@@ -5853,8 +6069,8 @@
    {
     "name": "Ticket Tailor (Solasus candlelight concerts)",
     "url": "https://www.tickettailor.com/events/solasus/{id}",
-    "status": "works",
-    "tip": "Christmas Classical by Candlelight Dec 17 6 and 8 PM at St. Joseph's Episcopal Boynton; no price on page."
+    "status": "empty",
+    "tip": "No local Solas dates in range."
    },
    {
     "name": "Eventbrite event pages (raw HTML)",
@@ -5950,7 +6166,7 @@
     "name": "Local church homepages (Unity Delray, Ascension Boca, Grace Community, Cason UMC, St. Lucy)",
     "url": "https://www.unityofdelraybeach.org/special-events",
     "status": "empty",
-    "tip": "No 2026 Christmas Eve times posted; stjudeboca, stmarkboynton, olqpchurch 403; several other church domains do not resolve."
+    "tip": "Cason UMC, St. Lucy, Advent Boca homepages show no 2026 Christmas times; ascensioncatholic.net is a Melbourne FL parish (not Boca)."
    },
    {
     "name": "Little Town Play Delray",
@@ -5975,6 +6191,84 @@
     "url": "https://irp.cdn-website.com/2a09f4db/files/uploaded/Christmas+Schedule+2026.pdf",
     "status": "empty",
     "tip": "2026 schedules found were St. Colette (Wellington) and an unidentified St. Jude/Holy Innocents cluster; not confirmed local."
+   },
+   {
+    "name": "St. Joan of Arc Catholic Church Christmas schedule PDF",
+    "url": "https://stjoan.org/wp/wp-content/uploads/2026/12/2026-Xmas-Schedule-page2.pdf",
+    "status": "works",
+    "tip": "Linked as CHRISTMAS SCHEDULE on stjoan.org/wp/; pdftotext gives Christmas Eve 4:30/8:30/10 PM/midnight Spanish and Christmas Day 9:15/10:45/12:15."
+   },
+   {
+    "name": "St. Jude Catholic Church Boca homepage",
+    "url": "https://www.stjudeboca.org/",
+    "status": "works",
+    "tip": "Christmas Mass schedule is an image (irp.cdn-website.com ..._Christmas+Mass+Schedule+2026...jpg) found in page CSS; read it as an image."
+   },
+   {
+    "name": "Novecento Miracle pop-up page",
+    "url": "https://novecento.com/miracle-delray-beach/",
+    "status": "works",
+    "tip": "Miracle at Novecento Delray Nov 23-Dec 24 2026 with hours and address."
+   },
+   {
+    "name": "Boca Raton Magazine RSS feed",
+    "url": "https://bocamag.com/feed/?paged={n}",
+    "status": "works",
+    "tip": "Pages 1-2 cover about 10 days; Holiday Pop-up Bars article (Dec 11) gave Miracle at Novecento and Sippin' Santa at Second Rodeo Boynton; Your Week Ahead posts each Monday."
+   },
+   {
+    "name": "City of Boca Raton MLK Jr Day page",
+    "url": "https://www.myboca.us/1468/MLK-Jr-Day",
+    "status": "works",
+    "tip": "2027 details: breakfast 8-10 Ebenezer Missionary Baptist, unity march 10 AM, ceremony 10:30 Mizner Park Amphitheater, plant giveaway 11:30."
+   },
+   {
+    "name": "RunSignup race search API",
+    "url": "https://runsignup.com/Rest/races?format=json&state=FL&city={city}&start_date={start}&end_date={end}&results_per_page=50",
+    "status": "works",
+    "tip": "JSON list per city; found Your First Mud Run at the Strawberry Festival Jan 17 (Boca)."
+   },
+   {
+    "name": "Fairs and Festivals Florida list",
+    "url": "https://www.fairsandfestivals.net/states/FL/",
+    "status": "works",
+    "tip": "curl FL list, filter /events/details/2027-boca-raton-*; detail pages give date, venue, hours. Added Strawberry Festival Jan 15-18 and Winter Night Market Jan 7; no Delray/Boynton listings."
+   },
+   {
+    "name": "WPTV Delray holiday yard display article",
+    "url": "https://www.wptv.com/news/region-s-palm-beach-county/delray-beach/delray-beach-man-transforms-front-yard-into-free-winter-wonderland",
+    "status": "works",
+    "tip": "Dec 1 2026 article: free walk-through display at 5108 Palm Ridge Blvd, daily 6-10 PM through Jan 5."
+   },
+   {
+    "name": "Christ Fellowship Christmas service finder",
+    "url": "https://www.christmasatcf.com/?view=service&campus={campus}",
+    "status": "fails",
+    "tip": "Service times are JS-rendered; curl gets only FAQ text."
+   },
+   {
+    "name": "Boca Raton Museum of Art MLK page",
+    "url": "https://www.bocamuseum.org/mlk",
+    "status": "fails",
+    "tip": "curl 403 and WebFetch blocked (permission not answered); use Coastal Star listing for the Jan 18 CommUNITY Day."
+   },
+   {
+    "name": "Delray Beach Chamber events API",
+    "url": "https://delraybeach.com/wp-json/tribe/events/v1/events?start_date={start}&end_date={end}&per_page=100",
+    "status": "empty",
+    "tip": "Returns only chamber meetings (1 item Dec 20-Jan 19)."
+   },
+   {
+    "name": "Miami Living / Mommy Poppins Christmas dining roundups 2026",
+    "url": "https://mommypoppins.com/miami-south-florida-kids/christmashanukkah/best-family-friendly-restaurants-open-on-christmas-day",
+    "status": "empty",
+    "tip": "Dec 8 2026 list: only Deck 84 locally (already collected); Miami Living 2026 guide has nothing in the three cities; Boca Mag Christmas dinner posts are 2018-2024."
+   },
+   {
+    "name": "Mizner Park / Seagate / Royal Palm Place sites",
+    "url": "https://miznerpark.com/",
+    "status": "empty",
+    "tip": "No events pages (404s) or holiday listings."
    }
   ],
   "arts_community": [
@@ -5982,43 +6276,43 @@
     "name": "City of Boca Raton calendar (day view)",
     "url": "https://www.myboca.us/calendar.aspx?view=list&year={yyyy}&month={m}&day={d}",
     "status": "works",
-    "tip": "curl per day with work/arts_community/civic.py (CivicPlus parser, also Boynton); EID pages give Cost; Jan 5-12 boards posted, no Council meeting listed yet."
+    "tip": "curl per day with work/arts_community/civic.py (CivicPlus, also Boynton); EID pages give Cost; Jan boards posted but still no City Council meeting; MLK event EID 17051."
    },
    {
     "name": "Boca Raton Public Library LibCal AJAX list",
     "url": "https://bocalibrary.libcal.com/ajax/calendar/list?c=-1&date={yyyy-mm-dd}&perpage=100&page=1&audience=&cats=&camps=&inc=0",
     "status": "works",
-    "tip": "curl per day Dec 13-Jan 12; 46 adult/all-ages programs; filter audiences Adults/All Ages, skip Youth Services."
+    "tip": "curl per day Dec 20-Jan 19; 37 adult programs; skip Youth Services, Virtual campus and CANCELLED titles."
    },
    {
     "name": "Boynton Beach City Library iCal",
     "url": "https://bbflpl.libcal.com/ical_subscribe.php?src=p&cid=15277",
     "status": "works",
-    "tip": "curl; UTC minus 5h; drop CLOSES/NOT ON SITE rows; 14 adult programs in range."
+    "tip": "curl; UTC minus 5h; 12 adult programs; CareerSource NOT ON SITE Dec 22 and 29 (city calendar wrongly lists them)."
    },
    {
     "name": "PBC Library BiblioCommons API",
     "url": "https://gateway.bibliocommons.com/v2/libraries/pbclibrary/events?startDate={start}&endDate={end}&limit=500",
     "status": "works",
-    "tip": "limit=200 pages 1-4; 77 adult in-person at CANYON/WBOYNTON/GLADESRD/WBOCA/HAGEN."
+    "tip": "limit=200 pages 1-4 (676 items); 57 adult programs at WBOCA/WBOYNTON/HAGEN/GLADESRD/CANYON; URL pbclibrary.bibliocommons.com/v2/events/{id}."
    },
    {
     "name": "The Coastal Star day list",
     "url": "https://thecoastalstar.com/events/list/on/{yyyy-mm-dd}",
     "status": "works",
-    "tip": "curl per day; Ning articles, parse article.entry; times with 3:00 style are ambiguous; OLLI items saying Jupiter skipped."
+    "tip": "curl per day; regex on article.entry; event pages carry Boca Museum of Art prices after \"Latest Activity\"; Temple Beth El talks; Kwanzaa Spady Dec 26."
    },
    {
     "name": "OLLI at FAU Boca course catalog (NEW)",
     "url": "https://olli.fau.edu/ollifau/course/course.aspx?catId=13",
     "status": "works",
-    "tip": "curl catId=13; parse 'Location/Fees/Date/Time/Building' text; 9 lectures Dec 14-16 and 14 Jan 6-12 (winter term)."
+    "tip": "curl catId=13; parse <details> blocks (title, fees, Date, Time, Building); 26 lectures/courses Jan 5-19."
    },
    {
     "name": "FAU Localist API",
     "url": "https://calendar.fau.edu/api/2/events?start={start}&end={end}&pp=100",
     "status": "works",
-    "tip": "21 items Dec 13-Jan 12; only Theatre Lab trilogy (prices $60-$75) and Tuba Christmas are public arts."
+    "tip": "37 items Dec 20-Jan 19; public ones: Theatre Lab trilogy Dec 20, Indigenuity opening Jan 14, Marcus Institute wellness talks."
    },
    {
     "name": "FAU arts calendar",
@@ -6030,61 +6324,55 @@
     "name": "Arts Garage events list",
     "url": "https://artsgarage.org/events/",
     "status": "works",
-    "tip": "curl /events/ and /events/list/page/2/; 14 shows Dec 13-Jan 12 with ld+json prices."
+    "tip": "curl /events/ ld+json; 14 shows Dec 20-Jan 17 with prices."
    },
    {
     "name": "Morikami upcoming events + event pages",
     "url": "https://morikami.org/event/{slug}/",
     "status": "works",
-    "tip": "curl /upcoming-events/, split on 'vem-single-event grouped'; Oshogatsu Jan 9 10-5 plus koto, kyudo, hagoita."
+    "tip": "curl /upcoming-events/, split on vem-single-event grouped, regex dates; event pages give price; Oshogatsu Jan 9, Jan 14-16 workshops and talks."
    },
    {
     "name": "Delray Beach Historical Society events (NEW)",
     "url": "https://delraybeachhistory.org/events/",
-    "status": "empty",
-    "tip": "Mistletoe & Martinis Dec 17 is members party; Flagler lecture Jan 13 is after range."
+    "status": "works",
+    "tip": "Flagler lecture Jan 13 6 PM ($10) and Sundy Village walking tour Jan 16 10 AM ($30)."
    },
    {
     "name": "Boca Raton Historical Society events",
     "url": "https://bocahistory.org/events/",
     "status": "works",
-    "tip": "curl (got 429 once, retry ok); Boca Raton guided tours Dec 22 and Jan 12, $29."
-   },
-   {
-    "name": "Boca Raton Museum of Art events",
-    "url": "https://bocamuseum.org/visit/events",
-    "status": "fails",
-    "tip": "403 Cloudflare to curl; WebFetch of bocamuseum.org/art gives exhibition names only, no dates."
+    "tip": "curl /events/ ld+json; Boca Raton tours Dec 22 (sold out) and Jan 12, Magic of New Year Jan 2, Town Hall Talk Jan 13, yoga Jan 19."
    },
    {
     "name": "Old School Square events",
     "url": "https://delrayoldschoolsquare.com/events",
     "status": "works",
-    "tip": "curl /events?format=json (Squarespace); start/end are 1 hour LATE, subtract 1h; event pages confirm times."
+    "tip": "curl /events?format=json; times 1h late, subtract 1h; Full Moon Yoga Dec 23, Christmas Eve service, MindTravel Dec 27, River of Grass tour Jan 9."
    },
    {
     "name": "Arts Warehouse month view",
     "url": "https://artswarehouse.org/events/month/{yyyy-mm}/",
     "status": "works",
-    "tip": "month ld+json only first 10; curl per-day /events/{date}/; prices in page text; 3 exhibitions run into Jan-Feb."
+    "tip": "curl per-day /events/{date}/ ld+json; 13 classes and artist talk Jan 6-16; prices mostly only on registration pages."
    },
    {
     "name": "Downtown Delray Beach calendar",
     "url": "https://downtowndelraybeach.com/events/calendar",
     "status": "works",
-    "tip": "/do/{slug} pages reachable by WebFetch from search; Cornell 'Blooming in Color' runs to Jan 24, 2027."
+    "tip": "curl /events/calendar lists /do/{slug}; /do pages give dates: First Friday Art Walk Jan 1, Coco Market Jan 3."
    },
    {
     "name": "Spady Museum events",
     "url": "https://spadymuseum.com/events",
     "status": "works",
-    "tip": "Kwanzaa Dec 26 2-6 PM (Observer/Coastal Star); Michelle Drummond exhibit through Dec 19."
+    "tip": "curl /events text; Kwanzaa Dec 26, caregiver talk Jan 13 free; MLK Brunch Jan 18, 2027 listed but location not given (2026 was Indian Spring CC), not added."
    },
    {
     "name": "Delray Beach Public Library adults category",
     "url": "https://www.delraylibrary.org/categories/adults/",
     "status": "works",
-    "tip": "MEC AJAX month load (see next entry) gives 21 adult items Dec 13-Jan 12."
+    "tip": "use MEC AJAX (Delray library MEC month AJAX entry); 15 adult items in range."
    },
    {
     "name": "Delray Legistar Web API (NEW)",
@@ -6096,13 +6384,13 @@
     "name": "Delray CRA events",
     "url": "https://delraycra.org/events/",
     "status": "empty",
-    "tip": "CRA Social Dec 3 5-7 PM but location TBA; not added."
+    "tip": "No dated items in range."
    },
    {
     "name": "City of Boynton Beach calendar",
     "url": "https://boynton-beach.org/calendar.aspx?view=list&year={yyyy}&month={m}&CID=0",
     "status": "works",
-    "tip": "civic.py per day; Commission and CRA Dec 15, Library Board Dec 23, Rec Board Dec 28; nothing posted Jan 1-12 for meetings."
+    "tip": "civic.py per day; Library Board Dec 23, Rec Board Dec 28, CRA Advisory Jan 7, CRA and Commission Jan 19, Sip & Paint Jan 15."
    },
    {
     "name": "Boynton Holidays page",
@@ -6114,13 +6402,13 @@
     "name": "Boca Raton Observer RSS",
     "url": "https://bocaratonobserver.com/search/event/upcoming-events/index.rss?page={n}",
     "status": "works",
-    "tip": "pages 1-12 reach Jan 28; group by link base; many out-of-area items, filter by venue; Funky Biscuit, Black Box, Volen Center."
+    "tip": "pages 1-15 (450 items) reach about Jan 20; group by link base; filter local venues; Temple Beth El 2815 N Flagler Dr is West Palm, skip."
    },
    {
     "name": "Jewish Federation weekly calendar",
     "url": "https://jewishboca.org/events/week/{yyyy-mm-dd}/",
     "status": "works",
-    "tip": "week pages ld+json; mostly internal/private; confirmed Temple Beth El Ornstein talk address."
+    "tip": "week pages ld+json; almost all internal meetings; only TBE talks are public."
    },
    {
     "name": "Israel Heart2Heart Comedy Heals (NEW)",
@@ -6132,7 +6420,7 @@
     "name": "B'nai Torah Congregation events",
     "url": "https://www.btcboca.org/events/",
     "status": "works",
-    "tip": "month URLs now 404; use /events/ list ld+json; event pages give member/guest prices; many items are Zoom."
+    "tip": "curl with plain Mozilla/5.0 UA (long Chrome UA gets Sucuri 502); /events/ ld+json reaches Jan 10 only; tribe-bar-date ignored."
    },
    {
     "name": "Miami on the Cheap PBC Chanukah roundup (NEW)",
@@ -6156,31 +6444,25 @@
     "name": "Palm Beach Culture city search (NEW pattern)",
     "url": "https://go.palmbeachculture.com/event/?do_search=yes&event_city=Boca%20Raton&view=list",
     "status": "works",
-    "tip": "curl -L, can time out once, retry; only first page has items (AJAX page=2 says No results); Becoming Jane, MoCAArt preview."
+    "tip": "curl with plain UA (long UA returns 0 bytes); Boca only 4 results (SoFlo at Sanborn Jan 6); Delray none; Boynton only PBS exhibits."
    },
    {
     "name": "Arts in Boca upcoming events",
     "url": "https://www.artsinboca.org/upcoming-events",
     "status": "works",
-    "tip": "curl ?format=json; 38 items in range; timestamps are correct local times."
+    "tip": "?format=json; 25 items in range; times correct in America/New_York."
    },
    {
     "name": "Delray Beach Playhouse season page",
     "url": "https://delraybeachplayhouse.com/?p=15236",
     "status": "works",
-    "tip": "/events/month/{yyyy-mm}/ ld+json per performance; 'starting at $59' in page text; Making of a Phantom Jan 4-7, Tom Cotter Jan 9."
-   },
-   {
-    "name": "St. Gregory's Episcopal homepage",
-    "url": "https://www.stgregorysepiscopal.org/",
-    "status": "works",
-    "tip": "Advent Retreat Dec 9 5:30 PM, breakfast Dec 13; nothing else in range."
+    "tip": "/events/month/{yyyy-mm}/ and /events/list/ ld+json; price = text after second \"»\" on each page; Remembering Connie lunch matinees Jan 13-23."
    },
    {
     "name": "Wick Theatre ThunderTix",
     "url": "https://thewicktheatre.thundertix.com/events",
     "status": "fails",
-    "tip": "Not retried; Observer season article confirms Oliver! to Dec 20, Bullets Over Broadway Jan 14."
+    "tip": "403 to curl; Wick shows via Arts in Boca, Coastal Star (Dec 23 concert) and Observer (Tony Orlando Jan 2)."
    },
    {
     "name": "Songkick Boca Black Box calendar",
@@ -6204,7 +6486,7 @@
     "name": "Patch new calendar (Delray/Boynton)",
     "url": "https://new.patch.com/florida/{delray-beach-fl|boynton-beach-fl}/calendar",
     "status": "works",
-    "tip": "curl; Boynton had Chabad groundbreaking Dec 13; Delray items out of range; boca-raton-fl 404."
+    "tip": "curl with plain UA; text list of week events, mostly duplicates of venue sources; left to aggregator slices."
    },
    {
     "name": "Greater Delray Chamber calendar",
@@ -6227,50 +6509,50 @@
    {
     "name": "Boca Helping Hands events",
     "url": "https://bocahelpinghands.org/events/",
-    "status": "empty",
-    "tip": "Only the Nov 1-Dec 31 match campaign; no in-range events."
+    "status": "fails",
+    "tip": "403 to curl this run."
    },
    {
     "name": "Lynn University events / Live at Lynn",
     "url": "https://www.lynn.edu/events/live-at-lynn",
     "status": "fails",
-    "tip": "403 to curl; Gingerbread concert Dec 13 via Arts in Boca/Observer."
+    "tip": "403 to curl; WebFetch permission not granted; No Strings Attached Jan 17 via Observer RSS."
    },
    {
     "name": "BusinessWire Live at Lynn 2026-27 release (NEW)",
     "url": "https://www.businesswire.com/news/home/20260901814976/en/Lynn-University-Unveils-202627-Live-at-Lynn-Performances",
-    "status": "works",
-    "tip": "White Christmas Dec 4-6, Gingerbread concert Dec 13 (outside range)."
+    "status": "fails",
+    "tip": "curl Access Denied this run; WebFetch permission not granted."
    },
    {
     "name": "Gold Coast Band",
     "url": "https://goldcoastband.org",
-    "status": "empty",
-    "tip": "Homepage has no Dec 6-Jan 5 concert; /concerts is a stub."
+    "status": "fails",
+    "tip": "406 to curl."
    },
    {
     "name": "Murder on the Beach bookstore",
     "url": "https://www.murderonthebeach.com/",
     "status": "empty",
-    "tip": "Page returned no content to WebFetch."
+    "tip": "114-byte page."
    },
    {
     "name": "Place of Hope events",
     "url": "https://www.placeofhope.com/events/",
     "status": "fails",
-    "tip": "client_error."
+    "tip": "403."
    },
    {
     "name": "HabCenter events",
     "url": "https://www.habcenter.org/events",
     "status": "empty",
-    "tip": "No upcoming events listed."
+    "tip": "page text empty to curl."
    },
    {
     "name": "Volen Center events",
     "url": "https://www.volencenter.org/events",
     "status": "fails",
-    "tip": "robots unreachable."
+    "tip": "connect failed; Alzheimer caregiver groups there Dec 23 and Jan 13 via Observer RSS."
    },
    {
     "name": "FAU University Galleries",
@@ -6329,8 +6611,8 @@
    {
     "name": "The Symphonia calendar (NEW)",
     "url": "https://thesymphonia.org/attend/calendar/",
-    "status": "works",
-    "tip": "Use /concerts/: Season of Light dinner Dec 9 (no location given), next concerts Jan 22-24 at The Studio."
+    "status": "empty",
+    "tip": "Next concerts Jan 22-24, after range."
    },
    {
     "name": "Ticketmaster Studio at Mizner Park venue (NEW)",
@@ -6354,25 +6636,25 @@
     "name": "Arts in Boca JSON feed (NEW)",
     "url": "https://www.artsinboca.org/upcoming-events?format=json",
     "status": "works",
-    "tip": "250 upcoming items with venue address, start/end ms timestamps and fullUrl; covers Dec-Apr."
+    "tip": "same feed; 250 upcoming items through May 2027."
    },
    {
     "name": "The Studio at Mizner Park shows (curl)",
     "url": "https://thestudioatmiznerpark.org/shows-events/",
     "status": "works",
-    "tip": "ld+json times are off (UTC); use slugs/AIB: Murray SawChuck NYE 6 PM and 8:30 PM."
+    "tip": "ld+json times are UTC-labeled (add 5h); Murray SawChuck NYE 6 and 8:30 PM, Matt Stone Jan 15, Remy Connor and Tara Cannistraci Jan 16."
    },
    {
     "name": "American Arenas city month pages (NEW)",
     "url": "https://americanarenas.com/city/boca-raton-events/{month}/",
     "status": "works",
-    "tip": "Resale site; ld+json for first 20 only; found Fleatwood Mac at Boca Black Box Jan 2; prices are resale, do not use."
+    "tip": "resale site, ld+json first 20 per page only; use /venue/{boca-black-box-center-for-the-arts|the-funky-biscuit|the-box-20}/ for later dates; URL in mainEntityOfPage; no prices."
    },
    {
     "name": "PBC Parks amphitheaters (NEW)",
     "url": "https://discover.pbc.gov/parks/amphitheaters/Pages/default.aspx",
-    "status": "works",
-    "tip": "Legends on the Lawn Dec 19 7 PM at Canyon Amphitheater (west Boynton), free."
+    "status": "empty",
+    "tip": "No Canyon or Sunset Cove shows Dec 20-Jan 19; next listings are Jupiter in Feb."
    },
    {
     "name": "ACG South Florida events (NEW)",
@@ -6384,7 +6666,7 @@
     "name": "Delray library MEC month AJAX (adults)",
     "url": "https://www.delraylibrary.org/wp-admin/admin-ajax.php",
     "status": "works",
-    "tip": "POST action=mec_monthly_view_load_month with atts from /categories/adults/; ld+json per item."
+    "tip": "POST action=mec_monthly_view_load_month&mec_year&mec_month + atts string from /categories/adults/; ld+json per item; check description dates (Writers Studio Dec 26 is Zoom)."
    },
    {
     "name": "Rosenbaum Contemporary exhibitions (NEW)",
@@ -6414,37 +6696,37 @@
     "name": "Boca Raton Garden Club (NEW)",
     "url": "https://www.bocaratongardenclub.org/events",
     "status": "fails",
-    "tip": "curl returned 0 bytes."
+    "tip": "404 on /events."
    },
    {
     "name": "Pavo Real Gallery (NEW)",
     "url": "https://www.pavorealgallery.com/events",
     "status": "fails",
-    "tip": "355-byte stub."
+    "tip": "404."
    },
    {
     "name": "Artists Guild Boca (NEW)",
     "url": "https://www.artistsguildboca.org/events",
     "status": "fails",
-    "tip": "curl returned 0 bytes."
+    "tip": "connect failed."
    },
    {
     "name": "Temple Beth El Boca events (NEW)",
     "url": "https://tbeboca.org/events/",
     "status": "fails",
-    "tip": "5 KB stub; week view also failed previously."
+    "tip": "tbeboca.org 403; TBE talks Jan 10 and Jan 14 come through Coastal Star and Jewish Federation."
    },
    {
     "name": "St. Paul's Episcopal Delray events (NEW)",
     "url": "https://www.stpaulsdelray.org/events",
-    "status": "empty",
-    "tip": "No dated items in range; Coastal Star carries their concerts."
+    "status": "fails",
+    "tip": "406 to curl; Christmas services via Coastal Star."
    },
    {
     "name": "Delray String Quartet (NEW)",
     "url": "https://www.delraystringquartet.com/",
     "status": "fails",
-    "tip": "curl returned 0 bytes."
+    "tip": "connect failed."
    },
    {
     "name": "Lynn Philharmonia spiral (NEW)",
@@ -6455,8 +6737,8 @@
    {
     "name": "Downtown Boca m/calendar",
     "url": "https://www.downtownboca.org/m/calendar?startDate={yyyy-mm-dd}&endDate={yyyy-mm-dd}",
-    "status": "empty",
-    "tip": "1.4 KB shell to curl this run."
+    "status": "fails",
+    "tip": "502 shell this run."
    },
    {
     "name": "Palm Beach Illustrated events (NEW)",
@@ -6486,31 +6768,31 @@
     "name": "Delray Legistar Calendar page (NEW pattern)",
     "url": "https://delraybeach.legistar.com/Calendar.aspx",
     "status": "works",
-    "tip": "curl works; default This Month; POST back lstYears='Next Month' (hidden fields + ClientState) for next month; 8 meetings in range."
+    "tip": "curl with cookie jar; POST __EVENTTARGET=lstYears, lstYears=Next Month + ClientState JSON; Dec 22 Public Art board, Jan 7 BOA and magistrate, Jan 19 Commission workshop 3:30 and regular 5 PM."
    },
    {
     "name": "Highland Beach Municode meetings portal (NEW)",
     "url": "https://highlandbeach-fl.municodemeetings.com/",
     "status": "works",
-    "tip": "curl; Meetings Directory table; Town Commission Jan 5 1:30 PM, Special Magistrate Jan 12."
+    "tip": "curl; Town Commission Jan 5 1:30 PM, Special Magistrate Jan 12 1 PM, Planning Board Jan 14 9:30 AM."
    },
    {
     "name": "St. Gregory's Episcopal homepage (Christmas)",
     "url": "https://www.stgregorysepiscopal.org/",
     "status": "works",
-    "tip": "Homepage lists Dec 20 music service, Christmas Eve 4/7/11 PM, Christmas Day 10 AM."
+    "tip": "Homepage now only shows Dec 20 coffee hour; Candlelight Queen Jan 15 6:30 PM found via American Arenas."
    },
    {
     "name": "Spanish River Church Christmas page (NEW)",
     "url": "https://www.spanishriver.com/christmas",
     "status": "works",
-    "tip": "Christmas Eve services 1/3/5/7 PM at 2400 Yamato Rd; Family Movie Night Jan 8."
+    "tip": "Family Movie Night Jan 8; other January items are church-internal classes."
    },
    {
     "name": "The Journey Church Boca Christmas (NEW)",
     "url": "https://bocajourney.com/christmas",
     "status": "works",
-    "tip": "Christmas Eve Thu Dec 24 4:30 and 6 PM, 2200 NW Boca Raton Blvd."
+    "tip": "Christmas Eve Dec 24 4:30 and 6 PM, 2200 NW Boca Raton Blvd."
    },
    {
     "name": "Coastal Star religion/holiday blog posts (NEW)",
@@ -6528,7 +6810,7 @@
     "name": "Boca Ballet Theatre site (NEW)",
     "url": "https://bocaballet.org/",
     "status": "empty",
-    "tip": "Nutcracker was Nov 27-28, 2026 (TickPick), outside range."
+    "tip": "No in-range dates on homepage."
    },
    {
     "name": "Boca Black Box homepage (NEW)",
@@ -6552,22 +6834,88 @@
     "name": "Sol Theatre (NEW)",
     "url": "https://soltheatre.org/",
     "status": "fails",
-    "tip": "Connection failed."
+    "tip": "soltheatre.org connect_unreachable again; Palm Beach Culture shows Curry & Calzones Jan 23 (after range)."
    },
    {
     "name": "Visit Palm Beaches NYE blog (NEW)",
     "url": "https://www.thepalmbeaches.com/blog/ring-new-year-palm-beaches",
     "status": "empty",
     "tip": "2026 NYE list has no Boca/Delray/Boynton events."
+   },
+   {
+    "name": "Levis JCC box office (NEW)",
+    "url": "https://tickets.levisjcc.org/events?page={n}",
+    "status": "works",
+    "tip": "pages 1-8; text cards with date, venue; event pages give price and venue address (Sinai Symphony Hall 21048 95th Ave S); Klezmer Dec 25 sold out, Adult U and Literary Afternoons in Jan."
+   },
+   {
+    "name": "Greater Boynton Beach Chamber (BBCIC) Wix events (NEW)",
+    "url": "https://www.boyntonchamber.org/event-details/{slug}",
+    "status": "works",
+    "tip": "slugs from www.boyntonchamber.com/events HTML; detail pages have ld+json with venue; Kickstart Cafe Jan 4, Civic Leadership Jan 8, Power Lunch Jan 13, Adopt-a-Road Jan 16."
+   },
+   {
+    "name": "Highland Beach Library page (NEW for slice)",
+    "url": "https://highlandbeach.us/231/Library",
+    "status": "works",
+    "tip": "curl with plain UA; Neil Diamond tribute Jan 14 5:30 PM, movie Dec 29, Current Events Discussion Saturdays 10:30 AM."
+   },
+   {
+    "name": "Consequence concerts Boca Black Box venue (NEW)",
+    "url": "https://concerts.consequence.net/venues/boca-black-box-tickets",
+    "status": "works",
+    "tip": "ld+json startDate is correct local time (URL slug is 1h earlier); Black Box comedy Dec 20-27 not on American Arenas."
+   },
+   {
+    "name": "theater.guide Boca Raton (NEW)",
+    "url": "https://theater.guide/city/boca-raton/",
+    "status": "works",
+    "tip": "ld+json 30 items; Beyond Illusion at Black Box Jan 19 7:30 PM; no event urls in ld."
+   },
+   {
+    "name": "Boca Regional Hospital Foundation events (NEW)",
+    "url": "https://donate.brrh.com/events",
+    "status": "empty",
+    "tip": "Annual Hospital Ball Jan 9, 2027 but venue and details not announced; not added."
+   },
+   {
+    "name": "Boynton Beach CRA events (NEW)",
+    "url": "https://boyntonbeachcra.com/events/",
+    "status": "fails",
+    "tip": "403 to curl."
+   },
+   {
+    "name": "Boca Raton MLK Day page (NEW)",
+    "url": "https://www.myboca.us/1468/MLK-Jr-Day",
+    "status": "works",
+    "tip": "Jan 18, 2027: breakfast 8 AM Ebenezer MBC, unity march 10 AM, ceremony 10:30 AM Mizner Park Amphitheater, service projects."
+   },
+   {
+    "name": "Boynton MLK breakfast (city calendar EID 2451)",
+    "url": "https://boynton-beach.org/Calendar.aspx?EID=2451",
+    "status": "empty",
+    "tip": "2026 edition only; 2027 not posted yet."
+   },
+   {
+    "name": "Boca Raton Museum of Art events",
+    "url": "https://bocamuseum.org/visit/events",
+    "status": "fails",
+    "tip": "403 to curl; museum programs come through Coastal Star with prices."
+   },
+   {
+    "name": "Crest Theatre / Delray Chorale sites (NEW)",
+    "url": "https://www.crestdelray.org/ | https://www.delraychorale.org/",
+    "status": "fails",
+    "tip": "connect_unreachable."
+   },
+   {
+    "name": "Congregation B'nai Israel Boca events (NEW)",
+    "url": "https://www.cbiboca.org/events",
+    "status": "fails",
+    "tip": "406 to curl."
    }
   ],
   "food_nightlife": [
-   {
-    "name": "Crazy Uncle Mike's Beats calendar",
-    "url": "https://crazyunclemikes.com/wp-json/tribe/events/v1/events?start_date={yyyy-mm-dd}&end_date={yyyy-mm-dd}&per_page=50",
-    "status": "works",
-    "tip": "TEC API curl Dec 13-Jan 12 in one call: closed Dec 24, NYE Turnstiles, happy hour sets 5-7:30, NFL Sundays, Jan 7 Special EFX, Jan 8 Tand; no prices."
-   },
    {
     "name": "The Funky Biscuit (own site)",
     "url": "https://www.funkybiscuit.com/",
@@ -6575,22 +6923,10 @@
     "tip": "curl 403 and WebFetch permission timed out this run; HappeningNext and Observer RSS gave Dec 30 NYE run and Jan 2 Sean Chambers."
    },
    {
-    "name": "Arts Garage events list",
-    "url": "https://artsgarage.org/wp-json/tribe/events/v1/events?start_date={yyyy-mm-dd}&end_date={yyyy-mm-dd}&per_page=50",
-    "status": "works",
-    "tip": "TEC API first returned 503/504, worked on retry; Jan 8 Chris Thomas, Jan 9 Yacht Rock, Jan 10 Tom Glynn, Jan 12 open mic with prices."
-   },
-   {
     "name": "Saltwater Brewery weekly pages",
     "url": "https://saltwaterbrewery.com/pages/{trivia-night-delray-beach|bingo-night-delray-beach|reef-room-events}",
     "status": "works",
-    "tip": "curl now works on /pages/delray-beach-brewery-events and /pages/reef-room-events: Tue club night 6-9, Wed trivia 7-9, Thu bingo 7-9."
-   },
-   {
-    "name": "Barrel of Monks all-events",
-    "url": "https://barrelofmonks.com/wp-json/tribe/events/v1/events?start_date={yyyy-mm-dd}&end_date={yyyy-mm-dd}",
-    "status": "works",
-    "tip": "TEC API: only Dec 16 movie night and Dec 19 Comedy Attic in Dec 13-Jan 12."
+    "tip": "curl OK: Tue club night 6-9, Wed trivia 7-9, Thu bingo 7-9 (no holiday notes)."
    },
    {
     "name": "Boca Black Box ShoWare calendar API",
@@ -6620,13 +6956,13 @@
     "name": "AllEvents category pages x3 cities",
     "url": "https://allevents.in/{boca-raton|delray-beach|boynton-beach}/{food-drinks|music|comedy|parties|live-music|trivia|karaoke|open-mic|workshops|nightlife|concerts|entertainment}",
     "status": "works",
-    "tip": "new-year, christmas, food-drinks, january pages gave A'Lu specials, American Social Santa Social, Sole Mio brunch show, Island Root Jan 7, Banana Boat Jan 10; event pages have ld+json."
+    "tip": "food-drinks, music, parties, nightlife, comedy, new-year, christmas, live-music, january pages; detail pages have ld+json with price."
    },
    {
     "name": "Eventbrite category per-day pages",
     "url": "https://www.eventbrite.com/d/fl--{city}/{food-and-drink|nightlife|music|comedy|performances|classes}--events/?start_date={date}&end_date={date}&page={1,2}",
     "status": "works",
-    "tip": "Dec 13-Jan 12 food-and-drink, nightlife, part of music crawled at 6 s spacing; WAF blocks some page 2+; only ~25 items not already in existing."
+    "tip": "Jan 13-19 food-and-drink/nightlife/music x3 cities at 5 s spacing: ~15 new local items (Boca Black Box, barista class)."
    },
    {
     "name": "Eventbrite organizer pages",
@@ -6637,8 +6973,8 @@
    {
     "name": "Sick Puppies Comedy (Doghouse Theater)",
     "url": "https://www.sickpuppiescomedy.com/shows",
-    "status": "fails",
-    "tip": "curl hits a bot check this run; Eventbrite organizer 30525454834 lists improv Dec 11, 19, 26, Jan 2."
+    "status": "works",
+    "tip": "curl OK this run: Saturday improv Dec 26, Jan 2, 9, 16, 23; Eventbrite organizer 30525454834 has the tickets."
    },
    {
     "name": "Tin Roof Delray calendar",
@@ -6650,19 +6986,19 @@
     "name": "Deck 84 live music calendar",
     "url": "https://www.deck84.com/event/livemusic/",
     "status": "works",
-    "tip": "Calendar only through Dec 31; Taco Tuesday page says every Tuesday after 5 PM."
+    "tip": "Calendar now runs through Jan 31 with named acts; Taco Tuesday page says not valid Dec 18-Jan 3."
    },
    {
     "name": "Biergarten Boca EventON AJAX",
     "url": "https://www.biergartenboca.com/wp-admin/admin-ajax.php (POST action=the_ajax_hook + shortcode from data-sc)",
     "status": "works",
-    "tip": "POST the_ajax_hook with data-sc shortcode and fixed_month; Tuesday trivia through Jan 12, nothing else."
+    "tip": "POST the_ajax_hook works but fixed_month/focus range is ignored; only returns December (Tue trivia)."
    },
    {
     "name": "Copperpoint Brewing simple-calendar",
     "url": "https://copperpointbrewingcompany.com/food-truck-schedule/ (POST admin-ajax.php action=simcal_default_calendar_draw_grid&month={m}&year={yyyy}&id=16184)",
     "status": "works",
-    "tip": "Dec 20 taproom closed (staff party), Dec 24 12-6 PM, Dec 25 closed; Jan only daily food trucks and happy hour."
+    "tip": "Jan only daily food trucks and happy hour; nothing worth listing."
    },
    {
     "name": "NOBO Brewing website",
@@ -6680,7 +7016,7 @@
     "name": "Boca Raton Observer RSS",
     "url": "https://bocaratonobserver.com/search/event/upcoming-events/index.rss?page={n}",
     "status": "works",
-    "tip": "9 RSS pages reach Jan 14; Dec 13-Jan 12 items are almost all outside the three cities (Kravis, Broward)."
+    "tip": "12 RSS pages reach Feb; Dec 20-Jan 19 local items were all already collected."
    },
    {
     "name": "The Coastal Star day list",
@@ -6692,7 +7028,7 @@
     "name": "Salsa Vida Boca socials",
     "url": "https://www.salsavida.com/guides/florida/boca-raton/socials/",
     "status": "works",
-    "tip": "Only ~12 days ahead: Latin Wednesdays at Cosmo's Dec 16 and 23."
+    "tip": "~14 days ahead; event pages say Every Wed (Cosmo's) and Every Mon (Boca Latin Dance fundamentals class)."
    },
    {
     "name": "FairsAndFestivals.net",
@@ -6710,7 +7046,7 @@
     "name": "Meetup mirror (pro.meetup.com)",
     "url": "https://pro.meetup.com/find/us--fl--{city}/",
     "status": "works",
-    "tip": "Three city pages; food items NOBO music bingo Dec 23, EFLPBC Frank Pepe Jan 8; many group meetups are private or tiny."
+    "tip": "www.meetup.com/find/us--fl--{city}/ __NEXT_DATA__ walk gives eventsInLocation; mostly group outings, few public food events."
    },
    {
     "name": "Fever Candlelight Boca",
@@ -6729,12 +7065,6 @@
     "url": "https://thesymphonia.org/attend/whats-on/",
     "status": "works",
     "tip": "NEW: Holiday Pops Dec 5 7 PM Mizner Park Amphitheater."
-   },
-   {
-    "name": "JamBase festival page",
-    "url": "https://www.jambase.com/venue/{sunset-cove-amphitheater|the-studio-at-mizner-park}",
-    "status": "works",
-    "tip": "Funky Biscuit venue slug is /venue/funky-biscuit (the-funky-biscuit 404s); ld+json lists shows through Jan (Jan 6 Donna the Buffalo, Jan 7-8 Marc Broussard, Jan 9 Given to Fly)."
    },
    {
     "name": "PBC amphitheater event detail",
@@ -6836,19 +7166,19 @@
     "name": "Banana Boat Boynton live music",
     "url": "https://bananaboatboynton.com/live-music/",
     "status": "works",
-    "tip": "Schedule through Dec 31 (NYE The Heavyweights 8 PM-12 AM); Jan dates only via AllEvents."
+    "tip": "Schedule still ends Dec 31; no January dates."
    },
    {
     "name": "Boca Hideaway events",
     "url": "https://www.bocahideaway.com/events",
-    "status": "works",
-    "tip": "Only Ruminators Dec 19 in Dec 13-Jan 12; January empty."
+    "status": "empty",
+    "tip": "Page now says 'We are updating our events'."
    },
    {
     "name": "Elmo's Rock Bar calendar",
     "url": "https://elmosrockbar.com/calendar.html",
     "status": "works",
-    "tip": "Calendar is a monthly flyer image (uploads/.../dec26_orig.jpg); download and read it: Fri/Sat bands, Tue karaoke, Wed/Sun pub poker, Thu bingo."
+    "tip": "Only dec26_orig.jpg flyer posted; jan27_orig.jpg 404 so no January lineup yet."
    },
    {
     "name": "Johnnie Brown's live music",
@@ -6863,12 +7193,6 @@
     "tip": "NEW: no events calendar on site."
    },
    {
-    "name": "THRoW Social Delray music calendar",
-    "url": "https://www.throwsocial.com/music-calendar-delray",
-    "status": "fails",
-    "tip": "NEW: Boom Calendar widget loads by JS (needs Wix instance token); use Eventbrite organizer throw-social-delray-beach-38079432103 instead."
-   },
-   {
     "name": "THRoW Social Eventbrite organizer",
     "url": "https://www.eventbrite.com/o/throw-social-delray-beach-38079432103",
     "status": "works",
@@ -6879,12 +7203,6 @@
     "url": "https://throwsocialkaraoke.eventbrite.com",
     "status": "empty",
     "tip": "NEW: 2025 series, sales ended."
-   },
-   {
-    "name": "Prosperity Brewers site",
-    "url": "https://www.prosperitybrewers.com/",
-    "status": "empty",
-    "tip": "NEW: Wix site with no events; comedy night Dec 17 is on Eventbrite."
    },
    {
     "name": "Bandsintown city pages",
@@ -6901,8 +7219,8 @@
    {
     "name": "Visit Palm Beaches event pages",
     "url": "https://www.thepalmbeaches.com/event/live-music-3",
-    "status": "fails",
-    "tip": "NEW: curl 403."
+    "status": "works",
+    "tip": "curl 403 but WebFetch works on /event/{slug} and /top-event/{slug}; /events grid loads by JS."
    },
    {
     "name": "Burt & Max's live music (BentoBox)",
@@ -6956,13 +7274,13 @@
     "name": "Eventbrite public series API",
     "url": "https://www.eventbrite.com/api/v3/series/{seriesId}/events/?time_filter=current_future&page_size=100&expand=venue,ticket_availability",
     "status": "works",
-    "tip": "Extended Murphy's, Square Peg, PopStroke, Major's, Duffy's, How Ya Dough'n, Sadman, Saltwater bingo, Kyma, Dada, Holloway's, Batch, Hunk-O-Mania into Jan 6-12."
+    "tip": "Extended Duffy's, PopStroke, Square Peg, How Ya Dough'n, Murphy's, Saltwater bingo, Kyma, Holloway's, Dada, Hunk-O-Mania to Jan 14-18."
    },
    {
     "name": "Eventbrite public organizer API",
     "url": "https://www.eventbrite.com/api/v3/organizers/{organizerId}/events/?status=live&order_by=start_asc&expand=venue,ticket_availability",
     "status": "works",
-    "tip": "Organizer 46805419413 (Boca Black Box) has Jan 7-12 shows; most local organizers had nothing new."
+    "tip": "Use status=live&order_by=start_asc only (adding page_size=100 returns an error); paginate with continuation; BBB organizer 46805419413 gave Jan 13-19 shows."
    },
    {
     "name": "Eventbrite public event API",
@@ -7004,13 +7322,7 @@
     "name": "The Bungalow Boynton site",
     "url": "https://www.thebungalowboynton.com/",
     "status": "works",
-    "tip": "Homepage now says live bands every Thu-Sat 7 PM plus daily happy hour; /events Squarespace collection empty."
-   },
-   {
-    "name": "delraybeach.com community events",
-    "url": "https://delraybeach.com/community/{slug}/",
-    "status": "empty",
-    "tip": "NEW: Art of Laughter pages are Feb 2026; nothing in range found."
+    "tip": "Homepage says live bands every Thu-Sat 7 PM; Eventbrite NYE bash page is 2025, reject."
    },
    {
     "name": "Jewish Boca (Federation) calendar",
@@ -7028,19 +7340,19 @@
     "name": "HappeningNext category pages",
     "url": "https://happeningnext.com/{delray+beach|boca+raton|boynton+beach}/{music|comedy}",
     "status": "works",
-    "tip": "{city}/{music|comedy|food-drinks|parties|new-year|christmas}: best new source this run (Red Crab Delray music, Casalina, Kapow social, Fred Astaire Lindy Hop, Arturo's Rat Pack, Mickey Bell Jan 11)."
+    "tip": "music, comedy, food-drinks, parties, new-year, christmas, dance, festivals work; nightlife 404; Tim Finnegans, Tall Boy, THRoW DJs, Cosmo's singles."
    },
    {
     "name": "HappeningNext event detail",
     "url": "https://happeningnext.com/event/{slug}-eid{id}",
     "status": "works",
-    "tip": "ld+json gives exact start/end and description."
+    "tip": "ld+json gives exact start/end, og image and description."
    },
    {
     "name": "See Tickets Funky Biscuit white label",
     "url": "https://wl.seetickets.us/FunkyBiscuit",
     "status": "fails",
-    "tip": "NEW: first page shows only next 12 shows (through Dec 13); wafform.aspx AJAX pagination returns empty to curl."
+    "tip": "First page shows only next 12 shows (through Dec 31); AJAX and non-AJAX pagination both return empty to curl."
    },
    {
     "name": "Eventbrite AMP pages",
@@ -7106,37 +7418,31 @@
     "name": "Craft Food Tours (FareHarbor API)",
     "url": "https://fareharbor.com/api/v1/companies/craftfoodtours/items/{339188|339210|624840}/calendar/{yyyy}/{mm}/",
     "status": "works",
-    "tip": "NEW: curl JSON; 339188 Delray food tour Fri-Sun 11:30, 339210 Delray dinner tour Thu 5:30, 624840 Boca Mizner tour Sat; prices on craftfoodtours.com/tours/{slug}/."
+    "tip": "curl JSON calendars extend into late Jan; added Jan 14-17 tours."
    },
    {
     "name": "Two Georges Waterfront Grille Boynton",
     "url": "https://www.twogeorgesrestaurant.com/boynton/events-specials",
     "status": "works",
-    "tip": "NEW: curl text lists dated December bands (Thu 6-9, Fri 5-8, Sat-Sun 4-7), NYE Big City Band, Wednesday trivia 7:30-9:30, closed Dec 25."
+    "tip": "Bands listed through Dec 31 only; Wednesday trivia 7:30-9:30 standing."
    },
    {
     "name": "Delray Sands Resort holiday menus (Highland Beach)",
     "url": "https://www.opalcollection.com/delray-sands/restaurants/holiday-menus/menu/{christmas|new-years-eve}/",
     "status": "works",
-    "tip": "NEW: 2026 Latitudes Christmas Day and NYE prix fixe 12-10 PM with entree prices; label Boca Raton."
+    "tip": "2026 Latitudes Christmas Day and NYE prix fixe 12-10 PM (already in existing)."
    },
    {
     "name": "Mizner Park Amphitheater site",
     "url": "https://www.mizneramphitheater.com/",
     "status": "works",
-    "tip": "NEW: homepage lists upcoming shows; Seafood Fest Jan 9 details at myboca.us/2698/Seafood-Festival ($10/$15)."
+    "tip": "Homepage lists Jan 9 Seafood Fest, Jan 18 MLK event (civic), Jan 23 Beer Wine & Spirits Fest."
    },
    {
     "name": "The Delray Ballroom (SimpleTix)",
     "url": "https://thedelrayballroom.simpletix.com",
     "status": "works",
-    "tip": "NEW: lists current events (NYE 2027 salsa party, Peggy's ballroom party last Monday); search results often surface 2025 pages."
-   },
-   {
-    "name": "Meetup event pages",
-    "url": "https://www.meetup.com/{group}/events/{id}/",
-    "status": "works",
-    "tip": "curl OK with 3 s spacing; __NEXT_DATA__ has dateTime, venue, isPrivate (skip private groups)."
+    "tip": "Lists NYE 2027 salsa party and Peggy's Monday party; search results for NYE pre-party/gala are 2025 pages."
    },
    {
     "name": "Eventbrite keyword pages",
@@ -7203,6 +7509,90 @@
     "url": "https://www.simpletix.com/e/{slug}",
     "status": "works",
     "tip": "NEW: ld+json/text show date and price; check year, search often returns last year's page."
+   },
+   {
+    "name": "THRoW Social Delray promos page",
+    "url": "https://www.throwsocial.com/promos-delray",
+    "status": "works",
+    "tip": "NEW: curl text lists dated parties (Dec 26/27 day parties, Jan 14 Louie DeVito, Jan 21 Bingopalooza), weekend brunch Sat-Sun 11-3, Lil' Flockers Dec 20 CANCELLED."
+   },
+   {
+    "name": "THRoW Social music calendar",
+    "url": "https://www.throwsocial.com/music-calendar-delray",
+    "status": "empty",
+    "tip": "NEW: calendar widget is JS; only special hours in text (closed Dec 25)."
+   },
+   {
+    "name": "Prosperity Brewers (Boca)",
+    "url": "https://www.prosperitybrewers.com/",
+    "status": "works",
+    "tip": "NEW: Boca brewery at 4160 NW 1st Ave; live music every Fri and Sat, no lineup (Instagram only)."
+   },
+   {
+    "name": "Artisans of Wine & Food schedule",
+    "url": "https://www.artisansofwineandfood.com/events/",
+    "status": "works",
+    "tip": "NEW: Jan 14-17 2027 at The Boca Raton; per-event dates and times in text, prices only on ticket pages."
+   },
+   {
+    "name": "Opal Grand holiday dining menus",
+    "url": "https://www.opalcollection.com/opal-grand/restaurants/holiday-dining/menu/{christmas|christmas-dinner|new-years-eve}/",
+    "status": "works",
+    "tip": "NEW: Delray oceanfront resort 2026 Christmas brunch $89.95, Christmas dinner and NYE at Drift."
+   },
+   {
+    "name": "Le Colonial Delray holidays",
+    "url": "https://www.lecolonial.com/delray-beach/holidays",
+    "status": "works",
+    "tip": "NEW: Christmas Eve a la carte, NYE $125/$155 seatings, Friday DJ in the Lounge 9-11 PM."
+   },
+   {
+    "name": "Bourbon Steak Delray homepage",
+    "url": "https://www.bourbonsteakdelray.com/",
+    "status": "works",
+    "tip": "NEW: NYE prix fixe (no price/time) and Wine Down Wednesday half-off bottles."
+   },
+   {
+    "name": "Spady Museum events",
+    "url": "https://www.spadymuseum.com/events/{kwanzaa|mlk-brunch}/",
+    "status": "works",
+    "tip": "NEW: MLK Brunch Jan 18 2027 at Indian Spring CC Boynton; Kwanzaa page body still shows 2025 time; TEC API 404."
+   },
+   {
+    "name": "Tim Finnegans Irish Pub (via HappeningNext)",
+    "url": "https://happeningnext.com/delray+beach/music",
+    "status": "works",
+    "tip": "NEW: 2885 S Federal Hwy Delray; Tuesday Celtic Crossroads singalong 6 PM, weekend bands (Jan 9, Jan 16)."
+   },
+   {
+    "name": "Palm Beach Illustrated events",
+    "url": "https://www.palmbeachillustrated.com/events/list/",
+    "status": "fails",
+    "tip": "NEW: event pages curl OK but are old (2020); TEC API and list pages 403."
+   },
+   {
+    "name": "Geeks Who Drink venue finder",
+    "url": "https://www.geekswhodrink.com/venues/",
+    "status": "fails",
+    "tip": "NEW: Cloudflare block on the map AJAX."
+   },
+   {
+    "name": "Sadman Comedy Cafe site",
+    "url": "https://sadmancomedycafe.com/",
+    "status": "empty",
+    "tip": "NEW: Wix site links Eventbrite collections; only Dec 18-19 Faverman and existing NYE weekend."
+   },
+   {
+    "name": "Delray Beach Market",
+    "url": "https://www.delraybeachmarket.com/",
+    "status": "empty",
+    "tip": "NEW: no events page (/events 404)."
+   },
+   {
+    "name": "Meetup event pages (happy hours)",
+    "url": "https://www.meetup.com/{group}/events/{id}/",
+    "status": "works",
+    "tip": "Roving Happy Hour NYE at Nomade, Florida Outdoors Jan 13 Motek happy hour; check Group joinMode."
    }
   ],
   "outdoors_sports": [
@@ -7210,13 +7600,13 @@
     "name": "RunSignup REST race search",
     "url": "https://runsignup.com/Rest/races?format=json&zipcode={zip}&radius=10&start_date={date}&end_date={date_end}&events=T",
     "status": "works",
-    "tip": "Dec 13-Jan 12: new Holiday Lights Fun Run Dec 17 (Runner's Edge), Frosty 5K Dec 20 (Boca YMCA), two Boca races Jan 10; city= query (state=FL&city=Boca%20Raton) catches races zip search missed; empty zips return {\"races\":[]}."
+    "tip": "Dec 20-Jan 19: added Your First Mud Run Jan 17 (Strawberry Festival, 12551 Glades Rd); state=FL&city= plus zip queries; curl works; no MLK races in the three cities."
    },
    {
     "name": "RunSignup race page",
     "url": "https://runsignup.com/Race/FL/{City}/{RaceName}",
     "status": "works",
-    "tip": "Use REST /Rest/race/{id}?format=json for description, address and logo_url (image)."
+    "tip": "REST /Rest/race/{id}?format=json gives events, start times, fees and logo_url; race HTML pages show dates in title area."
    },
    {
     "name": "Running in the USA city list",
@@ -7264,7 +7654,7 @@
     "name": "Eventbrite organizer events API (no token)",
     "url": "https://www.eventbrite.com/api/v3/organizers/{organizer_id}/events/?status=live&order_by=start_asc&expand=venue&continuation={token}",
     "status": "works",
-    "tip": "Drop page_size param (ARGUMENTS_ERROR). Useful orgs: 11041382410 Adventure Awaits (PBC natural areas), 122051628442 East Boynton Run Club, 121306635744 Seagate, 121817180716 Beach Movement, 21664914198 Gulfstream sunrise yoga."
+    "tip": "curl works; East Boynton Run Club now Tue/Thu 5:45 PM from Boynton Harbor Marina and Sun 8:45 AM from Second Rodeo (Jan); page with continuation token when has_more_items."
    },
    {
     "name": "Eventbrite keyword search, date range",
@@ -7276,7 +7666,7 @@
     "name": "Eventbrite per-day category pages",
     "url": "https://www.eventbrite.com/d/fl--{city}/{sports-and-fitness--events|health--events|yoga|run}/?start_date={date}&end_date={date}",
     "status": "works",
-    "tip": "Dec 13-Jan 12 crawled boca/delray/boynton sports-and-fitness, health, travel-and-outdoor (~70 s with 4-5 parallel); results region-wide, filter primary_venue.address.city; JSON via raw_decode after '__SERVER_DATA__ = '."
+    "tip": "Dec 20-Jan 19: 279 curl fetches (3 cities x sports/health/travel) in ~40 s with -P 8; ~18 hit a WAF 'Whoops' page, retry after 20 s works."
    },
    {
     "name": "Eventbrite event page ld+json",
@@ -7288,7 +7678,7 @@
     "name": "AllEvents sports/fitness categories",
     "url": "https://allevents.in/{boca-raton|delray-beach|boynton-beach}/{sports|health-wellness|yoga|fitness|running|tennis|pickleball|volunteering|hiking|car-shows|cars}",
     "status": "works",
-    "tip": "New this run: Christmas Fit Fest Dec 18 (Boynton), Krav Maga Dec 20, Yin Yoga at the Museum Jan 6, Tree Nursery Volunteer Day Jan 8."
+    "tip": "curl works; new this run: Daggerwing Jan programs (Birding 101 Jan 2, Mother Nature & Me Jan 5, Intro to Archery Jan 9), Texas Roadhouse cruise-in Jan 3, Boca museum yoga, Tree Nursery volunteer days; extra slugs kayaking/birding/environment/martial-arts/dance also work."
    },
    {
     "name": "AllEvents 5k category",
@@ -7300,31 +7690,31 @@
     "name": "Meetup find mirror (category pages)",
     "url": "https://pro.meetup.com/find/us--fl--{city}/{''|sports-fitness|health-wellbeing}",
     "status": "works",
-    "tip": "Harvested new groups sunsetyogaonthebeach, palm-beach-pack-paddle, next-level-yoga-community; ld+json times are UTC."
+    "tip": "www.meetup.com/find/us--fl--{city}/{sports-fitness|health-wellbeing} via curl surfaced new groups floridaoutdoors, glow-hour-pilates-movement-wellness-community, pbcgrassvolleyball."
    },
    {
     "name": "Meetup group events pages",
     "url": "https://www.meetup.com/{group}/events/",
     "status": "works",
-    "tip": "Added Jan 6-12 for beachbladers, outdoor-adventures-socials-for-40, palmbeachuwh, serenity-yoga; dates via __NEXT_DATA__ Apollo state."
+    "tip": "curl works; __NEXT_DATA__ Apollo dateTime is local with offset; skip status CANCELLED/PAST."
    },
    {
     "name": "Green Cay Nature Center program calendar",
     "url": "https://discover.pbc.gov/parks/GreenCay/Public.aspx",
     "status": "works",
-    "tip": "Jan 2027 now posted: Animal Keeper Jan 2, Children's Program Jan 7, Science for Seniors Jan 8, Archery 101 Jan 9, Bird Talk Jan 16/30; plus Archery Dec 19, Bird Talk Dec 26."
+    "tip": "Jan 2027 fully posted through Jan 30 (Bird Talk Jan 16 Wetland Birds, Archery Jan 9, Night Stalkers Jan 27); curl works."
    },
    {
     "name": "Daggerwing Nature Center program calendar",
     "url": "https://discover.pbc.gov/parks/daggerwing/programcalendar.aspx",
     "status": "works",
-    "tip": "Page still Dec only; WebTrac DWING with beginmonth=1&beginyear=2027 gives Jan (Birding 101 Jan 2, MNM Jan 5, Intro to Archery Jan 9)."
+    "tip": "Page still December only on Dec 20; Jan programs found via AllEvents Daggerwing listings instead."
    },
    {
     "name": "PBC Parks WebTrac activity search",
     "url": "https://pbcparksregistration.co.palm-beach.fl.us/webtrac/web/search.html?Action=Start&SubAction=&module=AR&location={DWING|GRCAY|WBOYN|WDRPK|SCRP}&display=Listing&search=yes",
-    "status": "works",
-    "tip": "Add &beginmonth={m}&beginyear={yyyy}; LKIDE/LKIDW/MORIK/SCRP/WDRPK/LOGRN empty; WBOYN only a registration volleyball league."
+    "status": "fails",
+    "tip": "HTTP 500 with empty body to curl (with and without cookies) on Dec 20; WebFetch permission timed out."
    },
    {
     "name": "City of Boca WebTrac",
@@ -7336,37 +7726,31 @@
     "name": "City of Boca Raton calendar day view",
     "url": "https://www.myboca.us/calendar.aspx?view=list&year={yyyy}&month={m}&day={d}",
     "status": "works",
-    "tip": "Better: iCal feeds /common/modules/iCalendar/iCalendar.aspx?catID={22 fitness|47 Gumbo Limbo|45 events|58 community} give all dates; UID = EID for Calendar.aspx?EID= links."
-   },
-   {
-    "name": "Sandoway Discovery Center upcoming events",
-    "url": "https://sandoway.org/your-visit/upcoming-events/",
-    "status": "works",
-    "tip": "Talks Tue-Sun 1/2/3 PM; no holiday hours listed."
+    "tip": "Use iCal feeds instead (see City of Boca Raton iCal feeds)."
    },
    {
     "name": "Audubon Society of the Everglades calendar",
     "url": "https://www.auduboneverglades.org/events/month/",
     "status": "works",
-    "tip": "curl needs browser UA plus -L (plain UA gets Mod_Security 406); Jan: Wakodahatchee Sunset Fly-in Jan 7 and bird walk Jan 9 (Delray)."
+    "tip": "Better: REST /wp-json/tribe/events/v1/events?start_date=&end_date=&per_page=100 via curl; Jan 7 Wakodahatchee Fly-in, Jan 9 Wakodahatchee walk, Jan 2 Loxahatchee birding; nothing in cities Jan 14-19."
    },
    {
     "name": "BettorEdge printable schedules",
     "url": "https://www.bettoredge.com/printable-schedule/{college-basketball|womens-college-basketball}/florida-atlantic-owls",
-    "status": "works",
-    "tip": "Times shown in Central; add 1 hour. Confirms FAU M Dec 28 St. Thomas, Dec 31 Charlotte; W Dec 8, 19, 20, 30 home."
+    "status": "untried",
+    "tip": "Not needed; fausports.com aria-labels gave all times."
    },
    {
     "name": "fausports.com schedules",
     "url": "https://fausports.com/sports/{sport}/schedule",
     "status": "works",
-    "tip": "Table rows are offset (venue line belongs to the NEXT date); trust 'Upcoming Event: ... on DATE at TIME' lines. Home in range: W Dec 19/20/30, Jan 9 (Tulsa); M Dec 28/31, Jan 10 (Memphis); M tennis hidden dual Jan 8-10 at Evert Tennis Academy."
+    "tip": "Parse aria-labels 'X versus Y on Month D, YYYY at T' ('versus' can be neutral: M Dec 20 is in Frisco); W Jan 9 Tulsa Youth Day; M Jan 10 Memphis; no home basketball Jan 11-19."
    },
    {
     "name": "Lynn athletics schedules",
     "url": "https://lynnfightingknights.com/sports/{mens-basketball|womens-basketball|womens-volleyball|womens-soccer}/schedule",
     "status": "works",
-    "tip": "Home Jan 2 (W 2 PM, M 4 PM) and Jan 6 vs Saint Leo (W 5:30, M 7:30); baseball/softball/tennis home openers after Jan 12."
+    "tip": "Home basketball Dec 20 (W), Jan 2, Jan 6, Jan 16 vs Eckerd (W 2 PM, M 4 PM) at de Hoernle; baseball alumni scrimmage Jan 16; tennis/softball home starts late Jan."
    },
    {
     "name": "FAU Localist API",
@@ -7414,13 +7798,13 @@
     "name": "Coastal Star day list",
     "url": "https://thecoastalstar.com/events/list/on/{date}",
     "status": "empty",
-    "tip": "No outdoor/sports items in range."
+    "tip": "Dec 20-Jan 19 crawled; only arts/lecture items, plus MLK CommUNITY Day at Boca Museum Jan 18 (arts)."
    },
    {
     "name": "Downtown Delray DDA calendar",
     "url": "https://downtowndelraybeach.com/events/calendar",
-    "status": "empty",
-    "tip": "No runs/yoga/fitness Nov 25-Dec 6 (Full Moon Yoga was Nov 24)."
+    "status": "works",
+    "tip": "/events/calendar lists /do/ slugs; added Iron Valor New Year's Ruck Jan 16, Coco Market Jan 3, Full Moon Yoga Dec 23; next Full Moon Yoga Feb 20."
    },
    {
     "name": "Boynton Beach city calendar",
@@ -7468,7 +7852,7 @@
     "name": "Fleet Feet Delray run club",
     "url": "https://www.fleetfeet.com/s/delray/runclub",
     "status": "works",
-    "tip": "WebFetch blocked this run; curl works. Wed 6 PM at store, Sat 8 AM (no location)."
+    "tip": "curl works; run club is a paid registered training program (skipped); Holiday Hustle 5K/10K was Dec 12."
    },
    {
     "name": "Boca Raton Bowl event calendar",
@@ -7480,7 +7864,7 @@
     "name": "PBC Parks special events page",
     "url": "https://discover.pbc.gov/parks/Pages/Special-Events.aspx",
     "status": "works",
-    "tip": "Only Tasty Tuesday (Sunset Cove) and Chabad Chanukah Festival Dec 6 in south county; others outside cities."
+    "tip": "Lists South Florida Strawberry Festival Jan 15-18 at South County Regional Park and Brain Health Hustle 5K Jan 10."
    },
    {
     "name": "GetOutGarage cars and coffee listing",
@@ -7540,25 +7924,25 @@
     "name": "City of Boca Raton iCal feeds",
     "url": "https://www.myboca.us/common/modules/iCalendar/iCalendar.aspx?catID={22|45|47|58|27}&feed=calendar",
     "status": "works",
-    "tip": "catID 60 = Wildflower in Bloom (free yoga Sun, bootcamp Wed, Pilates Sat 9 AM) through Jan; Zumba at the Beach moved to Red Reef Park Tower 8 from Jan 2; Gumbo Limbo (47) has few Jan items yet."
+    "tip": "catID 58 has MLK Day breakfast, unity march and Mizner celebration Jan 18; 60 Wildflower fitness through Jan 17; 22 Zumba Sat Red Reef Tower 8; 47 Gumbo Limbo only to Jan 2."
    },
    {
     "name": "City of Boca Raton event detail",
     "url": "https://www.myboca.us/Calendar.aspx?EID={id}",
     "status": "works",
-    "tip": "Cost line sometimes missing; Soccer Shots/Lil Sluggers are 8-week paid sessions, skipped."
+    "tip": "Cost line gives Gumbo Limbo paddle prices (Cocoa and Canoes $24/$30, Intro to Kayaking $20/$25)."
    },
    {
     "name": "Boynton Beach city iCal feeds",
     "url": "https://www.boynton-beach.org/common/modules/iCalendar/iCalendar.aspx?catID={14|25|29|30}&feed=calendar",
-    "status": "empty",
-    "tip": "catIDs 14,23,25,28,29,30 have items; nothing new outdoor/sports Dec 13-Jan 12."
+    "status": "works",
+    "tip": "catID 25 has Oceanfront Bark dog beach Jan 16; other cats mostly meetings and library; no MLK 2027 items yet."
    },
    {
     "name": "Loxahatchee NWR events (USFWS)",
     "url": "https://www.fws.gov/locations/arthur-r-marshall-loxahatchee-national-wildlife-refuge/events",
     "status": "works",
-    "tip": "WebFetch blocked this run but curl with Chrome UA works; still December only (added Night Hike Dec 18, Santa Story Time Dec 22, Bird Feathers talk Dec 26, Dec 31 tram)."
+    "tip": "curl works; January now posted: tram tours Mon-Sat 10 AM, sunrise photo walks Sundays, Peaceful Nature Walk Thu Jan 7/14, photo tram Jan 3."
    },
    {
     "name": "Loxahatchee NWR old events URL",
@@ -7570,7 +7954,7 @@
     "name": "Meetup paddleboard and adventure groups",
     "url": "https://www.meetup.com/{paddleboard-palm-beach-county|padl-palm-beach-county-paddleboard-tours-lessons|getoutthereadventures|boynton-beach-social-meetup-group|boca-raton-pickleball-meetup-group}/events/",
     "status": "empty",
-    "tip": "Only Jupiter/Broward events in range, nothing in the three cities."
+    "tip": "Still only Jupiter/Broward/Stuart events."
    },
    {
     "name": "Luma Palm Beach Royals pickleball calendar",
@@ -7624,31 +8008,31 @@
     "name": "Sandoway upcoming events",
     "url": "https://sandoway.org/your-visit/upcoming-events/",
     "status": "works",
-    "tip": "Weekly animal talks Tue-Sun 1/2/3 PM still listed; next car show is March 7."
+    "tip": "Same page as above; next car show March 7, beach cleanups April/September."
    },
    {
     "name": "fausports.com other sports",
     "url": "https://fausports.com/sports/{womens-tennis|mens-tennis|womens-swimming-and-diving}/schedule",
     "status": "works",
-    "tip": "Men's tennis hidden dual Jan 8-10 in Boca (Evert Tennis Academy); women's tennis home Jan 15+; no swim/track home meets in range."
+    "tip": "Women's tennis vs UCF Jan 15 12 PM and men's vs Pepperdine Jan 16 11 AM at Strauss Tennis Center; hidden dual Jan 8-10 at Evert."
    },
    {
     "name": "Meetup Sunset Beach Yoga Delray (sunsetyogaonthebeach)",
     "url": "https://www.meetup.com/sunsetyogaonthebeach/events/",
     "status": "works",
-    "tip": "Sunset Beach Yoga with Jessica Om, Atlantic Dunes Park, Wed/Fri/Sun 4:15-5:30 PM incl. Dec 25 and Jan 1; 13 dates in range."
+    "tip": "Wed/Fri/Sun 4:15 PM at Atlantic Dunes incl. Dec 25 and Jan 1; Dec 23 canceled for Full Moon Yoga."
    },
    {
     "name": "Meetup Next Level Yoga Community",
     "url": "https://www.meetup.com/next-level-yoga-community/events/",
     "status": "works",
-    "tip": "Gulfstream Park sunrise yoga Sundays plus New Year's Day 7 AM sunrise yoga and intention setting."
+    "tip": "Sunday 6:30 AM sunrise yoga at Gulfstream Park plus Jan 1 7 AM."
    },
    {
     "name": "Meetup Palm Beach Pack and Paddle",
     "url": "https://www.meetup.com/palm-beach-pack-paddle/events/",
-    "status": "works",
-    "tip": "Mostly north county; Sunset Roost Walk at Green Cay Dec 16 5 PM."
+    "status": "empty",
+    "tip": "Dec 20-Jan 19 only north county and Martin County trips."
    },
    {
     "name": "Meetup Paddleboard Connection PBC",
@@ -7727,6 +8111,102 @@
     "url": "https://www.boyntonharbormarina.com/events",
     "status": "fails",
     "tip": "404."
+   },
+   {
+    "name": "Meetup Florida Trail Association Loxahatchee chapter",
+    "url": "https://www.meetup.com/florida-trail-association-loxahatchee-chapter-pbcounty/events/",
+    "status": "works",
+    "tip": "Yamato Scrub walk Dec 26 and Loxahatchee refuge hike Dec 29; most hikes are north county."
+   },
+   {
+    "name": "Meetup floridaoutdoors (bike rides)",
+    "url": "https://www.meetup.com/floridaoutdoors/events/",
+    "status": "works",
+    "tip": "Boca El Rio trail ride Dec 20 from Costco Congress Ave; other rides Broward; happy hours skipped."
+   },
+   {
+    "name": "Meetup Glow Hour beach Pilates",
+    "url": "https://www.meetup.com/glow-hour-pilates-movement-wellness-community/events/",
+    "status": "works",
+    "tip": "Tuesday 4 PM beach Pilates at Gulfstream Park (Dec 22, Jan 5, Jan 12)."
+   },
+   {
+    "name": "Meetup PBC grass volleyball",
+    "url": "https://www.meetup.com/pbcgrassvolleyball/events/",
+    "status": "works",
+    "tip": "Saturday 10 AM pickup volleyball at Delray beach courts (Jan 9, 16)."
+   },
+   {
+    "name": "Meetup Boca Raton Nature Walks group",
+    "url": "https://www.meetup.com/boca-raton-nature-walks-new-friendships-and-empowerment/events/",
+    "status": "works",
+    "tip": "Cross-lists the same Outdoor Adventures 40+ walks; use one copy."
+   },
+   {
+    "name": "Meetup South Florida Kayak Club",
+    "url": "https://www.meetup.com/south-florida-kayak-club/events/",
+    "status": "empty",
+    "tip": "All tours and cleanups in Fort Lauderdale."
+   },
+   {
+    "name": "Audubon Everglades events REST API",
+    "url": "https://www.auduboneverglades.org/wp-json/tribe/events/v1/events?start_date={date}&end_date={date_end}&per_page=100",
+    "status": "works",
+    "tip": "Clean JSON with venue city, times and image; curl works."
+   },
+   {
+    "name": "Boca Aquarium events",
+    "url": "https://www.bocaaquarium.com/pages/events",
+    "status": "works",
+    "tip": "Free Thursday 4 PM shark feeding (none Dec 24/31) and free family events; curl works."
+   },
+   {
+    "name": "Downtown Delray event detail pages",
+    "url": "https://downtowndelraybeach.com/do/{slug}",
+    "status": "works",
+    "tip": "Date, time and location in page body; og:image sometimes."
+   },
+   {
+    "name": "Boca Raton Museum of Art events",
+    "url": "https://bocamuseum.org/visit/events",
+    "status": "fails",
+    "tip": "Cloudflare challenge to curl; museum yoga/dance found via AllEvents instead."
+   },
+   {
+    "name": "Find The Run city pages (curl)",
+    "url": "https://www.findtherun.com/races/{city}-fl",
+    "status": "fails",
+    "tip": "curl returns 5 KB challenge page; WebFetch permission timed out this run."
+   },
+   {
+    "name": "Palm Beach County Sports Commission events",
+    "url": "https://www.palmbeachsports.com/events/",
+    "status": "empty",
+    "tip": "Only Wellington holiday basketball classic and WPB items."
+   },
+   {
+    "name": "Ocean Blue Project Boca cleanups",
+    "url": "https://oceanblueproject.org/beach-clean-up-boca-raton/",
+    "status": "fails",
+    "tip": "1 KB stub to curl; no dates."
+   },
+   {
+    "name": "Idealist IRC Red Reef volunteer day",
+    "url": "https://www.idealist.org/en/volunteer-opportunity/2a592eaefafd46e5b56687eed4cc7c5a-124-ecological-restoration-volunteer-day-at-red-reef-park-boca-raton-the-institute-for-regional-conservation-boca-raton",
+    "status": "fails",
+    "tip": "Listing unpublished."
+   },
+   {
+    "name": "Boynton CRA catchboynton MLK page",
+    "url": "https://catchboynton.com/whats-happening/mlk-celebration",
+    "status": "empty",
+    "tip": "Stale 2023 archive; no 2027 MLK dates."
+   },
+   {
+    "name": "Coastal Star MLK walk (Delray)",
+    "url": "https://thecoastalstar.com/events/martin-luther-king-jr-walk-against-violence-hate",
+    "status": "empty",
+    "tip": "Only the 2026 walk; no 2027 listing yet."
    }
   ],
   "kids_family": [
@@ -7734,109 +8214,85 @@
     "name": "Boca Raton Public Library LibCal AJAX list",
     "url": "https://bocalibrary.libcal.com/ajax/calendar/list?c=-1&date={yyyy-mm-dd}&perpage=100&page=1&audience=&cats=&camps=&inc=0",
     "status": "works",
-    "tip": "curl per day Dec 13-Jan 12; 28 kids items; skip titles with CANCELLED (Dec 24 storytimes)."
+    "tip": "curl per day Dec 20-Jan 19: 24 kids items; Jan posts thin (storytimes Thu/Sat, Special Character Storytime Jan 12/19); Dec 24 storytimes cancelled."
    },
    {
     "name": "PBC Library BiblioCommons API",
     "url": "https://gateway.bibliocommons.com/v2/libraries/pbclibrary/events?startDate={start}&endDate={end}&limit=500",
     "status": "works",
-    "tip": "5-day chunks plus a final single-day call (endDate is inclusive); 96 kids items at CANYON/GLADESRD/HAGEN/WBOCA/WBOYNTON; Hagen address is Delray Beach."
+    "tip": "3-day chunks, limit 500; 108 kids items at CANYON/GLADESRD/HAGEN/WBOCA/WBOYNTON Dec 20-Jan 19; drop Jan 1 all-day items (closed); handle all-day start without time; Family Movie Fest is All Ages audience."
    },
    {
     "name": "Boynton Beach City Library LibCal AJAX list",
     "url": "https://bbflpl.libcal.com/ajax/calendar/list?c=-1&date={yyyy-mm-dd}&perpage=100&page=1&audience=&cats=&camps=&inc=0",
     "status": "works",
-    "tip": "Same items as iCal feed (35 total, 10 kids) Dec 13-Jan 12; either works."
-   },
-   {
-    "name": "Boynton Beach City Library iCal feed",
-    "url": "https://bbflpl.libcal.com/ical_subscribe.php?src=p&cid=15277",
-    "status": "works",
-    "tip": "10 kids/teen items Dec 13-Jan 12; closed Dec 24 and Jan 1-2."
+    "tip": "Include Youth audience; 8 kids/teen items Dec 20-Jan 19 (Game Day Weds, Baby Story Time Jan 4, Throwback Thursday Jan 14); closed Dec 24, Jan 1-2, Jan 18."
    },
    {
     "name": "Delray Beach Public Library category pages",
     "url": "https://www.delraylibrary.org/categories/{children|babies-toddlers|teens}/",
     "status": "works",
-    "tip": "Page ld+json has Dec, POST mec_monthly_view_load_month for Jan; ld+json dates can be stale, verify against program page registration options."
+    "tip": "Dec ld+json plus POST admin-ajax action=mec_monthly_view_load_month&mec_year=2027&mec_month=01&{atts from page} for Jan; month view shows first session only."
    },
    {
     "name": "Delray Beach Public Library program pages",
     "url": "https://www.delraylibrary.org/classes-programs/{slug}/",
     "status": "works",
-    "tip": "Registration dropdown lists true session dates (e.g. 'Monday, December 14, 2026 @3:30-4:15PM'); use it to confirm or drop MEC dates."
-   },
-   {
-    "name": "City of Boca Raton calendar (day view)",
-    "url": "https://www.myboca.us/calendar.aspx?view=list&year={yyyy}&month={m}&day={d}",
-    "status": "works",
-    "tip": "curl day views Dec 13-Jan 12; Jan calendar thin (Explorium, homeschool classes); skip multi-week session classes."
+    "tip": "Registration dropdown and Date/Time block give true sessions (Homework Helper Jan 11-13, Teen Book Club Jan 5 & 19, Sparkle Studio Jan 11, STEM Camp Jan 16)."
    },
    {
     "name": "City of Boca Raton event detail",
     "url": "https://www.myboca.us/Calendar.aspx?EID={id}",
     "status": "works",
-    "tip": "EID pages give Cost and description; a few return empty on first parallel pass, refetch."
+    "tip": "EID pages: description itemprop gives ages/fees; Cost often only inside share link text."
    },
    {
     "name": "Daggerwing Nature Center program calendar",
     "url": "https://discover.pbc.gov/parks/daggerwing/programcalendar.aspx",
     "status": "works",
-    "tip": "Only December posted; standing feedings Wed-Fri 2:45, Sat 1 PM."
+    "tip": "Only December posted again; standing feedings Wed-Fri 2:45, Sat 1 PM used for Jan (skipped Dec 24-25, Jan 1)."
    },
    {
     "name": "Green Cay Nature Center program calendar",
     "url": "https://discover.pbc.gov/parks/GreenCay/Public.aspx",
     "status": "works",
-    "tip": "Dec + Jan posted; feedings Thu 2:15, Sat 10 and 2:15, encounters Fri 2:15."
-   },
-   {
-    "name": "City of Boynton Beach calendar list",
-    "url": "https://boynton-beach.org/calendar.aspx?view=list&year={yyyy}&month={m}&CID=0",
-    "status": "works",
-    "tip": "Only Holiday Break Camp Dec 21-Jan 4 (EID 2776, $156R/$192NR) for kids in range."
-   },
-   {
-    "name": "Boynton Beach holidays page",
-    "url": "https://boynton-beach.org/660/Holidays-in-Boynton-Beach",
-    "status": "works",
-    "tip": "2026 tree lighting Dec 5 4-10 PM (children's stage); boat parade Dec 11."
+    "tip": "Dec + Jan posted; new Jan 16 Bird Talk & Tour: Wetland Birds; feedings Thu 2:15, Sat 10/2:15, encounters Fri 2:15."
    },
    {
     "name": "Macaroni KID Boynton-Delray events",
     "url": "https://boyntonbeach.macaronikid.com/events",
     "status": "works",
-    "tip": "JSON after {\"tz\"; Boynton Mall Santa daily to Dec 24, Schoolhouse classes, B&N storytimes; nothing new posted after Jan 2 except B&N."
+    "tip": "JSON after {\"tz\": Lil Flockers Dec 20 at THROW Social, R.G. Taylor Dec 20, B&N Boynton Sat 10:30 and Delray Tue 4:30 to Jan 19; detail pages are JS-only."
    },
    {
     "name": "Macaroni KID Boca Raton events",
     "url": "https://bocaraton.macaronikid.com/events",
     "status": "works",
-    "tip": "Boca Museum of Art Storytime in the Galleries + Family Highlights Tour Sat/Sun, Tower of Games trivia Sundays, B&N Boca Sat."
+    "tip": "JSON after {\"tz\": Boca Museum Mindful Connections Jan 13 (teens), B&N Boca Sat 11 to Jan 16, Tower of Games family trivia Sundays; Museum gallery storytimes listed only through Dec 27."
    },
    {
     "name": "Eventbrite keyword search (kids terms)",
     "url": "https://www.eventbrite.com/d/fl--{city}/{santa|kids|baby|childbirth|breastfeeding|postpartum|...}/?start_date={start}&end_date={end}&page={n}",
-    "status": "empty",
-    "tip": "Tried /d/fl--{city}/{kids|family-and-education--events|holiday--events} Dec 26-29: family-and-education pages return 2KB stubs; kids pages mostly Miami/Broward."
+    "status": "works",
+    "tip": "Per-day /d/fl--{city}/{kids|family|baby|teens}/?start_date=d&end_date=d worked with no 429s this run (372 pages); window.__SERVER_DATA__ search_data.events.results; new: Amazing Bubble Factory Jan 17, Sunflower Gather in the Garden Jan 9."
    },
    {
     "name": "Eventbrite organizer pages",
     "url": "https://www.eventbrite.com/o/{slug-id}",
     "status": "works",
-    "tip": "API /api/v3/organizers/25536228019/events/?expand=venue,ticket_availability gives hospital parent classes with prices."
+    "tip": "API /api/v3/organizers/{id}/events/?status=live&order_by=start_asc&expand=venue,ticket_availability (no page_size param); org 25536228019 hospital classes, many sold out (skipped)."
    },
    {
     "name": "AllEvents category/date pages",
     "url": "https://allevents.in/{boca-raton|delray-beach|boynton-beach}/{kids|kids--this-week|kids--december|christmas|holiday|workshops}",
     "status": "works",
-    "tip": "curl --compressed kids|christmas|new-year|santa|camps|family|workshops x 3 cities; new: Little Town Play NYE and Encanto, Art House camp, Loxahatchee Santa Goose/archery."
+    "tip": "curl --compressed kids/kids--this-week/next-week/january/family/christmas/new-year/camps/santa/workshops x 3 cities; new: Winter Sewing Camp Dec 21, K-Pop Takedown Jan 10, SoFlo family market Jan 9."
    },
    {
     "name": "HappeningNext kids/christmas pages",
     "url": "https://happeningnext.com/{boca+raton|delray+beach|boynton+beach}/{kids|christmas}",
     "status": "works",
-    "tip": "/{city}/kids ld+json; unique: artNEST Boca pop-ups, Art Crawl babies at Boca Museum, Crazy Cart, Sarizzy workshop."
+    "tip": "/{city}/{kids|christmas|new-year} ld+json; /family pages are 16KB stubs; new: aquarium Mermaids Jan 9 and Coral Reef Jan 12, The Nest moms meetup Jan 9."
    },
    {
     "name": "Town Center at Boca Raton holiday page (Simon)",
@@ -7849,18 +8305,6 @@
     "url": "https://www.delraybeachfl.gov/our-city/things-to-do/100-ft-christmas-tree",
     "status": "fails",
     "tip": "City page 403 to curl; use Old School Square tree event page instead (full Santa's House schedule)."
-   },
-   {
-    "name": "Downtown Delray (DDA) calendar",
-    "url": "https://downtowndelraybeach.com/events/calendar",
-    "status": "empty",
-    "tip": "Same as above."
-   },
-   {
-    "name": "Sandoway Discovery Center events",
-    "url": "https://sandoway.org/your-visit/upcoming-events/",
-    "status": "works",
-    "tip": "Animal talks Tue-Sun 1/2/3 PM; nothing else dated in range."
    },
    {
     "name": "Delray Beach Children's Garden schedule",
@@ -7877,8 +8321,8 @@
    {
     "name": "The Little Gym Boca-Delray events",
     "url": "https://www.thelittlegym.com/florida-boca-delray/events-more/",
-    "status": "works",
-    "tip": "Holiday Pajama Party Dec 19 $80 ages 3-12; location is 15280 Jog Rd, Delray Beach."
+    "status": "empty",
+    "tip": "Events page only shows Under the Big Top Parents Survival Night Jan 23 (out of range)."
    },
    {
     "name": "Miami on the Cheap Chanukah roundup",
@@ -7895,8 +8339,8 @@
    {
     "name": "Mommy Poppins Palm Beach County calendar",
     "url": "https://mommypoppins.com/events/2459/palm-beach-county/all/tag/all/age/{yyyy-mm-dd}/all/all/type/0/deals/0/near/all",
-    "status": "untried",
-    "tip": "Date in segment after age/; no Boca/Delray/Boynton items."
+    "status": "empty",
+    "tip": "Tried Dec 26, Jan 9, Jan 16: no Boca/Delray/Boynton items."
    },
    {
     "name": "Mommy Poppins Neiman Breakfast with Santa page",
@@ -7911,16 +8355,10 @@
     "tip": "Overview: Boynton tree lighting, Caring Santa, Boca parade."
    },
    {
-    "name": "Boca Post Delray December lineup",
-    "url": "https://bocapost.com/delray-beach-news/delray-beach-sets-full-december-lineup-with-tree-lighting-parade-and-menorah-festival",
-    "status": "fails",
-    "tip": "2025 article; not current."
-   },
-   {
     "name": "Schoolhouse Children's Museum events/classes",
     "url": "https://www.schoolhousemuseum.org/visit/weekly-classes.html",
     "status": "empty",
-    "tip": "Own events page only lists Family Fun Day Jan 23, 2027; its weekly classes show on Macaroni KID / AllEvents."
+    "tip": "Events page only Family Fun Day Jan 23, 2027 (out of range)."
    },
    {
     "name": "Boca Raton Museum of Art events",
@@ -7932,19 +8370,13 @@
     "name": "Morikami upcoming events",
     "url": "https://morikami.org/upcoming-events/",
     "status": "works",
-    "tip": "Oshogatsu Sat Jan 9 10-5; Nengajo family days Dec 13-27; Hagoita Jan 9 11 AM; Mori Stories Jan 7 1 PM."
+    "tip": "Nengajo family days Dec 20-27 (incl. Dec 24), Mori Stories Jan 7, Oshogatsu and Hagoita Jan 9; split page text on more details."
    },
    {
     "name": "Levis JCC events",
     "url": "https://levisjcc.org/events",
     "status": "empty",
-    "tip": "No kids/Hanukkah items in range."
-   },
-   {
-    "name": "The Coastal Star day list (kids filter)",
-    "url": "https://thecoastalstar.com/events/list/on/{yyyy-mm-dd}",
-    "status": "empty",
-    "tip": "No kids items Dec 7-25 in our cities."
+    "tip": "levisjcc.org/events lists only adult Sinai Symphony Hall shows Dec 25-Jan 28; JCC kids items come via Eventbrite (mini camp, soccer)."
    },
    {
     "name": "Patch Boca calendar",
@@ -8052,25 +8484,13 @@
     "name": "Eventbrite organizer events API (no token)",
     "url": "https://www.eventbrite.com/api/v3/organizers/{organizer_id}/events/?status=live&order_by=start_asc&expand=venue&continuation={token}",
     "status": "works",
-    "tip": "NEW: curl JSON with venue city; page with continuation. Sweatpals org 51363333023 (849 events, filter city) gave Friday Night Rally Delray Nov 27/Dec 4."
+    "tip": "Diamonds by Raymond Lee org 15464948122 (Boca Aquarium): 12 free family aquarium events Dec 21-Jan 16 plus Thursday shark feedings."
    },
    {
     "name": "Eventbrite keyword search, date range",
     "url": "https://www.eventbrite.com/d/fl--{city}/{keyword}/?start_date={date}&end_date={date_end}&page={n}",
     "status": "untried",
     "tip": "Used per-day category pages instead."
-   },
-   {
-    "name": "Eventbrite per-day category pages",
-    "url": "https://www.eventbrite.com/d/fl--{city}/{sports-and-fitness--events|health--events|yoga|run}/?start_date={date}&end_date={date}",
-    "status": "works",
-    "tip": "curl 7 categories x 3 cities x 19 days x 2 pages (798 pages, 10 parallel, ~2.5 min); 352 local events, ~105 kept."
-   },
-   {
-    "name": "Eventbrite event page ld+json",
-    "url": "https://www.eventbrite.com/e/{id}",
-    "status": "works",
-    "tip": "curl -L /e/{id}; ld+json gives times, address, offers low/high price, og:image."
    },
    {
     "name": "AllEvents sports/fitness categories",
@@ -8094,7 +8514,7 @@
     "name": "Meetup group events pages",
     "url": "https://www.meetup.com/{group}/events/",
     "status": "works",
-    "tip": "curl __NEXT_DATA__ lists; event page gives venue + series; Shepard Park drum circle is Stuart and Oswego yoga is WPB (skip); FTA hikes mostly outside area."
+    "tip": "Wildflower Free group: Baby Yoga Weds 11:30 resumes Jan 6 (no Dec 23/30 listing); museum group prenatal yoga Jan 3."
    },
    {
     "name": "PBC Parks WebTrac activity search",
@@ -8145,12 +8565,6 @@
     "tip": "WebFetch blocked this run; curl /sports/{sport}/schedule/2026-27 works; home games at de Hoernle Sports Center incl. holiday classics Dec 18-20."
    },
    {
-    "name": "FAU Localist API",
-    "url": "https://calendar.fau.edu/api/2/events?start={date}&end={date_end}&pp=100",
-    "status": "works",
-    "tip": "36 items; Holiday Spectacular Dec 8, Messiah Dec 11 at St. Joan of Arc, Theatre Lab trilogy through Dec 20."
-   },
-   {
     "name": "FHSAA / MaxPreps playoff brackets",
     "url": "https://www.maxpreps.com/fl/football/playoffs/",
     "status": "fails",
@@ -8191,12 +8605,6 @@
     "url": "https://thecoastalstar.com/events/list/on/{date}",
     "status": "empty",
     "tip": "No outdoor/sports items Dec 7-25."
-   },
-   {
-    "name": "Downtown Delray DDA calendar",
-    "url": "https://downtowndelraybeach.com/events/calendar",
-    "status": "empty",
-    "tip": "No runs/yoga/fitness Nov 25-Dec 6 (Full Moon Yoga was Nov 24)."
    },
    {
     "name": "Boynton Beach city calendar",
@@ -8283,22 +8691,10 @@
     "tip": "curl upcoming-events page, split on 'more details'; Dec 12 Origami Day + workshops, Nengajo family days Dec 12-24; prices not on event pages."
    },
    {
-    "name": "Delray Beach Historical Society events (NEW)",
-    "url": "https://delraybeachhistory.org/events/",
-    "status": "works",
-    "tip": "curl /events/; Paint & Sip Dec 8, Robert Carr lecture Dec 9; Mistletoe & Martinis Dec 17 is a membership party (skipped)."
-   },
-   {
     "name": "Boca Raton Historical Society events",
     "url": "https://bocahistory.org/events/",
     "status": "works",
     "tip": "Tribe API works: Guided Tour of The Boca Raton Dec 8 & 22, $29."
-   },
-   {
-    "name": "Old School Square events",
-    "url": "https://delrayoldschoolsquare.com/events",
-    "status": "works",
-    "tip": "curl /events lists through Dec 27 with times: Cocoa Cookies & Crafts Dec 10, GreenMarket Sats, Twilight Tree Market Dec 17, Full Moon Yoga Dec 23."
    },
    {
     "name": "Arts Warehouse month view",
@@ -8347,18 +8743,6 @@
     "url": "https://boynton-beach.org/660/Holidays-in-Boynton-Beach",
     "status": "works",
     "tip": "Tree lighting Dec 5 4-10 PM; Ocean Ave closed from Dec 4."
-   },
-   {
-    "name": "Boca Raton Observer RSS",
-    "url": "https://bocaratonobserver.com/search/event/upcoming-events/index.rss?page={n}",
-    "status": "works",
-    "tip": "75 pages reach late 2027; 217 items in range, ~15 local: JFS Gala Dec 10, Hot Works art show Dec 12-13, Lynn Gingerbread Dec 13, Funky Biscuit shows."
-   },
-   {
-    "name": "Jewish Federation weekly calendar",
-    "url": "https://jewishboca.org/events/week/{yyyy-mm-dd}/",
-    "status": "works",
-    "tip": "WebFetch (iCal ?ical=1 now 403 to curl); Comedy Heals Dec 1, JFS Hanukkah packing Dec 6; many internal donor events."
    },
    {
     "name": "Israel Heart2Heart Comedy Heals (NEW)",
@@ -8442,7 +8826,7 @@
     "name": "Patch new calendar (Delray/Boynton)",
     "url": "https://new.patch.com/florida/{delray-beach-fl|boynton-beach-fl}/calendar",
     "status": "works",
-    "tip": "curl; Boynton list led to Florida Blue Healthy Holiday FunFest; boca-raton-fl 404."
+    "tip": "Boynton list had only Sea Turtle Adventures Camp (adults 18+ special needs, skipped); Delray list has no kids items."
    },
    {
     "name": "Greater Delray Chamber calendar",
@@ -8532,7 +8916,7 @@
     "name": "The Events Calendar REST API (generic)",
     "url": "https://{site}/wp-json/tribe/events/v1/events?start_date={start}&end_date={end}&per_page=100",
     "status": "works",
-    "tip": "Worked for artsgarage.org, artswarehouse.org, bocahistory.org, delraybeachplayhouse.com, btcboca.org; 404 on morikami/sandoway/spady."
+    "tip": "Space of Mind winter camp Dec 21-23, 28-30; bocahistory.org The Magic of the New Year free family day Jan 2."
    },
    {
     "name": "Delray Beach Playhouse Tribe API (NEW)",
@@ -8541,22 +8925,10 @@
     "tip": "18 performances Dec 8-22 with per-date URLs; cost blank."
    },
    {
-    "name": "Arts in Boca Squarespace JSON (NEW)",
-    "url": "https://www.artsinboca.org/upcoming-events?format=json",
-    "status": "works",
-    "tip": "'upcoming' array, startDate in ms; 250 items, good Boca arts coverage."
-   },
-   {
     "name": "Fever Candlelight Boca listing (NEW)",
     "url": "https://feverup.com/en/boca-raton-fl-us/candlelight",
     "status": "works",
     "tip": "curl; text lists dates/venues/prices (St. Gregory's Dec 18, Studio at Mizner Park Dec 19)."
-   },
-   {
-    "name": "HappeningNext event pages (Fever candlelight)",
-    "url": "https://happeningnext.com/event/{slug}",
-    "status": "works",
-    "tip": "ld+json with exact times and price range for Candlelight concerts."
    },
    {
     "name": "Symphonia calendar (NEW)",
@@ -8637,12 +9009,6 @@
     "tip": "Banner says Saturday Dec 26 2026; the time block below still shows 2025 (2-6 PM), so time left blank."
    },
    {
-    "name": "AllEvents event pages (NEW use)",
-    "url": "https://allevents.in/{city}/{slug}/{id}",
-    "status": "works",
-    "tip": "curl --compressed; ld+json gives start/end, address, description; og:image often missing."
-   },
-   {
     "name": "Jewish Federation PJ Library Chanukah event (NEW)",
     "url": "https://jewishboca.org/events/pj-library-community-chanukah-event/",
     "status": "empty",
@@ -8718,7 +9084,7 @@
     "name": "Space of Mind Tribe API (kids check)",
     "url": "https://findspaceofmind.com/wp-json/tribe/events/v1/events?start_date={start}&end_date={end}&per_page=100",
     "status": "works",
-    "tip": "Winter Break Camp also Dec 30 (9-3); after-school enrichment resumes Jan 5."
+    "tip": "Winter Break Camp Dec 21-23 and 28-30 9-3; after-school enrichment Jan 5+ are registered sessions (skipped)."
    },
    {
     "name": "Slimeology Studio Boca (via AllEvents)",
@@ -8781,12 +9147,6 @@
     "tip": "Stale 2023 listing."
    },
    {
-    "name": "Highland Beach Library page",
-    "url": "https://highlandbeach.us/291/Library",
-    "status": "fails",
-    "tip": "curl returns 129-byte block; WebFetch permission not granted this run; Small Fry/Toddler Time not extended past Dec 23."
-   },
-   {
     "name": "Schoolhouse Children's Museum events page",
     "url": "https://schoolhousemuseum.org/events",
     "status": "empty",
@@ -8796,19 +9156,19 @@
     "name": "Old School Square tree event page (NEW)",
     "url": "https://delrayoldschoolsquare.com/events/the-nations-1-christmas-tree-display",
     "status": "works",
-    "tip": "Santa's House hours by date (sensory Dec 13, ASL Dec 19), Holiday Village hours and prices."
+    "tip": "Santa House hours end Dec 23; Holiday Village Dec 20-27 (rides closed Dec 24-25, free carousel)."
    },
    {
     "name": "YMCA SPBC events list (NEW use)",
     "url": "https://www.ymcaspbc.org/events",
     "status": "works",
-    "tip": "Event pages give times; check /programs/events/visit-santa for members-only notes."
+    "tip": "Only Frosty 5K Dec 20 and Bookmobile/gardening; parents-night-out-N pages are 404."
    },
    {
     "name": "YMCA SPBC holiday camp page (NEW)",
     "url": "https://www.ymcaspbc.org/programs/camp-ymca/holiday-camp",
     "status": "works",
-    "tip": "Winter Break Camp Dec 21-23, 28-30 and Jan 4 at Boca and Boynton Ys with prices."
+    "tip": "Boynton Y camp Dec 21-23, 28-30 ($200/$300) + Funday Jan 4; Boca Y Dec 21-23, 28-30, Jan 4 daily rates."
    },
    {
     "name": "Delray Beach Playhouse Tribe API (kids check)",
@@ -8844,7 +9204,7 @@
     "name": "Boynton Beach Mall events page (NEW)",
     "url": "https://www.boyntonbeachmall.com/events",
     "status": "works",
-    "tip": "Santa photos Dec 4-24; daily hours are on Macaroni KID listings."
+    "tip": "Santa photos Dec 4-24 only; no January events."
    },
    {
     "name": "Pinot's Palette 'Boca Park' (NEW)",
@@ -8862,7 +9222,7 @@
     "name": "Little Gym Boca-Delray camps (NEW check)",
     "url": "https://www.thelittlegym.com/florida-boca-delray/camps/",
     "status": "empty",
-    "tip": "Calendar widget labels 'Winter Break Camp' without clear dates or times."
+    "tip": "Same as events page; no in-range dates."
    },
    {
     "name": "Little Town Play (NEW)",
@@ -8899,6 +9259,120 @@
     "url": "https://bbpd.org/blue_lights___holiday_nights/index.php",
     "status": "fails",
     "tip": "403."
+   },
+   {
+    "name": "Eventbrite organizer: Diamonds by Raymond Lee / Boca Aquarium",
+    "url": "https://www.eventbrite.com/api/v3/organizers/15464948122/events/?status=live&order_by=start_asc&expand=venue,ticket_availability",
+    "status": "works",
+    "tip": "NEW: free family aquarium theme days (scavenger hunt, Nemo, shark teeth, pirates, keeper for a day) Dec 21-Jan 16, all free."
+   },
+   {
+    "name": "HappeningNext event pages (aquarium + moms groups)",
+    "url": "https://happeningnext.com/event/{slug}-eid{id}",
+    "status": "works",
+    "tip": "NEW use: ld+json gives exact times; found Mermaids Jan 9, Coral Reef Jan 12, The Nest moms Jan 9; Encanto page has conflicting Jan 10/16 dates (skipped)."
+   },
+   {
+    "name": "Meetup Wildflower Free group",
+    "url": "https://www.meetup.com/wildflower-free-wellness-events/events/",
+    "status": "works",
+    "tip": "NEW: __NEXT_DATA__ Apollo state; Baby Yoga with Sara Weds 11:30 at 632 E Ocean Ave from Jan 6."
+   },
+   {
+    "name": "Jewish Federation weekly calendar ld+json",
+    "url": "https://jewishboca.org/events/week/{yyyy-mm-dd}/",
+    "status": "works",
+    "tip": "NEW for kids: PJ Library Tu Bshvat at Bedners Farm Jan 18; most items are donor/board meetings."
+   },
+   {
+    "name": "Boca Raton Historical Society Tribe API (kids check)",
+    "url": "https://bocahistory.org/wp-json/tribe/events/v1/events?start_date={start}&end_date={end}",
+    "status": "works",
+    "tip": "NEW use: The Magic of the New Year free family Saturday Jan 2 10-4 at the Schmidt museum."
+   },
+   {
+    "name": "PopStroke Delray location page",
+    "url": "https://www.popstroke.com/locations/delray-beach",
+    "status": "empty",
+    "tip": "NEW: no dated events in page; Grinch Brunch shows on AllEvents/Eventbrite."
+   },
+   {
+    "name": "Color Me Mine Boca events",
+    "url": "https://boca.colormemine.com/events/",
+    "status": "empty",
+    "tip": "NEW: no dated events."
+   },
+   {
+    "name": "Boca Ballet Theatre home",
+    "url": "https://www.bocaballet.org/",
+    "status": "empty",
+    "tip": "NEW: only Jan 20 beer fest; no kids shows in range."
+   },
+   {
+    "name": "Mizner Park events",
+    "url": "https://www.miznerpark.com/events",
+    "status": "fails",
+    "tip": "NEW: 404."
+   },
+   {
+    "name": "Royal Palm Place events",
+    "url": "https://www.royalpalmplace.com/events",
+    "status": "fails",
+    "tip": "NEW: 404."
+   },
+   {
+    "name": "Uptown Boca events",
+    "url": "https://www.uptownboca.com/events",
+    "status": "fails",
+    "tip": "NEW: connection failed."
+   },
+   {
+    "name": "Chabad of Delray (DelrayJewish.org) events",
+    "url": "https://www.delrayjewish.org/templates/articlecco_cdo/aid/1328148/jewish/Upcoming-Events.htm",
+    "status": "fails",
+    "tip": "NEW: 403 to curl; Hebrew School of the Arts events are enrolled-families only."
+   },
+   {
+    "name": "Temple Beth El Boca events",
+    "url": "https://tbeboca.org/events/",
+    "status": "fails",
+    "tip": "403 to curl (Cloudflare)."
+   },
+   {
+    "name": "Consequence concerts Boca Black Box listing",
+    "url": "https://concerts.consequence.net/venues/boca-black-box?page={n}",
+    "status": "fails",
+    "tip": "NEW: 919-byte block page to curl."
+   },
+   {
+    "name": "Boynton Beach CRA events",
+    "url": "https://boyntonbeachcra.com/events/",
+    "status": "fails",
+    "tip": "NEW: 403; catchboynton.com/events 404."
+   },
+   {
+    "name": "Rock The Ocean community calendar",
+    "url": "https://www.rocktheocean.com/event/{slug}/",
+    "status": "empty",
+    "tip": "NEW: Sea Turtle Adventures Camp Dec 28-Jan 1 Boynton is for adults 18+ with special needs (not kids)."
+   },
+   {
+    "name": "Delray Beach Playhouse childrens theatre page",
+    "url": "https://delraybeachplayhouse.com/education/about-our-childrens-theatre",
+    "status": "empty",
+    "tip": "NEW: calendar shows only adult tribute shows Dec 20-Jan 8."
+   },
+   {
+    "name": "YMCA SPBC parents night out pages",
+    "url": "https://www.ymcaspbc.org/events/parents-night-out-{n}",
+    "status": "fails",
+    "tip": "NEW: all 404 (old search hits)."
+   },
+   {
+    "name": "Highland Beach Library (WebFetch)",
+    "url": "https://highlandbeach.us/291/Library",
+    "status": "fails",
+    "tip": "WebFetch permission request timed out; curl blocked."
    }
   ],
   "facebook": [
@@ -8914,31 +9388,31 @@
     "name": "Boca Raton Observer restaurant news",
     "url": "https://bocaratonobserver.com/food-and-drink/restaurant-news",
     "status": "works",
-    "tip": "WebFetch permission timed out this run; curl with a browser User-Agent works (200)."
+    "tip": "curl with browser UA OK (200); article pages also fine. No new openings posted Nov 18 to Dec 20."
    },
    {
     "name": "Boca Raton Observer RSS",
     "url": "https://bocaratonobserver.com/food-and-drink/restaurant-news/feed/",
     "status": "works",
-    "tip": "Use https://bocaratonobserver.com/food-and-drink/restaurant-news/index.rss via curl: dated items with subtitles, latest Dec 8."
+    "tip": "Use .../restaurant-news/index.rss via curl; latest item Dec 8 (readers' picks), last opening item Nov 12 (Joe's Pizza)."
    },
    {
     "name": "Boca Magazine food feed",
     "url": "https://www.bocamag.com/category/food/feed/",
     "status": "works",
-    "tip": "curl OK first hit; ?paged=2 gave 403 right after. Latest item Dec 11, no new openings Dec 3 to 11."
+    "tip": "curl OK; latest Dec 18, no new openings Dec 3 to 18 (Mercato Dec 2 last)."
    },
    {
     "name": "Boca Magazine site feed",
     "url": "https://www.bocamag.com/feed/",
     "status": "works",
-    "tip": "curl OK for page 1 and ?paged=2, then 403; fetch food feed first."
+    "tip": "curl OK page 1; bocamag.com/?p={id} redirects are blocked by bunny.net, use full slugs."
    },
    {
     "name": "Boca Magazine articles",
     "url": "https://www.bocamag.com/{slug}/",
     "status": "works",
-    "tip": "curl of article URLs worked this run (200) with browser User-Agent."
+    "tip": "curl of www.bocamag.com/{slug}/ worked (200) for 5 articles in a row with sleep 2."
    },
    {
     "name": "Boca Raton Tribune Boca Food Find",
@@ -8950,31 +9424,31 @@
     "name": "Boca Raton Tribune search feed",
     "url": "https://www.bocaratontribune.com/?s={query}&feed=rss2",
     "status": "works",
-    "tip": "curl OK; site-wide /feed/ ?paged=2-3 also OK. No new restaurant openings Nov 20 to Dec 13."
+    "tip": "curl OK for /feed/?paged=2-3 and ?s=restaurant / ?s=grand+opening feeds; Dec 18 Mercato Italiano article. Article text is in <p> tags after theme CSS."
    },
    {
     "name": "What Now Miami",
     "url": "https://whatnow.com/?p={id}",
     "status": "works",
-    "tip": "Article pages curl OK. /miami/restaurants/ shows latest ~25 only; /page/N/ repeats page 1 and /miami/restaurants/feed/ redirects to an unrelated Atlanta story."
+    "tip": "Tag pages /tag/boca-raton/, /tag/delray-beach/, /tag/boynton-beach/ list ~18 restaurant links each; curl articles and read datePublished. Search feeds return HTML. Recent items are DBPR filings without dates."
    },
    {
     "name": "Downtown Delray Beach DDA news",
     "url": "https://downtowndelraybeach.com/about/news",
     "status": "works",
-    "tip": "Dated press list; no restaurant openings Oct to Dec 2026."
+    "tip": "Dated press list; no restaurant openings Dec 2026."
    },
    {
     "name": "Downtown Delray Beach DDA New In Downtown + business pages",
     "url": "https://downtowndelraybeach.com/go/{business-slug}",
     "status": "works",
-    "tip": "Homepage redirect from /node/6252; New In Downtown now also lists Alma (former Table 165) and Ethereal, no dates."
+    "tip": "Homepage New In Downtown now Double Knot, Maman, alma, Preface Wine, Baya Bar; unknown slugs redirect to homepage. /go/la-boom-cafe works."
    },
    {
     "name": "YeahThatsKosher",
     "url": "https://yeahthatskosher.com/{yyyy}/{mm}/{slug}/",
     "status": "works",
-    "tip": "WebFetch permission timed out; curl of articles and ?s={query}&feed=rss2 search feed works. Holy Schnitzel Boca article unchanged since Oct 29."
+    "tip": "curl of articles and ?s={query}&feed=rss2 works; WebFetch permission timed out. Holy Schnitzel Boca article still unchanged since Oct 29."
    },
    {
     "name": "Sun Sentinel now open/coming soon via Yahoo",
@@ -8987,12 +9461,6 @@
     "url": "https://www.thepalmbeaches.com/blog/new-restaurants-palm-beaches-2026",
     "status": "empty",
     "tip": "Undated, no addresses or opening dates."
-   },
-   {
-    "name": "Realtor neighborhood blogs (the90thgroup, jackelkins, costellodeitzgroup, findsouthfloridahome, thesouthoceangroup)",
-    "url": "various",
-    "status": "empty",
-    "tip": "Undated roundups; jackelkins Sundy Village post (Aug 2026) is a useful lead list."
    },
    {
     "name": "citybiz",
@@ -9033,14 +9501,14 @@
    {
     "name": "The Coastal Star",
     "url": "https://thecoastalstar.com/profiles/blogs/{slug}",
-    "status": "empty",
-    "tip": "NEW. Article pages fetch via WebFetch from search; /profiles/blog/list and feed 404."
+    "status": "works",
+    "tip": "Tag lists work: /profiles/blogs/list/tag/dining (dated posts); Sep 29 Hurricane Alley relocation story. Feed still 404."
    },
    {
     "name": "Palm Beach Post food",
     "url": "https://www.palmbeachpost.com/food-dining/",
     "status": "fails",
-    "tip": "NEW. 402 paywall via curl."
+    "tip": "402 paywall via curl; use Yahoo mirrors instead."
    },
    {
     "name": "Boynton Beach CRA news",
@@ -9058,7 +9526,7 @@
     "name": "Lifestyle Media Group (lmgfl.com)",
     "url": "https://lmgfl.com/?p={id}",
     "status": "empty",
-    "tip": "NEW. Search hits were 2023-2024 articles."
+    "tip": "?p=54207 El Camino hit was Dec 2023."
    },
    {
     "name": "CBS12 foodie news",
@@ -9070,7 +9538,7 @@
     "name": "Haute Living",
     "url": "https://hauteliving.com/{yyyy}/{mm}/{slug}/{id}/",
     "status": "empty",
-    "tip": "NEW. Oct 2026 Palm Beach openings roundup has no south county items; ?p= search hits were 2011-2012."
+    "tip": "?p= search hits are 2011 (Union Delray); not useful."
    },
    {
     "name": "Pearl restaurant guide",
@@ -9081,14 +9549,14 @@
    {
     "name": "Fletchers website",
     "url": "https://fletchersboca.com/",
-    "status": "fails",
-    "tip": "NEW. Cloudflare/WP Engine 403 via curl."
+    "status": "works",
+    "tip": "curl now 200; site says Opening Winter 2026, reservations coming soon (Dec 20)."
    },
    {
     "name": "Holy Schnitzel website",
     "url": "https://www.holyschnitzel.com/locations",
     "status": "empty",
-    "tip": "NEW. JavaScript app; no location text in HTML."
+    "tip": "JavaScript app; curl gets a 3.5KB shell; WebFetch permission timed out."
    },
    {
     "name": "Downtown Delray DDA press releases",
@@ -9113,6 +9581,84 @@
     "url": "https://www.wptv.com/lifestyle/taste-and-see/{slug}",
     "status": "empty",
     "tip": "Search hit was a 2019 article."
+   },
+   {
+    "name": "Yahoo mirrors of Palm Beach Post dining",
+    "url": "https://www.yahoo.com/lifestyle/food-drink/articles/{slug}-{id}.html",
+    "status": "works",
+    "tip": "NEW. curl OK with datePublished; Dec 2 Delray roundup gave Maman Nov 12, La Boom, Madame Smash, Pilar, BrickTop's. aol.com/articles mirrors 404 this run."
+   },
+   {
+    "name": "Boca Daily News",
+    "url": "https://bocadailynews.com/feed/",
+    "status": "empty",
+    "tip": "NEW. curl OK, ?s={query}&feed=rss2 works; civic and crime news, no restaurant openings Oct to Dec."
+   },
+   {
+    "name": "Palm Beach Illustrated feed",
+    "url": "https://www.palmbeachillustrated.com/feed/",
+    "status": "empty",
+    "tip": "NEW. Page 1 OK, ?paged=2+ and search feed 403; no south county openings Dec 16 to 18."
+   },
+   {
+    "name": "Boca Raton Observer opening-soon directory",
+    "url": "https://bocaratonobserver.com/search/location/opening-soon/?page={n}&ord=recent",
+    "status": "empty",
+    "tip": "NEW. Undated lead list (CaliBurger, Nana's Dim Sum, Holy Schnitzel, Garden Butcher, Black Star, Felice, Amal, Il Migliore)."
+   },
+   {
+    "name": "Realtor blogs (thepaizgroup, karenleediazrealestate, soldbybergman, thebuchbindergroupfl)",
+    "url": "various",
+    "status": "empty",
+    "tip": "NEW. Aug to Sep 2026 roundups; leads only (Felice, Black Star Bakery, Il Migliore), no dates."
+   },
+   {
+    "name": "Business Debut",
+    "url": "https://www.businessdebut.com/{slug}/",
+    "status": "empty",
+    "tip": "NEW. Coming-soon roundup is Dec 2025, too old."
+   },
+   {
+    "name": "Benzinga / EIN Presswire",
+    "url": "https://benzinga.com/content/{id}/{slug}",
+    "status": "empty",
+    "tip": "NEW. curl 403, WebFetch works; Novecento Delray hit was Dec 2024."
+   },
+   {
+    "name": "Greater Palm Beaches Chamber events",
+    "url": "https://business.palmbeaches.org/events/details/{slug}",
+    "status": "empty",
+    "tip": "NEW. curl 403, WebFetch works; Sole Mio Boynton ribbon cutting was Sep 2025."
+   },
+   {
+    "name": "Pilar Coffee Bar website",
+    "url": "https://pilarcoffeebar.com/",
+    "status": "empty",
+    "tip": "NEW. curl OK; no Delray address or opening date listed."
+   },
+   {
+    "name": "Boca Post",
+    "url": "https://bocapost.com/",
+    "status": "fails",
+    "tip": "NEW. 403 via curl."
+   },
+   {
+    "name": "Sun Sentinel food feed",
+    "url": "https://www.sun-sentinel.com/food-drink/feed/",
+    "status": "fails",
+    "tip": "NEW. 403 via curl."
+   },
+   {
+    "name": "WPTV news articles",
+    "url": "https://www.wptv.com/news/region-s-palm-beach-county/boynton-beach/{slug}",
+    "status": "empty",
+    "tip": "NEW. curl OK; Hurricane Alley hit was 2021."
+   },
+   {
+    "name": "Hurricane Alley website guesses",
+    "url": "https://hurricanealleyrawbar.com/",
+    "status": "fails",
+    "tip": "NEW. Guessed domains did not resolve."
    }
   ]
  }
