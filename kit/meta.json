@@ -1,157 +1,206 @@
 {
  "sources": [
   "Eventbrite",
-  "Palm Beach County Library System",
-  "AllEvents",
   "City of Boca Raton calendar",
+  "Palm Beach County Library System",
+  "Delray Beach Public Library",
   "Meetup",
   "AllEvents.in",
+  "AllEvents",
   "Boca Raton Public Library",
-  "Delray Beach Public Library",
-  "OLLI at FAU Boca",
-  "Boca Black Box",
-  "Crazy Uncle Mike's",
-  "American Arenas",
-  "The Coastal Star",
-  "Boca Raton Observer",
-  "Old School Square",
-  "Loxahatchee National Wildlife Refuge events (USFWS)",
-  "Green Cay Nature Center program calendar",
-  "Macaroni KID Boynton-Delray",
-  "HappeningNext",
-  "Sandoway Discovery Center",
-  "Deck 84",
-  "Craft Food Tours",
-  "Highland Beach Library",
-  "Delray Beach Playhouse",
-  "Macaroni KID Boca Raton",
-  "FAU Athletics",
   "Palm Beach County Library",
-  "Boynton Beach City Library",
+  "Green Cay Nature Center program calendar",
+  "Boynton Beach City Library (LibCal)",
+  "Loxahatchee National Wildlife Refuge events (USFWS)",
+  "Delray Beach Playhouse",
+  "Highland Beach Library",
+  "HappeningNext",
+  "Delray Beach Children's Garden",
+  "Sandoway Discovery Center",
   "Daggerwing Nature Center program calendar",
   "Arts Warehouse",
-  "Saltwater Brewery",
-  "JamBase",
-  "Arts in Boca",
-  "Arts Garage",
+  "OLLI at FAU Boca",
   "City of Boynton Beach Arts & Cultural Center adult classes",
-  "Delray Beach Children's Garden",
-  "The Funky Biscuit",
+  "Macaroni KID Boynton-Delray",
+  "Copperpoint Brewing",
+  "Arts Garage",
   "City of Boynton Beach calendar",
-  "Morikami Museum",
-  "Downtown Delray Beach (DDA)",
-  "Tin Roof Delray Beach",
-  "Levis JCC Box Office",
-  "Morikami Museum and Japanese Gardens",
-  "THRōW Social",
-  "Two Georges",
-  "Delray Beach Chamber of Commerce",
-  "Salsa Vida",
-  "Lynn Athletics",
-  "Elmo's Rock Bar",
-  "Levis JCC",
-  "The Bungalow",
-  "YMCA of South Palm Beach County",
-  "Space of Mind",
-  "Prosperity Brewers",
-  "FAU calendar",
-  "RunSignup",
-  "Consequence Concerts (Boca Black Box listings)",
-  "Boca Green Market",
-  "Boca Raton Historical Society",
-  "Boynton Beach City Library (LibCal)",
-  "The Studio at Mizner Park",
-  "B'nai Torah Congregation",
+  "VenuNite",
+  "Saltwater Brewery",
   "Banana Boat Boynton",
-  "Biergarten Boca",
-  "Bourbon Steak Delray",
-  "Le Colonial",
-  "Sick Puppies Comedy",
-  "Greater Boynton Beach Chamber (BBCIC) events",
-  "Spady Cultural Heritage Museum",
-  "Artisans of Wine & Food",
-  "Visit Palm Beaches",
-  "St. Gregory's Episcopal Church",
-  "Boca Aquarium",
+  "The Coastal Star",
+  "Old School Square",
+  "Consequence Concerts (venue listings)",
+  "The Bungalow",
+  "Boca Black Box",
+  "Banana Boat",
+  "Deck 84",
+  "Morikami Museum and Japanese Gardens",
+  "Macaroni KID Boca Raton",
+  "Boynton Beach City Library",
+  "Boca Raton Observer",
   "City of Delray Beach (Legistar)",
-  "Fleet Feet Delray Beach",
-  "St. Joseph's Episcopal Church calendar",
-  "Wick Theatre ThunderTix",
-  "Highland Beach Municode meetings portal",
+  "Temple Beth El of Boca Raton",
+  "FAU calendar",
+  "Songkick",
+  "B'nai Torah Congregation",
+  "American Arenas",
+  "Spady Cultural Heritage Museum",
+  "Two Georges",
+  "Green Cay Nature Center",
+  "Sick Puppies Comedy",
+  "Songkick (Funky Biscuit calendar)",
+  "Morikami Museum",
+  "crazyunclemikes.com",
+  "Downtown Delray Beach (DDA)",
+  "Crazy Uncle Mike's",
+  "Lynn Athletics",
+  "Tin Roof Delray Beach",
+  "City of Delray Beach Senior Games (Florida Senior Games)",
+  "The Studio at Mizner Park",
+  "Levis JCC Box Office",
+  "The Symphonia",
+  "Bourbon Steak Delray",
+  "Craft Food Tours",
+  "The Atlantic Current",
   "Jewish Federation of South Palm Beach County",
-  "Boynton Beach Mall"
+  "Palm Beach Illustrated",
+  "artsgarage.org",
+  "THRōW Social",
+  "Daggerwing Nature Center",
+  "Audubon Society of the Everglades",
+  "Planomato",
+  "Chabad of Greater Boynton",
+  "Delray Beach Historical Society",
+  "Boca Raton Historical Society",
+  "Greater Boynton Beach Chamber (BBCIC) events",
+  "Howard Alan Events (artfestival.com)",
+  "Miami on the Cheap",
+  "Prosperity Brewers",
+  "ESPN",
+  "The Little Gym West Boca",
+  "Schoolhouse Children's Museum",
+  "Jewish Federation of Palm Beach County calendar",
+  "St. Joseph's Episcopal Church calendar",
+  "Palm Beach Cultural Council",
+  "Event Tickets Center (resale listing)",
+  "Fever",
+  "barrelofmonks.com",
+  "Le Colonial",
+  "Mizner Park Amphitheater",
+  "Visit Palm Beaches",
+  "Salsa Vida"
  ],
  "notes": [
-  "The Delray 100-foot tree and holiday village close after Sunday, Dec 27. Old School Square and Downtown Delray both list Dec 27, so ignore older listings that say New Year's Day.",
-  "The Lil' Flockers kids Christmas party at THRōW Social on Dec 20 is canceled, and THRōW's weekly trivia and music bingo and the Hyatt Place Delray trivia nights stay off through mid January.",
-  "East Boynton Run Club takes December off. Runs restart Thursday, Jan 7, then Thursdays at 6 PM and Sundays at 9 AM.",
-  "The Downtown Delray Beach Festival of the Arts is Jan 16 and 17 on Atlantic Ave. The organizer has not posted 2027 times yet.",
-  "MLK Day is Monday, Jan 18. Boca's breakfast, unity march and Mizner Park celebration are listed; Delray and Boynton have not posted 2027 MLK events yet."
+  "Delray's 100-foot tree and holiday village close after today, Sunday, Dec 27.",
+  "East Boynton Run Club restarts Thursday, Jan 7 with a launch-night social 5K from the Boynton Harbor Marina, then Thursdays and Sundays.",
+  "Boca Fest is at Town Center Jan 23 and 24, the same Saturday as the Beer, Wine and Spirits Fest at Mizner Park and the Tacos and Treats Festival.",
+  "The Boca Raton Fine Art Show is Jan 30 and 31 per the organizer, Hot Works, not Jan 23 and 24 as some calendars list it.",
+  "MLK Day is Monday, Jan 18. Boca has the breakfast, unity march and Mizner Park celebration; Delray and Boynton have not posted 2027 MLK events yet."
  ],
  "picks": [
   {
-   "title": "Motowners Holiday Show",
-   "date": "2026-12-26",
-   "city": "Boca Raton",
-   "note": "Motown tribute holiday show at the Funky Biscuit, a good post-Christmas night out."
-  },
-  {
-   "title": "Kwanzaa Celebration",
-   "date": "2026-12-26",
-   "city": "Delray Beach",
-   "note": "Free first-day-of-Kwanzaa party at the Spady Museum with music, vendors and family activities."
-  },
-  {
    "title": "100-Foot Christmas Tree",
-   "date": "2026-12-26",
-   "city": "Delray Beach",
-   "note": "Last weekend to walk through the tree, skate and ride the carousel. It closes after Sunday."
-  },
-  {
-   "title": "Intro to Kayaking",
-   "date": "2026-12-27",
-   "city": "Boca Raton",
-   "note": "Beginner guided paddle along the mangroves from Gumbo Limbo, ages 7 and up with a parent."
-  },
-  {
-   "title": "Little Mermen",
-   "date": "2026-12-27",
-   "city": "Boca Raton",
-   "note": "Disney sing-along show for families at Boca Black Box on Sunday afternoon."
-  },
-  {
-   "title": "MindTravel Silent Piano Concert",
    "date": "2026-12-27",
    "city": "Delray Beach",
-   "note": "Free headphones piano concert outside at Old School Square at sunset."
+   "note": "Final day to walk through the tree and holiday village at Old School Square before it comes down."
   },
   {
-   "title": "Glow in the Reef",
+   "title": "Noon Year's Eve Party HOLIDAY FUN-TACULAR",
    "date": "2026-12-31",
    "city": "Boca Raton",
-   "note": "Free New Year's Eve afternoon at the Boca Aquarium with glowing corals and a craft for kids."
+   "note": "Kids ring in the new year at noon at Sugar Sand Park with a DJ, games, crafts and a ball drop."
   },
   {
-   "title": "Wonderous Stories",
+   "title": "New Year's Eve with The Turnstiles",
    "date": "2026-12-31",
    "city": "Boca Raton",
-   "note": "Classic rock New Year's Eve at the Funky Biscuit with a midnight champagne toast."
+   "note": "Billy Joel tribute band The Turnstiles plays the New Year's Eve party at Crazy Uncle Mike's."
   },
   {
-   "title": "Birding Loxahatchee Refuge",
+   "title": "Waterfront NYE with Gin & Tonics Trio",
+   "date": "2026-12-31",
+   "city": "Delray Beach",
+   "note": "Free entry, live music on the Intracoastal deck and a champagne toast at midnight at Deck 84."
+  },
+  {
+   "title": "New Year's Eve with The Heavyweights",
+   "date": "2026-12-31",
+   "city": "Boynton Beach",
+   "note": "Waterfront New Year's Eve party with a live band at Banana Boat."
+  },
+  {
+   "title": "First Friday Art Walk",
+   "date": "2027-01-01",
+   "city": "Delray Beach",
+   "note": "Free evening stroll through downtown galleries and studios to start the year."
+  },
+  {
+   "title": "Delray Winter GreenMarket",
+   "date": "2027-01-02",
+   "city": "Delray Beach",
+   "note": "Saturday morning farmers market at Old School Square with produce, flowers and live music."
+  },
+  {
+   "title": "Birding Loxahatchee Refuge with Audubon Everglades",
    "date": "2027-01-02",
    "city": "Boynton Beach",
-   "note": "Free Audubon bird walk for beginners at the refuge. Peak season for wading birds."
+   "note": "Free beginner-friendly Audubon bird walk at the refuge during peak wading bird season."
   },
   {
-   "title": "Tony Orlando",
+   "title": "The Magic of the New Year at the History Museum",
    "date": "2027-01-02",
    "city": "Boca Raton",
-   "note": "An intimate night of songs and stories with Tony Orlando at the Wick."
+   "note": "Free family day at the Schmidt history museum with a magician, crafts, story time and free admission."
+  },
+  {
+   "title": "Pirates & Sunken Treasure at Boca Aquarium",
+   "date": "2027-01-02",
+   "city": "Boca Raton",
+   "note": "Free pirate treasure hunt through the tanks for kids, costumes welcome."
+  },
+  {
+   "title": "Ultimate Floyd Tribute",
+   "date": "2027-01-02",
+   "city": "Delray Beach",
+   "note": "A full Pink Floyd tribute show in the intimate Arts Garage room."
+  },
+  {
+   "title": "Sean Chambers & Savoy Brown Rhythm Section",
+   "date": "2027-01-02",
+   "city": "Boca Raton",
+   "note": "Blues-rock guitar night at the Funky Biscuit, $30."
+  },
+  {
+   "title": "Tony Orlando: Storyteller",
+   "date": "2027-01-02",
+   "city": "Boca Raton",
+   "note": "An evening of songs and stories with Tony Orlando at the Wick."
+  },
+  {
+   "title": "3rd Annual Seafood Fest",
+   "date": "2027-01-09",
+   "city": "Boca Raton",
+   "note": "Seafood, three live bands and a kids area at Mizner Park Amphitheater, $10 in advance."
+  },
+  {
+   "title": "Koto New Year Concert",
+   "date": "2027-01-09",
+   "city": "Delray Beach",
+   "note": "Traditional Japanese New Year koto music at the Morikami, $5 with museum admission."
   }
  ],
- "hello": "The Delray 100-foot tree and holiday village at Old School Square close after Sunday, Dec 27, so this is the last week to walk through it. On Christmas Eve there is a free outdoor service right under the tree, with music at 6 PM and candlelight at 6:30.",
+ "hello": "Today is the last day to see Delray's 100-foot tree at Old School Square before it comes down. If you want a new spot for the long weekend, Felice at Town Center starts weekend brunch on Saturday, Jan 2.",
  "openings": [
+  {
+   "status": "Opened",
+   "name": "Felice",
+   "city": "Boca Raton",
+   "where": "Town Center at Boca Raton, 6000 Glades Road",
+   "date": "Dec 21",
+   "note": "Tuscan-inspired Italian restaurant from the Sant Ambroeus group with handmade pastas, pizzette and a circular bar; soft opening Dec 20, official opening Dec 21, weekend brunch starts Jan 2 and weekday lunch Jan 4",
+   "url": "https://bocaratonobserver.com/food-and-drink/restaurant-news/felice-opens-in-boca-raton/"
+  },
   {
    "status": "Opened",
    "name": "Baya Bar",
@@ -194,7 +243,7 @@
    "city": "Boynton Beach",
    "where": "9929 S. Military Trail",
    "date": "",
-   "note": "Miami Cuban-American bakery chain confirmed its new Boynton Beach store, with pastries, croquetas, sandwiches and Cuban coffee",
+   "note": "Miami Cuban-American bakery chain confirmed its new Boynton Beach store, with pastries, croquetas, sandwiches and Cuban coffee; reported open Nov 19",
    "url": "https://en.cibercuba.com/noticias/2026-11-19-u1-e129488-s27061-nid346019-panaderias-cafeterias-cubanas-miami-siguen-creciendo"
   },
   {
@@ -237,37 +286,28 @@
    "status": "Opened",
    "name": "Limani Grille",
    "city": "Boca Raton",
-   "where": "Town Center at Boca Raton (former Grand Lux Cafe)",
+   "where": "Town Center at Boca Raton, 6000 Glades Road, Suite 1016C (former Grand Lux Cafe)",
    "date": "",
    "note": "New York Greek seafood restaurant opened its first Florida location in early November after nearly three years in the works",
    "url": "https://www.bocaratontribune.com/bocaratonnews/2026/11/limani-grille-opens-in-boca-finally/"
   },
   {
-   "status": "Opened",
-   "name": "Preface Wine",
+   "status": "Opening soon",
+   "name": "Cluck Face Nashville Hot Chicken",
    "city": "Delray Beach",
-   "where": "Pineapple Grove, 279 N.E. Second Ave.",
-   "date": "Oct 23",
-   "note": "Wine shop by day that turns into a wine bar at 4 p.m., from Instagram wine educator Jonathan Frutkin",
-   "url": "https://www.bocamag.com/preface-wine-opens-in-delray-beach/"
-  },
-  {
-   "status": "Opened",
-   "name": "Crema Gourmet",
-   "city": "Boca Raton",
-   "where": "West Boca",
-   "date": "Oct 22",
-   "note": "All-day European-style breakfast and lunch cafe opened a West Boca location with grand opening festivities starting Oct 22",
-   "url": "https://www.bocamag.com/crema-gourmet-to-open-west-boca-location/"
+   "where": "1911 S. Federal Highway, Suite 110",
+   "date": "",
+   "note": "Nashville hot chicken sandwiches, tenders and platters from local franchisees; state plan review was filed Dec 15 and the restaurant is expected to open in early 2027",
+   "url": "https://whatnow.com/miami/restaurants/cluck-face-nashville-hot-chicken-prepares-to-open-new-delray-beach-location/"
   },
   {
    "status": "Opening soon",
-   "name": "Fletchers",
+   "name": "Maman (central Boca)",
    "city": "Boca Raton",
-   "where": "133 S.E. Mizner Blvd.",
+   "where": "5250 Town Center Circle",
    "date": "",
-   "note": "Dinner and late-night lounge with a members club; its website still says Opening Winter 2026 with reservations coming soon as of Dec 20",
-   "url": "https://fletchersboca.com/"
+   "note": "Third Palm Beach County cafe from the French-inspired New York bakery chain, after West Boca and Delray; Florida Weekly reported it planned for early 2027",
+   "url": "https://www.floridaweekly.com/palm-beach/cuisine/bonjour-delray-beach-brings-a-little-parisian-flair-to-town/article_e9d3fae6-f9cf-41af-85e3-c8370084182b.html"
   },
   {
    "status": "Opening soon",
@@ -275,17 +315,17 @@
    "city": "Boca Raton",
    "where": "Somerset Shoppes, 8903 Glades Road, Suite G9 (former Boca Grill)",
    "date": "",
-   "note": "Kosher fast-casual schnitzel chain; co-founder targeted late November, and no opening had been confirmed as of Dec 20",
-   "url": "https://yeahthatskosher.com/2026/10/holy-schnitzel-boca-raton-fl/"
+   "note": "Kosher fast-casual schnitzel chain taking the former Boca Grill space; a late-November target slipped, and the chain still listed Boca Raton as coming soon on Dec 21",
+   "url": "https://yeahthatskosher.com/2026/12/holy-schnitzel-now-open-highland-park-nj/"
   },
   {
    "status": "Opening soon",
-   "name": "Hurricane Alley Raw Bar and Restaurant",
-   "city": "Boynton Beach",
-   "where": "510 E. Ocean Ave. (former Paloma Mexican Restaurant)",
+   "name": "Fletchers",
+   "city": "Boca Raton",
+   "where": "133 S.E. Mizner Blvd.",
    "date": "",
-   "note": "Longtime Boynton seafood spot is moving across Ocean Avenue to make way for The Pierce; owner planned a grand reopening around Thanksgiving, not yet confirmed as of Dec 20",
-   "url": "https://thecoastalstar.com/profiles/blogs/hurricane-alley-finds-new-home-green-markets-back-for-season"
+   "note": "Dinner and late-night lounge with a members club; its website still said Opening Winter 2026 with reservations coming soon as of Dec 27",
+   "url": "https://fletchersboca.com/"
   }
  ],
  "config": {
